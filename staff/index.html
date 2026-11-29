@@ -65,7 +65,7 @@ header h1{margin:0;font-size:19px;flex:1}
 #shgrid td.shab{min-width:60px}.card.shc{padding:0}
 @media all{ /* 2026-11-25 H: スマホも PC と同じ並び (横スクロール) */
   /* 2026-11-28: 列 = 店番 名前 状態 出勤 退勤 変更 勤務H 担当 方面 美容 朝 帰 送迎額 ロッカー ドレス 靴 充電器 メモ。PC 1280 / iPad 1024 で収まる幅 */
- .ar,.arh{display:grid;grid-template-columns:30px minmax(104px,1.7fr) 52px 92px 62px 60px 34px 42px 42px 58px 66px 66px 56px repeat(4,minmax(28px,.45fr)) minmax(44px,1fr);gap:0 4px;align-items:center;padding:4px 8px}
+ .ar,.arh{display:grid;grid-template-columns:30px minmax(104px,1.7fr) 52px 62px 62px 34px 42px 42px 58px 66px 66px 56px repeat(4,minmax(28px,.45fr)) minmax(44px,1fr);gap:0 4px;align-items:center;padding:4px 8px}
  .r2,.r3,.dtl{display:contents}
  .ar .ng .ag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
  .ar .f,.vr .f{width:auto!important;min-width:0}
@@ -119,8 +119,6 @@ header h1{margin:0;font-size:19px;flex:1}
 .ad.off,.adh.off{display:none!important}
 /* 2026-11-28 「今」ボタン (出勤欄の右)。PC/iPad は出勤の列を 62 -> 90px に広げて並べる・スマホのカードは大きめ (40x36) */
 .tinw{display:flex;gap:3px;min-width:0}.tinw input{flex:1 1 auto;min-width:0}
-.nowb{flex:none;width:30px;min-height:30px;height:30px;padding:0;border:1px solid var(--priD);border-radius:4px;background:#fff;color:var(--priD);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
-.nowb:disabled{opacity:.4;cursor:default}
 #anew{position:sticky;top:0;z-index:5;margin:0 0 6px;padding:5px 10px;border:1px solid #2E4372;border-radius:4px;background:#E6E9F0;color:#1F2A44;font-size:12px;font-weight:700}
 #anew[hidden]{display:none}
 .adbar{padding:8px 12px;border-top:1px solid #EEF0F4}
@@ -141,7 +139,7 @@ header h1{margin:0;font-size:19px;flex:1}
  .ar:not(.sr)>.ng .ag{font-size:17px}
  .ar:not(.sr) .f .lb{display:block}
  .ar:not(.sr) .f select,.ar:not(.sr) .f input{height:36px;min-height:36px;font-size:13px}
- .ar:not(.sr) .nowb{width:40px;height:36px;min-height:36px;font-size:14px}.ar:not(.sr) .tinw{gap:3px}.ar:not(.sr) .tinw input{padding:0 2px}
+ .ar:not(.sr) .tinw{gap:3px}.ar:not(.sr) .tinw input{padding:0 2px}
  .ar:not(.sr)>.f.sx{order:3}.ar:not(.sr) .k-tin{order:4}.ar:not(.sr) .k-tout{order:5}.ar:not(.sr) .k-chg{order:6}
  .ar:not(.sr) .k-hair{order:7}.ar:not(.sr) .k-go{order:8}.ar:not(.sr) .k-back{order:9}.ar:not(.sr) .k-sougei{order:10}
  .ar:not(.sr) .k-locker{order:11;grid-column:span 2}.ar:not(.sr) .k-dress{order:12;grid-column:span 2}.ar:not(.sr) .k-shoes{order:13;grid-column:span 2}.ar:not(.sr) .k-charger{order:14;grid-column:span 2}
@@ -594,9 +592,8 @@ var HELP={
  tday:'日付・タブ・店\n◀ ▶ で前の日・次の日、日付の欄で好きな日、「今日」で今日の営業日 (朝 5 時までは前の日) に戻ります。\n出勤簿=出勤・退勤などを入れる / 美容室=ヘアメイクの予約 / 送迎=行き・帰りの担当。日付と店はタブを替えても残ります。\n店の名前を押すと、その店だけを表示します (「全店」は見るだけ)。名前の下の 予=出勤予定 欠=当欠・欠勤 確=確定 (予−欠)。',
  band:'店の切り替え\n店の名前を押すと、その店だけを表示・入力できます。「全店」は見るだけ (入力欄は灰色)。\n名前の下の 予=出勤予定 欠=当欠・欠勤 確=確定 (予−欠)。選んだ店はこの端末が覚えています。',
  asave:'更新ボタン\n出勤簿 (店を選んだ時): 入れた所だけ保存して読み直します。変更が無い時・全店の時は読み直しだけです。\n美容室タブ: 読み直し (予約の操作はその場で保存されます)。\n送迎タブ: ドライバーを替えた時だけ「更新」で保存されます。\n保存していない人の数が、橙の「未保存 ○ 件」で出ます (欄の数ではなく人の数)。',
- attCols:'項目の見方\n状態=出勤 / 欠勤。出勤・退勤=時刻 (薄い文字の「アプリ」はキャストがアプリに入れた予定で、見本の表示です)。変更=出勤表の「変更時間」の欄。勤務H=出勤・退勤からの自動計算 (入力できません)。担当・方面=キャストの申告。美容=ヘアメイクの予約時刻。朝・帰=送迎ありの印と、乗る場所・ドライバー (赤い「未定」=ドライバーがまだ決まっていない)。送迎額=その日の送迎額 (円)。\n見出しの「未定 ○人」は、その日のシフトが未定の人数です。',
+ attCols:'項目の見方\n状態=出勤 / 欠勤。出勤・退勤=時刻 (薄い文字の「アプリ」はキャストがアプリに入れた予定で、見本の表示です。時刻が変わった日は出勤をそのまま直します)。勤務H=出勤・退勤からの自動計算 (入力できません)。担当・方面=キャストの申告。美容=ヘアメイクの予約時刻。朝・帰=送迎ありの印と、乗る場所・ドライバー (赤い「未定」=ドライバーがまだ決まっていない)。送迎額=その日の送迎額 (円)。\n見出しの「未定 ○人」は、その日のシフトが未定の人数です。',
  hdState:'状態\n「出勤」「欠勤」「当欠」を選びます。\n欠勤 = 前もっての休み (月一覧では「休」)。当欠 = 当日の欠 (月一覧では「欠」)。\nどちらも名前が赤い取り消し線になり、退勤の欄に「欠勤」「当欠」と入ります (出勤に戻すと空に戻ります)。',
- hdChg:'変更\n出勤表の「変更時間」の欄です。出勤時刻をその日だけ変えたい時などに入れます (例 20:30)。\n時刻の形になっていない数字は保存できません。数字を含まない短い文字 (休 など) はそのまま入ります。',
  hdFare:'送迎額\nその日の送迎額 (円) を 500〜1600 から選びます。選ぶと、出勤表の「送迎額」の欄に保存されます。',
  add:'追加出勤\n「＋ 追加出勤」を押すたびに、入力の行が 1 行ずつ出ます (最大 5 行)。\n名前は在籍から選ぶか直接入力し、出勤・退勤などを入れて、下の「更新」で保存します。\n保存すると、出勤簿に薄いオレンジの行 (手入力) で出ます。',
  visit:'同伴・来店\n上の行: 出勤表にある同伴・来店の予定です。種類・時刻・客名・人数・席/卓番を直して「更新」で保存します。「消す」を押すと、その行の時刻・客名・人数・席を空にします。\n下の 3 行は手入力です (出勤の人から名前を選びます)。\n席・卓番を入れると、キャストの入力で上書きされなくなります。',
@@ -878,7 +875,7 @@ function attRender(r,msg,isErr){
     return '<div class="ar'+(x.manual?' man':'')+(x.absent?' abs':'')+'" data-gen="'+esc(x.gen)+'">'+
       '<span class="ab">'+esc(x.ban)+'</span><span class="ng"><span class="ag'+(x.dohan?' dh':'')+'">'+esc(x.gen)+'</span>'+(x.dohan?'<span class="dc" title="同伴">'+dohanMark(x.dohan)+'</span>':'')+'</span>'+
       '<label class="f sx"><span class="lb">状態</span>'+stSel+'</label>'+
-      '<div class="r2">'+fd('t k-tin','出勤','<span class="tinw">'+inpT('tin',x.tin,x.arrive||x.shift,'dl_in')+'<button type="button" class="nowb" title="今の時刻を出勤に入れる (保存は「更新」)"'+dis+'>今</button></span>')+f('t k-tout','退勤',inpT('tout',x.tout,x.leaveW,'dl_out'))+f('t k-chg','変更','<input data-f="chg" data-o="'+esc(x.change)+'" value="'+esc(x.change)+'" list="dl_in" maxlength="8" autocomplete="off"'+dis+'>')+fd('h k-h','勤務H','<span class="ro" title="出勤・退勤から自動計算">'+esc(x.hours)+'</span>')+fd('h k-tanto','担当','<span class="ro" title="'+esc(x.tanto)+'">'+esc(x.tanto)+'</span>')+fd('h k-area','方面','<span class="ro" title="'+esc(x.area)+'">'+esc(x.area)+'</span>')+fd('h k-hair','美容',hairCell)+'</div>'+
+      '<div class="r2">'+fd('t k-tin','出勤',inpT('tin',x.tin,x.arrive||x.shift,'dl_in'))+f('t k-tout','退勤',inpT('tout',x.tout,x.leaveW,'dl_out'))+fd('h k-h','勤務H','<span class="ro" title="出勤・退勤から自動計算">'+esc(x.hours)+'</span>')+fd('h k-tanto','担当','<span class="ro" title="'+esc(x.tanto)+'">'+esc(x.tanto)+'</span>')+fd('h k-area','方面','<span class="ro" title="'+esc(x.area)+'">'+esc(x.area)+'</span>')+fd('h k-hair','美容',hairCell)+'</div>'+
       '<div class="r3">'+fd('sg k-go','送迎 朝',goSel('go',x.go)+sgt(x.go,x.goT||x.arrive,x.goBin,x.goDrv))+fd('sg k-back','帰',goSel('back',x.back)+sgt(x.back,x.leaveW,x.backBin,x.backDrv))+f('s k-sougei','送迎額','<select data-f="sougei" data-o="'+esc(x.sougei)+'" data-num="1"'+dis+'>'+opts(SOUGEI_AMT,x.sougei)+'</select>')+'<button type="button" class="dtb">詳細 ▼</button></div>'+
       '<div class="dtl">'+f('s k-locker','ロッカー',inp('locker',x.locker,20))+f('s k-dress','ドレス',inp('dress',x.dress,20))+f('s k-shoes','靴',inp('shoes',x.shoes,20))+f('s k-charger','充電器',inp('charger',x.charger,20))+f('m k-memo','メモ',inp('memo',x.memo,100))+'</div>'+
       (sm.length?'<div class="sum">'+esc(sm.join(' / '))+'</div>':'')+
@@ -901,7 +898,7 @@ function attRender(r,msg,isErr){
   shown.forEach(function(s){
     var c=cnt(s);
     h+='<div class="sec atsec"><h3>'+esc(s.short)+'　予定 '+c.p+'人 / 当欠 '+c.a+'人 / 確定 '+c.f+'人'+(s.undecided?'　未定 '+s.undecided+'人':'')+(s.off?'　休み '+s.off+'人':'')+'<span class="lks">'+tl('salon','美容室 ↗')+tl('sougei','送迎 ↗')+'</span>'+hq('attCols')+'</h3>';
-    if(s.on.length)h+='<div class="arh"><span>店番</span><span>源氏名</span><span>状態'+hq('hdState')+'</span><span>出勤</span><span>退勤</span><span>変更'+hq('hdChg')+'</span><span>勤務H</span><span>担当</span><span>方面</span><span>'+tl('salon','美容室 ↗')+'</span><span>'+tl('sougei','送迎 朝 ↗','go')+'</span><span>'+tl('sougei','送迎 帰 ↗','back')+'</span><span>送迎額'+hq('hdFare')+'</span><span>ロッカー</span><span>ドレス</span><span>靴</span><span>充電器</span><span>メモ</span></div>';
+    if(s.on.length)h+='<div class="arh"><span>店番</span><span>源氏名</span><span>状態'+hq('hdState')+'</span><span>出勤</span><span>退勤</span><span>勤務H</span><span>担当</span><span>方面</span><span>'+tl('salon','美容室 ↗')+'</span><span>'+tl('sougei','送迎 朝 ↗','go')+'</span><span>'+tl('sougei','送迎 帰 ↗','back')+'</span><span>送迎額'+hq('hdFare')+'</span><span>ロッカー</span><span>ドレス</span><span>靴</span><span>充電器</span><span>メモ</span></div>';
     h+=s.on.length?s.on.map(rowHtml).join(''):'<div class="li" style="color:#888">出勤予定なし</div>';
     h+='</div>';
   });
@@ -954,7 +951,6 @@ function attRender(r,msg,isErr){
     if(sel.value==='欠勤'||sel.value==='当欠'){t.value=sel.value;row.classList.add('abs');} // 2026-11-28 当欠も選べる (退勤欄に「当欠」= saveAttendance が 当欠☑ にする)
     else{if(t.value==='欠勤'||t.value==='当欠')t.value='';row.classList.remove('abs');}
     attDirty=true;};});
-  [].forEach.call(document.querySelectorAll('.nowb'),function(b){b.onclick=function(){nowIn(b);};});
   [].forEach.call(document.querySelectorAll('.f.kd select'),function(sel){sel.addEventListener('change',function(){sel.classList.toggle('dh',/^同伴/.test(sel.value));});});
   var ab=$('addbtn');if(ab)ab.onclick=function(){
     var r=document.querySelector('#addsec .ad.off');if(!r)return;
@@ -971,15 +967,6 @@ function attRender(r,msg,isErr){
     $('calc1').textContent=ok?fmt(a):'';$('calc2').textContent=ok?fmt(b):'';
     [2,3,4,5].forEach(function(n){$('calcN'+n).textContent=ok?fmt(rd(Math.floor(b/n))):'';});
   });
-}
-// 2026-11-28 「来た」ワンタップ: 出勤欄に今の時刻 (分まで・時刻の欄は H:MM を受けるので丸めない。0〜4 時台は 25:10 のように 24 を足す = 朝 5 時切り替え)。保存はしない (「更新」で保存)
-function nowIn(b){
-  var row=b.closest('.ar'),t=row&&row.querySelector('[data-f="tin"]');if(!t||t.disabled)return;
-  var d=new Date(),h=d.getHours(),v=pad(h<5?h+24:h)+':'+pad(d.getMinutes());
-  if(t.value&&t.value!==v&&!window.confirm('出勤の時刻 '+t.value+' を '+v+' に変えますか？'))return;
-  t.value=v;
-  var st=row.querySelector('.stt');if(st&&st.value!=='出勤'){st.value='出勤';st.dispatchEvent(new Event('change'));} // 当欠・欠勤の人が来た = 出勤に戻す (退勤の「当欠」「欠勤」も消える)
-  t.dispatchEvent(new Event('input',{bubbles:true}));
 }
 function ntFit(){ // 連絡が 2 行に収まらない時だけ「続き」を出す (開いている間は「畳む」を残す)
   [].forEach.call(document.querySelectorAll('#att .nt'),function(n){var x=n.querySelector('.ntx'),b=n.querySelector('.ntb');if(!x||!b)return;if(n.classList.contains('open')){b.hidden=false;return;}b.hidden=!(x.scrollHeight>x.clientHeight+1);});
