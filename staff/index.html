@@ -384,6 +384,9 @@ header.tday #back{order:4;min-height:36px;padding:4px 12px}
 .bkc.on{background:#2E4372;border-color:#1F2A44;color:#fff}.bkc.chg{background:#FDEBD3;border-color:#E3A04A;color:#8A4B00}.bkc.on.chg{background:#E3A04A;border-color:#B87414;color:#fff}
 .bkx.on{color:#2E4372;font-size:12px}.shbk th.dpast{opacity:.6}.shbk td{padding:2px 1px}.shbk th{min-width:36px}
 .shbk.shwk{width:100%}.shbk.shwk .bkc{min-width:0}
+/* 2026-11-29 H「もっと細くていい」: 行を低く・色の説明は表の上に小さく */
+.shbk .nmn{font-size:13px;line-height:1.1}.shbk .bkb{min-height:18px;margin-top:1px;padding:0 5px;font-size:10px}.shbk .bkc{height:30px;font-size:15px}.shbk td.nm{padding-top:1px;padding-bottom:1px}
+#shbkw .shl{margin:0 0 6px;font-size:12px;line-height:1.6;text-align:left}
 .bkl{display:inline-block;font-size:15px;margin:0 8px 8px 0}.bkl select{font:inherit;font-size:16px;min-height:44px}
 /* 月の入力 (2026-11-29) */
 .shmb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 8px}
@@ -1367,7 +1370,9 @@ function shHead(){ // 2026-11-28 H「上部を使いすぎ」: 週の移動・3 
 // ---- 週 / 月の画面 (2026-11-29 H「基本シフト」): マス = キャスト x 日。押すと ✓ ⇄ 空 (時刻の入力欄は出さない)。名前の下の「20:00–ラスト」= その月の基本の出勤–退勤 (押して直す)。✓ の日はキャストのシフト入力の初期値 (出勤 = 基本) になる ----
 function shModeBar(){
   var base=bizDay().slice(0,7),lo=shMonthShift(base,-1),hi=shMonthShift(base,6),mon=SHS.mode==='month';
+  var wa=parse(weekStart),wb=parse(weekStart);wb.setDate(wb.getDate()+6); // 2026-11-29 H「翌週 前週に移動できないと」: 表のすぐ上にも週の移動
   return '<div class="shmb"><div class="shmt" role="group" aria-label="週と月">'+[['week','週'],['month','月']].map(function(t){return '<button type="button" class="shmm'+(SHS.mode===t[0]?' on':'')+'" data-shm="'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div>'+
+    '<span class="shmn"'+(mon?' hidden':'')+'><button type="button" class="nb" id="shwp">◀ 前週</button><b>'+(wa.getMonth()+1)+'/'+wa.getDate()+'〜'+(wb.getMonth()+1)+'/'+wb.getDate()+'</b><button type="button" class="nb" id="shwx">翌週 ▶</button></span>'+
     '<span class="shmn"'+(mon?'':' hidden')+'><button type="button" class="nb" id="shmp" aria-label="前の月"'+(SHS.ym<=lo?' disabled':'')+'>◀</button><b id="shmy">'+shYmLabel()+'</b><button type="button" class="nb" id="shmx" aria-label="次の月"'+(SHS.ym>=hi?' disabled':'')+'>▶</button><button type="button" class="shcp" id="shcopy">前の月をコピー</button></span></div>';
 }
 function shYmLabel(){var p=(SHS.ym||weekStart.slice(0,7)).split('-');return p[0]+'年'+(+p[1])+'月';}
@@ -1387,7 +1392,7 @@ function shBkInner(){
   }).join('');
   var sum='<tr class="sum"><td class="nm">出勤人数</td>'+days.map(function(d,i){return '<td id="shbsum'+i+'"></td>';}).join('')+'</tr>';
   var legend='<div class="upd shl"><i style="background:#2E4372"></i>✓＝出勤 (基本)　<i style="background:#fff;border:1px solid #C3C8D1"></i>白＝出勤なし　<i style="background:#FDEBD3"></i>オレンジ＝今押した所 (「更新」で保存)　<i style="background:#FFF3B0"></i>黄＝時刻が未設定 (名前の下を押して入れる。入れるまで流れません)　● ＝ 過ぎた日 (見るだけ)'+hq('shLegend')+'</div>';
-  return '<div class="card sc shm"><table class="shg shgm shbk'+(mon?'':' shwk')+'" id="shbk">'+head+(rows||'<tr><td colspan="8">在籍はいません</td></tr>')+sum+'</table></div>'+legend;
+  return legend+'<div class="card sc shm"><table class="shg shgm shbk'+(mon?'':' shwk')+'" id="shbk">'+head+(rows||'<tr><td colspan="8">在籍はいません</td></tr>')+sum+'</table></div>'; // 2026-11-29 H「注意表示は全部上」
 }
 function shBkRe(){var w=$('shbkw');if(!w)return;w.innerHTML=shBkInner();shBkBind();shUpd();shFit();}
 function shReload(){
@@ -1462,6 +1467,10 @@ function shInner(){
 function shFit(){ // 表の高さ = 画面の残り (ページ全体は縦に動かさず 表の中だけ動く = 見出し・名前の列が残る)。CSS の max-height は読み込み前の代わり
   [].forEach.call(document.querySelectorAll('.card.shc,.card.shm'),function(c){
     if(!c.offsetParent)return;
+    if(c.classList.contains('shm')){ // 2026-11-29 H「下の余白は画面の下までキャストに」: 表の上端から画面の下まで (下の「更新」の帯の分だけ残す)
+      var ab=$('shsave')&&$('shsave').closest('.abar'),top=c.getBoundingClientRect().top+window.pageYOffset;
+      c.style.maxHeight=Math.max(200,window.innerHeight-top-(ab?ab.offsetHeight+8:0))+'px';return;
+    }
     var rest=document.documentElement.scrollHeight-c.offsetHeight;
     c.style.maxHeight=Math.max(200,window.innerHeight-rest)+'px';
   });
@@ -1519,6 +1528,8 @@ function shBind(){
   if($('shmp'))$('shmp').onclick=function(){mv(-1);};
   if($('shmx'))$('shmx').onclick=function(){mv(1);};
   if($('shcopy'))$('shcopy').onclick=shMCopy;
+  if($('shwp'))$('shwp').onclick=function(){shMv(-7);};
+  if($('shwx'))$('shwx').onclick=function(){shMv(7);};
   if($('shsave'))$('shsave').onclick=shSave;
   if(shHave())shBkBind();else shReload();
   if($('drv'))loadDrv(weekStart);
