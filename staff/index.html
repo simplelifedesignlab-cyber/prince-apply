@@ -178,13 +178,13 @@ header h1{margin:0;font-size:19px;flex:1}
  .ad>:nth-child(1){grid-column:1/-1}.ad>:nth-child(6),.ad>:nth-child(7){grid-column:span 2}
  .sec.atsec .ar:not(.sr),.sec.atsec .vr,.sec.atsec .ad{min-width:0}
  /* 2026-11-30 H「1 人 1 行・普段アコーディオン」: 閉じた行 = 1 行 (店番・源氏名・時刻・札)。押すとその人だけ .ac で今のカードが開く。入力欄は閉じていても DOM に残す (display:none だけ・attCollect は DOM を読む) */
- .ar:not(.sr):not(.ac){grid-template-columns:22px minmax(5em,1fr) minmax(0,auto) 12px;gap:0 6px;align-items:center;min-height:46px;padding:0 8px;margin:0;border:0;border-top:1px solid #EEF0F4;border-radius:0;cursor:pointer}
+ .ar:not(.sr):not(.ac){grid-template-columns:22px minmax(4.5em,1fr) minmax(0,auto) 12px;gap:0 6px;align-items:center;min-height:46px;padding:0 8px;margin:0;border:0;border-top:1px solid #EEF0F4;border-radius:0;cursor:pointer}
  .ar:not(.sr):not(.ac)>*{align-self:center}
  .ar:not(.sr):not(.ac)>.ab{order:1;font-size:14px;min-width:0}
  .ar:not(.sr):not(.ac)>.ng{order:2;grid-column:auto}
  .ar:not(.sr):not(.ac)>.ng .ag{font-size:15px}
  .ar:not(.sr):not(.ac)>.ng .ag.dh{padding:1px 6px}.ar:not(.sr):not(.ac)>.ng .dc{display:none} /* 緑の丸は開いた時だけ (閉じた行は緑の名札が同伴の印) */
- .ar:not(.sr):not(.ac)>.smr{order:3;display:flex;gap:3px;align-items:center;justify-content:flex-end;flex-wrap:wrap;align-content:flex-start;height:20px;overflow:hidden;white-space:nowrap;min-width:0} /* 入りきらない札は 2 行目へ回って切れる (1 行を守る・開けば全部ある) */
+ .ar:not(.sr):not(.ac)>.smr{order:3;display:flex;gap:3px;align-items:center;justify-content:flex-end;flex-wrap:wrap;align-content:flex-start;height:20px;gap:3px 2px;overflow:hidden;white-space:nowrap;min-width:0} /* 入りきらない札は 2 行目へ回って切れる (1 行を守る・開けば全部ある) */
  .ar:not(.sr):not(.ac)>.chv{order:4}
  .ar:not(.sr):not(.ac)>*:not(.ab):not(.ng):not(.smr):not(.chv){display:none!important}
  .ar:not(.sr)>.chv{display:block;color:#5A6275;font-size:12px;line-height:1;text-align:right}
@@ -197,8 +197,8 @@ header h1{margin:0;font-size:19px;flex:1}
  .ar.ac:not(.sr) .dtb{display:block!important;order:10;grid-column:1/-1;min-height:36px;border:1px solid #C3C8D1;border-radius:4px;background:#fff;color:var(--priD);font:inherit;font-size:13px;font-weight:700}
  .ar.ac:not(.sr):not(.open)>.dtl{display:none}
  .ar.ac:not(.sr):not(.open)>.sum{display:block!important;order:19;grid-column:1/-1;font-size:11px;color:#5A6275;line-height:1.4}
- .smr .tm{font-size:12px;font-weight:700;color:#111;margin-right:2px}.smr .tm i{font-style:normal;font-weight:400;color:#9AA1AE}
- .smr .c{font-size:10px;font-weight:700;line-height:16px;padding:0 4px;border-radius:3px;background:#EEF0F4;color:#333}
+ .smr .tm{order:0;font-size:11px;font-weight:700;color:#111;margin-right:2px}.smr .c{order:3}.smr .c.cxq,.smr .c.cxy,.smr .c.cxn{order:1}.smr .c.nt1{order:2} /* 入りきらない時は order の後ろから落ちる: 時刻 > キャンセル・額 > 連絡・アフター > 美容・送迎 */.smr .tm i{font-style:normal;font-weight:400;color:#9AA1AE}
+ .smr .c{font-size:10px;font-weight:700;line-height:16px;padding:0 3px;border-radius:3px;background:#EEF0F4;color:#333}
  .smr .c.sgC{background:#FDE7C8;color:#6D4C00}.smr .c.sgS{background:#E1D8F3;color:#3B2A78}
  .smr .c.cxq{background:#FDECEA;color:#B71C1C;box-shadow:inset 0 0 0 1px #D32F2F}.smr .c.cxy{background:#FFCDD2;color:#B71C1C}.smr .c.cxn{background:#E0E0E0;color:#555}
  .smr .c.hvC{background:#FBE1EA;color:#8A1F4A}.smr .c.hvS{background:#DDE3F7;color:#2E4372}.smr .c.hvD{background:#D9F0DC;color:#1B5E20}.smr .c.hvP{background:#FFEFC0;color:#6D4C00}
@@ -1017,7 +1017,7 @@ function attRender(r,msg,isErr){
   [].forEach.call(document.querySelectorAll('#att .ar:not(.sr)'),function(row){
     atSum(row);
     row.addEventListener('input',function(){atSum(row);});row.addEventListener('change',function(){atSum(row);});
-    row.addEventListener('click',function(ev){var t=ev.target;if(atNarrow()&&t.closest&&t.closest('.ab,.ng,.smr,.chv')&&t.closest('.ar')===row)atToggle(row);});
+    row.addEventListener('click',function(ev){var t=ev.target;if(atNarrow()&&t.closest&&t.closest('.ar')===row&&(!row.classList.contains('ac')||t.closest('.ab,.ng,.smr,.chv')))atToggle(row);});
   });
   if(atOpen.gen&&atOpen.day===r.date){var ro=[].filter.call(document.querySelectorAll('#att .ar:not(.sr)'),function(e){return e.getAttribute('data-gen')===atOpen.gen;})[0];if(ro){ro.classList.add('ac');ntFit();}}
   [].forEach.call(document.querySelectorAll('.dtb'),function(b){b.onclick=function(){var row=b.closest('.ar');row.classList.toggle('open');b.textContent=row.classList.contains('open')?'詳細 ▲':'詳細 ▼';};});
@@ -1050,7 +1050,7 @@ function atSum(row){ // 閉じた行の札 = 行の中の入力欄の今の値�
     });
     var sg=q('sougei');if(sg&&sg.classList.contains('cxfee')&&!sg.value)o+=c('cxq','額?');
   }
-  if(row.querySelector('.nt b'))o+=c('nt1','アフター');
+  if(row.querySelector('.nt b'))o+=c('nt1','アフ');
   if(row.querySelector('.nt .nc'))o+=c('nt1','連絡');
   var m=row.querySelector('.smr');if(m)m.innerHTML=o;
   var dty=false;[].forEach.call(row.querySelectorAll('[data-f]'),function(e){if(e.value!==e.getAttribute('data-o'))dty=true;});
