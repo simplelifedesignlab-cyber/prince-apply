@@ -409,7 +409,7 @@ function bootMonth() {
   const monthOpts = (sel) => {
     sel.appendChild(opt("cur", "今月（最新）"));
     sel.appendChild(opt("prev", "先月"));
-    for (let y = 2025; y <= 2027; y++) for (let m = 1; m <= 12; m++) sel.appendChild(opt(`${y}-${m}`, `${y}年${m}月`));
+    for (let y = 2025; y <= latest.y; y++) for (let m = 1; m <= 12; m++) { if (y * 12 + m > latest.y * 12 + latest.m) break; sel.appendChild(opt(`${y}-${m}`, `${y}年${m}月`)); }
   };
   monthOpts(viewSel);
   viewSel.value = "cur";
