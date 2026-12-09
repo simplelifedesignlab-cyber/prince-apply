@@ -20,7 +20,9 @@
   .hdr .storesel option { color: #1B2230; font-size: 16px; font-weight: 500; }
   .rctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; min-height: 54px; padding: 8px 0; }
   .rctl .lab { font-size: 14px; font-weight: 500; }
-  .rctl .exp { font-size: 13px; color: #4B5563; }
+  .rctl .exp { font-size: 13px; color: #4B5563; min-width: 0; overflow-wrap: anywhere; }
+  .rctl { min-width: 0; }
+  .cols > .side { min-width: 0; overflow: hidden; }
   .rctl select { background: #FFA726; border: none; font-family: inherit; font-size: 14px; font-weight: 700; padding: 9px 18px; border-radius: 6px; color: #1B2230; max-width: 100%; }
   .controls { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; padding: 18px 48px; background: #F2F4F8; border-bottom: 1px solid #D9DEE8; }
   .controls select { background: #FFA726; border: none; font-family: inherit; font-size: 14px; font-weight: 700; padding: 9px 18px; border-radius: 6px; color: #1B2230; max-width: 100%; }
@@ -123,7 +125,7 @@
   <div class="hdr"><select class="storesel" id="selStore" aria-label="店をえらぶ"></select><div class="datenote" id="hdrDate"></div></div>
   <div class="cols">
     <div class="side"><div class="rctl"><span class="exp">今年 1/1〜最新日 vs 去年の同じ日まで（固定）</span></div><div id="sideL"></div></div>
-    <div class="side"><div class="rctl"><span class="lab">見たい月</span><select id="selView" aria-label="見たい月"></select><span class="exp">前の月と同じ日まで比べます</span></div><div id="sideR"></div></div>
+    <div class="side"><div class="rctl"><span class="lab">見たい月</span><select id="selView" aria-label="見たい月"></select></div><div id="sideR"></div></div>
   </div>
   <div class="foot" id="footNote"></div>
   <div class="bottom">
