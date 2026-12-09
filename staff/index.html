@@ -360,7 +360,7 @@ th,td{border-color:#E3E6EC}
 .sgr{display:grid;grid-template-columns:minmax(150px,1.3fr) 76px minmax(96px,.9fr) minmax(140px,1.6fr) 140px;gap:0 6px;align-items:center;padding:4px 10px;border-top:1px solid #EEF0F4;min-width:660px;background:#fff}
 .sgr.chg{background:#FFF8D6}.sgr.cx{color:#888}.sgr.cx .ag{text-decoration:line-through}
 .sgh{font-size:10px;color:#5A6275;border-top:0;padding-top:6px;padding-bottom:0}
-.sgn{display:flex;align-items:center;gap:5px;min-width:0}.sgs{font-size:11px;color:#5A6275}.sgv{font-size:10px;font-weight:700;border-radius:3px;padding:0 5px;background:#E6E9F0;color:var(--priD)}
+.sgn{display:flex;align-items:center;gap:5px;min-width:0}.sgs{font-size:11px;color:#5A6275}.plc{margin-top:2px;max-width:100%}.sgv{font-size:10px;font-weight:700;border-radius:3px;padding:0 5px;background:#E6E9F0;color:var(--priD)}
 .sgt,.sgb,.sgp{font-size:12px;overflow-wrap:anywhere}.sgx{font-size:12px;color:#888}
 .sgsel{font:inherit;font-size:13px;min-height:34px;border:1px solid #D5D9E0;border-radius:4px;background:#fff;width:100%}.sgsel.un{border-color:#b71c1c;background:#FDECEC}
 .sgund h3{color:#b71c1c}.sgok{color:#2e7d32}.sgno{color:#b71c1c}.sglw small{color:#5A6275;font-size:12px;overflow-wrap:anywhere}
@@ -915,6 +915,14 @@ function attRender(r,msg,isErr){
     if(on)return '<select class="sgs sg'+(src==='S'?'S':'C')+'" data-f="'+fld+'" data-o="あり" title="'+(src==='S'?'黒服が入れた送迎 ':'キャストが予約した送迎 ')+esc(pl)+'"'+dis+'><option value="">--</option><option value="あり" selected>'+(src==='S'?'S':'C')+esc(sp)+'</option></select>';
     return '<select class="sgs" data-f="'+fld+'" data-o=""'+dis+'><option value="" selected>--</option><option value="S">S'+esc(sp)+'</option></select>';
   };
+  // 2026-12-09 迎え場所・送り先の選択 (その向きの送迎が「あり」で、在籍一覧_Dropbox に別の住所がある人だけ)。値 = 住所の文字そのもの ('自宅' か 候補)。サーバーが候補かどうか確かめる
+  var plSel=function(fld,on,cur,alts){
+    if(!on||!alts||!alts.length)return '';
+    var c=cur&&cur!=='自宅'?cur:'自宅',list=['自宅'].concat(alts);
+    if(list.indexOf(c)<0)list.push(c); // 今の値が候補に無い (キャストが書いた場所など) → そのまま選択済みで出す
+    return '<select class="sgs plc" data-f="'+fld+'" data-o="'+esc(c)+'" title="'+esc(c)+'"'+dis+'>'+list.map(function(a){return '<option value="'+esc(a)+'"'+(a===c?' selected':'')+'>'+esc(a==='自宅'?'自宅':shortP(townOf(a)))+'</option>';}).join('')+'</select>';
+  };
+  var townOf=function(a){return String(a||'').normalize('NFKC').replace(/\s*\d+\s*[-ー−‐‑–—]\s*\d+.*$/,'').replace(/\s*\d+\s*番地?.*$/,'').replace(/\s*\d+\s*号.*$/,'').trim();}; // sbTown_ (SougeiBoard.js) と同じ
   var sgt=function(on,t,bin,drv){if(!on)return '';return '<span class="sgt">'+esc(t||'')+(bin?' '+esc(bin):'')+' '+(drv?esc(drv):'<span class="un">未定</span>')+'</span>';};
   var rowHtml=function(x){
     // 2026-11-30 美容: -- / C予約 (キャスト) / S予約 (黒服) / 同伴 20:00 / 撮影 19:30。黒服がここで選べるのは -- と S予約 だけ (S予約 = hairT '◯' = ヘアメイクあり・時刻なし)。時間指定・C予約は表示のみ
@@ -930,7 +938,7 @@ function attRender(r,msg,isErr){
       '<span class="smr"></span><span class="chv" aria-hidden="true"></span>'+ // 2026-11-30 スマホ (600px 以下): 閉じた行の札 (atSum が中の入力欄から作る) と開閉の印。PC/iPad では出ない
       '<label class="f sx"><span class="lb">状態</span>'+stSel+'</label>'+
       '<div class="r2">'+fd('t k-tin','出勤',inpT('tin',x.tin,x.arrive||x.shift,'dl_in'))+f('t k-tout','退勤',inpT('tout',x.tout,x.leaveW,'dl_out').replace('placeholder="'+esc(x.leaveW?x.leaveW+' (アプリ)':'')+'"','data-lw="'+esc(x.leaveW)+'" placeholder="'+esc(x.leaveW?x.leaveW+' (アプリ)':'ラスト')+'"'))+fd('h k-h','勤務H','<span class="ro" title="出勤・退勤から自動計算">'+esc(x.hours)+'</span>')+fd('h k-tanto','担当','<span class="ro" title="'+esc(x.tanto)+'">'+esc(x.tanto)+'</span>')+fd('h k-area','方面','<span class="ro" title="'+esc(x.area)+'">'+esc(x.area)+'</span>')+fd('h k-hair','美容',hairCell)+'</div>'+
-      '<div class="r3">'+fd('sg k-go','送迎 朝',sgSel('go',x.go,x.goSrc,x.goPlace,x.goCx,x.goFee)+sgt(x.go,x.goT||x.arrive,x.goBin,x.goDrv))+fd('sg k-back','帰',sgSel('back',x.back,x.backSrc,x.backPlace,x.backCx,x.backFee)+sgt(x.back,x.leaveW,x.backBin,x.backDrv))+f('s k-sougei','送迎額','<select data-f="sougei" data-o="'+esc(x.sougei)+'" data-num="1"'+((x.goFee==='有'||x.backFee==='有')?' class="cxfee"':'')+dis+'>'+opts(SOUGEI_AMT,x.sougei)+'</select>'+((x.goFee==='有'||x.backFee==='有')&&!x.sougei?'<span class="sgt"><span class="un">送迎額 未入力</span></span>':''))+'<button type="button" class="dtb">詳細 ▼</button></div>'+
+      '<div class="r3">'+fd('sg k-go','送迎 朝',sgSel('go',x.go,x.goSrc,x.goPlace,x.goCx,x.goFee)+(x.goCx?'':plSel('pick',x.go,x.pick,x.pickAlts))+sgt(x.go,x.goT||x.arrive,x.goBin,x.goDrv))+fd('sg k-back','帰',sgSel('back',x.back,x.backSrc,x.backPlace,x.backCx,x.backFee)+(x.backCx?'':plSel('drop',x.back,x.drop,x.dropAlts))+sgt(x.back,x.leaveW,x.backBin,x.backDrv))+f('s k-sougei','送迎額','<select data-f="sougei" data-o="'+esc(x.sougei)+'" data-num="1"'+((x.goFee==='有'||x.backFee==='有')?' class="cxfee"':'')+dis+'>'+opts(SOUGEI_AMT,x.sougei)+'</select>'+((x.goFee==='有'||x.backFee==='有')&&!x.sougei?'<span class="sgt"><span class="un">送迎額 未入力</span></span>':''))+'<button type="button" class="dtb">詳細 ▼</button></div>'+
       '<div class="dtl">'+f('s k-locker','ロッカー',inp('locker',x.locker,20))+f('s k-dress','ドレス',inp('dress',x.dress,20))+f('s k-shoes','靴',inp('shoes',x.shoes,20))+f('s k-charger','充電器',inp('charger',x.charger,20))+f('m k-memo','メモ',inp('memo',x.memo,100))+'</div>'+
       (sm.length?'<div class="sum">'+esc(sm.join(' / '))+'</div>':'')+
       (x.castNote||x.after?'<div class="nt" title="'+esc((x.after?'アフター ':'')+(x.castNote?'連絡: '+x.castNote:''))+'"><div class="ntx">'+(x.after?'<b>アフター</b> ':'')+(x.castNote?'<span class="nc">連絡</span> '+esc(x.castNote):'')+'</div><button type="button" class="ntb" hidden>続き ▼</button></div>':'')+'</div>';
