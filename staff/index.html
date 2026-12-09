@@ -7,8 +7,8 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Prince 黒服">
-<title>黒服ポータル</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Prince Mgmt">
+<title>Management App</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <style>
 :root{--pri:#1F2A44;--priD:#2E4372;--priL:#E6E9F0;--pink:#2E4372;--pinkL:#E6E9F0;--c-att:#2F6FED;--c-shift:#0E9384;--c-salon:#D6457A;--c-sougei:#E07B12;--c-sougeiT:#B45F06;--c-iv:#7B5CD6;--c-sales:#B8860B;--c-navy:#2E4372;--c-warn:#E3A04A;--c-warnL:#FDEBD3;--c-ok:#12B76A;--c-err:#D92D20;--c-ro:#8A92A6}
@@ -542,7 +542,7 @@ header .hq:hover,header .hq[aria-expanded="true"]{background:#fff;color:#1F2A44;
 @media (max-width:360px){.abar button{min-width:112px}header.tday .hdx .nb{min-width:32px;padding:0 6px}header.tday .hdx .nav{gap:2px}header.tday .hdx .adow{margin:0}header.tday .hdx #atd{padding:0 6px;min-width:0}header.tday .hdx .nav .hq{margin-left:0}}
 .lkb{font:inherit;font-size:13px;color:var(--priD);background:none;border:0;text-decoration:underline;cursor:pointer;min-height:32px;padding:0 6px}
 </style></head><body>
-<header><div class="in"><div class="ht"><div class="en">PRINCE CHITOSE</div><h1 id="ttl">黒服ポータル</h1></div><button id="back" hidden>← TOP</button></div><div id="hdx" class="hdx" hidden></div></header>
+<header><div class="in"><div class="ht"><div class="en">PRINCE CHITOSE</div><h1 id="ttl">Management App</h1></div><button id="back" hidden>← TOP</button></div><div id="hdx" class="hdx" hidden></div></header>
 <div class="wrap" id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -608,7 +608,7 @@ function route(){
   $('app').setAttribute('data-v',v||'');document.querySelector('header').setAttribute('data-v',v||'');hpClose(); // 2026-11-28 機能の色 (CSS の --vc)
   $('back').hidden=!VIEWS[v];
   $('back').textContent=v==='cast'?'← 売上':'← TOP';
-  if(!VIEWS[v]){$('ttl').textContent='黒服ポータル';top_();return;}
+  if(!VIEWS[v]){$('ttl').textContent='Management App';top_();return;}
   $('ttl').textContent=VIEWS[v].t;
   var el=$('app');
   if(VIEWS[v].all){el.innerHTML=gdHtml(v)+'<div id="body"></div><div class="upd" id="upd"></div>';VIEWS[v].run();return;} // 店を選ばない画面 (出勤一覧 = 4 店まとめて)
@@ -725,7 +725,7 @@ function top_(){ // 2026-11-28 H: 色つきの大きい札 (出勤・シフト�
       '<a class="big" href="'+INTERVIEW+'&f=closing" target="_blank" rel="noopener">クロージング<small>体験後の打診・入店</small></a>')+
     cat('--c-navy','投稿生成','あとで作り直し',
       '<button class="big" data-v="post">投稿生成<small>お知らせ文を作って投稿予定へ</small></button>')+
-    '<div class="upd">黒服ポータル　<button type="button" class="lkb" id="gdreset">画面の説明の帯を出し直す</button></div>';
+    '<div class="upd">Management App　<button type="button" class="lkb" id="gdreset">画面の説明の帯を出し直す</button></div>';
   [].forEach.call(document.querySelectorAll('button.big,button.tc'),function(b){b.onclick=function(){go(b.getAttribute('data-v'));};});
   $('gdreset').onclick=function(){Object.keys(GUIDE).forEach(function(k){lsSet('staffGd_'+k,'');});$('gdreset').textContent='戻しました (各画面の上に出ます)';};
 }

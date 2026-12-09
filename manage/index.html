@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Management App</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;background:#E9EDF4;color:#1B2230}
+.wrap{max-width:900px;margin:0 auto;min-height:100vh;background:#fff}
+header{background:#1F3864;color:#fff;padding:26px 28px}
+header .en{font-size:12px;letter-spacing:.2em;color:#D6DEEE}
+header h1{margin:4px 0 0;font-size:30px;font-weight:900;letter-spacing:.04em}
+.sub{padding:16px 28px 0;font-size:14px;color:#4B5563}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;padding:22px 28px 36px}
+a.card{display:block;text-decoration:none;color:#1B2230;background:#F2F4F8;border:1px solid #D9DEE8;border-left:8px solid #1F3864;border-radius:10px;padding:22px 22px}
+a.card.g{border-left-color:#1E7B45}a.card.b{border-left-color:#2B5BA8}
+a.card .t{font-size:24px;font-weight:900}
+a.card .d{margin-top:8px;font-size:14px;color:#4B5563;line-height:1.6}
+.back{display:inline-block;margin:18px 28px 0;font-size:14px;color:#1F3864;text-decoration:none;font-weight:700}
+.hide{display:none}
+</style></head><body><div class="wrap">
+<header><div class="en">PRINCE</div><h1 id="ttl">Management App</h1></header>
+<div id="v-top">
+  <div class="sub">店を選んでください</div>
+  <div class="grid">
+    <a class="card" href="#sapporo"><div class="t">Prince 札幌</div><div class="d">売上の比較（月別・年間）</div></a>
+    <a class="card" href="../staff/"><div class="t">Prince 千歳</div><div class="d">出勤簿・美容室・送迎・シフト・面接枠</div></a>
+  </div>
+</div>
+<div id="v-sapporo" class="hide">
+  <a class="back" href="#top">← Management App</a>
+  <div class="sub">Prince 札幌　（キーが必要です）</div>
+  <div class="grid">
+    <a class="card g" href="../kikan/#month"><div class="t">月別比較</div><div class="d">今年と去年・今月と先月の売上、客数、出勤</div></a>
+    <a class="card b" href="../kikan/#year"><div class="t">年間比較</div><div class="d">店ごと・月ごとの一覧（周年・賞金レース・誕生日）</div></a>
+  </div>
+</div>
+<script>
+function show(){var h=location.hash==='#sapporo'?'sapporo':'top';
+document.getElementById('v-top').className=h==='top'?'':'hide';
+document.getElementById('v-sapporo').className=h==='sapporo'?'':'hide';
+document.getElementById('ttl').textContent=h==='sapporo'?'Prince 札幌':'Management App';
+document.title=h==='sapporo'?'Prince 札幌 | Management App':'Management App';}
+window.addEventListener('hashchange',show);show();
+</script></div></body></html>

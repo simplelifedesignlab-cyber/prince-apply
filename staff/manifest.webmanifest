@@ -1,6 +1,6 @@
 {
- "name": "Prince 黒服",
- "short_name": "Prince 黒服",
+ "name": "Prince Management App",
+ "short_name": "Prince Mgmt",
  "start_url": "./#today",
  "scope": "./",
  "display": "standalone",
