@@ -26,6 +26,9 @@
   .rctl { min-width: 0; }
   .cols > .side { min-width: 0; overflow: hidden; }
   .rctl select { background: #FFA726; border: none; font-family: inherit; font-size: 14px; font-weight: 700; padding: 9px 18px; border-radius: 6px; color: #1B2230; max-width: 100%; }
+  .rctl .mbtn { background: #E5E7EB; border: none; font-family: inherit; font-size: 14px; font-weight: 700; padding: 9px 18px; border-radius: 6px; color: #1B2230; cursor: pointer; }
+  .rctl .mbtn.on, .rctl select.on { background: #FFA726; }
+  .rctl select.off { background: #E5E7EB; }
   .controls { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; padding: 18px 48px; background: #F2F4F8; border-bottom: 1px solid #D9DEE8; }
   .controls select { background: #FFA726; border: none; font-family: inherit; font-size: 14px; font-weight: 700; padding: 9px 18px; border-radius: 6px; color: #1B2230; max-width: 100%; }
   .controls .lab { font-size: 14px; font-weight: 500; }
@@ -132,7 +135,7 @@
   <div class="hdr"><select class="storesel" id="selStore" aria-label="店をえらぶ"></select><div class="datenote" id="hdrDate"></div></div>
   <div class="cols">
     <div class="side"><div class="rctl"><span class="exp">今年 1/1〜最新日 vs 去年の同じ日まで（固定）</span></div><div id="sideL"></div></div>
-    <div class="side"><div class="rctl"><span class="lab">見たい月</span><select id="selView" aria-label="見たい月"></select></div><div id="sideR"></div></div>
+    <div class="side"><div class="rctl"><span class="lab">見たい月</span><select id="selView" aria-label="見たい月"></select><button type="button" id="btnPrev" class="mbtn on">先月対比</button><select id="selCmp" class="off" aria-label="比べたい月"></select></div><div id="sideR"></div></div>
   </div>
   <div class="foot" id="footNote"></div>
   <div class="bottom">
@@ -415,7 +418,11 @@ function bootMonth() {
   };
   monthOpts(viewSel);
   viewSel.value = "cur";
-  const cmpVal = () => { const v = E.resolveMonth(viewSel.value, latest); const c = E.addMonths(v.y, v.m, -1); return c.y + "-" + c.m; };
+  const cmpSel = document.getElementById("selCmp"), btnPrev = document.getElementById("btnPrev");
+  cmpSel.appendChild(opt("", "比べたい月"));
+  for (let y = 2025; y <= latest.y; y++) for (let m = 1; m <= 12; m++) { if (y * 12 + m > latest.y * 12 + latest.m) break; cmpSel.appendChild(opt(`${y}-${m}`, `${y}年${m}月`)); }
+  const prevMode = () => cmpSel.value === "";
+  const cmpVal = () => { if (!prevMode()) return cmpSel.value; const v = E.resolveMonth(viewSel.value, latest); const c = E.addMonths(v.y, v.m, -1); return c.y + "-" + c.m; };
   document.getElementById("hdrDate").textContent = `データは ${lm}/${ld} まで`;
 
   const fmtD = (offv) => { const p = E.parts(E.dstr(offv)); return `${p.y}/${p.m}/${p.d}`; };
@@ -428,6 +435,7 @@ function bootMonth() {
     let band;
     if (isL) band = `昨年対比 (${fmtD(side.pb0)}〜${fmtDmd(side.pb1)} と比較)`;
     else if (side.isDefault) band = `先月対比 (${fmtDmd(side.pb0)}〜${fmtDmd(side.pb1)} と比較)`;
+    else if (side.prev) band = `先月対比 ${side.view.y}年${side.view.m}月 (${fmtDmd(side.pb0)}〜${fmtDmd(side.pb1)} と比較)`;
     else band = `月の比較 ${side.view.y}年${side.view.m}月 vs (${fmtDmd(side.pb0)}〜${fmtDmd(side.pb1)} と比較)`;
     const curLab = isL ? "今年" : (side.isDefault ? "今月" : `${side.view.m}月`);
     const baseLab = isL ? "昨年" : (side.isDefault ? "先月" : `${side.cmp.m}月`);
@@ -555,11 +563,12 @@ function bootMonth() {
     const si = storeSel.value === "all" ? null : Number(storeSel.value);
     const L = E.periodsLeft(latest);
     const R = E.periodsRight(viewSel.value, cmpVal(), latest);
+    btnPrev.classList.toggle("on", prevMode()); cmpSel.classList.toggle("on", !prevMode()); cmpSel.classList.toggle("off", prevMode());
     const sL = { cur: agg(si, L.cur.o0, L.cur.o1), base: agg(si, L.base.o0, L.base.o1), pb0: L.base.o0, pb1: L.base.o1 };
-    const sR = { cur: agg(si, R.cur.o0, R.cur.o1), base: agg(si, R.base.o0, R.base.o1), view: R.view, cmp: R.cmp, isDefault: R.isDefault, pb0: R.base.o0, pb1: R.base.o1 };
+    const sR = { cur: agg(si, R.cur.o0, R.cur.o1), base: agg(si, R.base.o0, R.base.o1), view: R.view, cmp: R.cmp, isDefault: R.isDefault, prev: prevMode(), pb0: R.base.o0, pb1: R.base.o1 };
     document.getElementById("sideL").innerHTML = sideHTML(sL, "L");
     document.getElementById("sideR").innerHTML = sideHTML(sR, "R");
-    const rl = R.isDefault ? "先月対比" : "月の比較";
+    const rl = prevMode() ? "先月対比" : "月の比較";
     document.getElementById("footNote").textContent =
       `今年 ${latest.y}/1/1〜${latest.m}/${latest.d} ／ ${rl}は ${fmtD(R.cur.o0)}〜${fmtDmd(R.cur.o1)} vs ${fmtD(R.base.o0)}〜${fmtDmd(R.base.o1)} ／ 同じ日数で比較`;
     document.getElementById("chart").innerHTML = chartSVG(si);
@@ -574,6 +583,8 @@ function bootMonth() {
   }
   storeSel.addEventListener("change", render);
   viewSel.addEventListener("change", render);
+  cmpSel.addEventListener("change", render);
+  btnPrev.addEventListener("click", () => { cmpSel.value = ""; render(); });
   render();
 }
 </script>
