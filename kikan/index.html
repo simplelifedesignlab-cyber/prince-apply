@@ -623,7 +623,7 @@ function start() {
   if (location.hash !== "#month" && location.hash !== "#year") history.replaceState(null, "", location.pathname + location.search + "#month");
   showTab();
   let k = ""; try { k = localStorage.getItem("ivKey") || ""; } catch (e) {}
-  if (k) go(k, false); else askKey("");
+  go(k, false); // 札幌は鍵なし (2026-12-09 H 指示)
 }
 function askKey(err) { $("msg").hidden = true; $("gate").hidden = false; $("gateErr").textContent = err; $("keyIn").focus(); }
 function go(k, fromGate) {
