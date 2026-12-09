@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prince 札幌 月別比較</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="店ごとに、今年と去年・今月と先月の売上、客数、出勤を比べる経営向けのダッシュボード。店のプルダウンで切り替え、差と比のカード、2本棒、13か月の推移グラフ、改善提案、要因の表が出る。ネイビーと緑・青の帯のスライド風デザイン。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans JP", system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif; color: #1B2230; background: #E9EDF4; }
+  .wrap { max-width: 1440px; margin: 0 auto; background: #FFFFFF; padding: 0 0 40px; }
+  .hdr { background: #1F3864; color: #fff; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding: 28px 48px; }
+  .hdr .store { font-size: 36px; font-weight: 900; letter-spacing: .04em; }
+  .hdr .datenote { font-size: 14px; color: #D6DEEE; }
+  .controls { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; padding: 18px 48px; background: #F2F4F8; border-bottom: 1px solid #D9DEE8; }
+  .controls select { background: #FFA726; border: none; font-family: inherit; font-size: 14px; font-weight: 700; padding: 9px 18px; border-radius: 6px; color: #1B2230; max-width: 100%; }
+  .controls .lab { font-size: 14px; font-weight: 500; }
+  .controls .exp { font-size: 13px; color: #4B5563; }
+  .cols { display: flex; flex-wrap: wrap; gap: 28px; padding: 0 48px; margin-top: 28px; }
+  .navyband + .cols { margin-top: 10px; }
+  .side { flex: 1 1 560px; min-width: 0; }
+  .band { color: #fff; font-size: 18px; font-weight: 700; padding: 12px 20px; border-radius: 8px; }
+  .band.green { background: #1E7B45; } .band.blue { background: #2B5BA8; }
+  .card { background: #F2F4F8; border-radius: 10px; padding: 14px 22px; margin-top: 14px; }
+  .card .nm { font-size: 14px; font-weight: 700; color: #3A4558; }
+  .card .main { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .card .diff { font-size: 38px; font-weight: 900; }
+  .card .ratio { font-size: 30px; font-weight: 900; }
+  .card .sub { font-size: 13px; color: #4B5563; margin-top: 2px; }
+  .card .none { font-size: 24px; font-weight: 700; color: #888888; padding: 6px 0; }
+  .red { color: #D93025 !important; }
+  .bars { display: flex; gap: 10px; margin-top: 20px; }
+  .bgroup { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .bgroup .t { font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .bgroup .t.green { color: #1E7B45; } .bgroup .t.blue { color: #2B5BA8; }
+  .bgroup .p { font-size: 15px; font-weight: 700; }
+  .barea { display: flex; justify-content: center; align-items: flex-end; gap: 14px; height: 130px; width: 100%; border-bottom: 2px solid #C7CEDB; }
+  .bcol { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; height: 100%; width: 34%; }
+  .bcol .bv { font-size: 12px; font-weight: 700; color: #1B2230; }
+  .bcol .bv.base { color: #3A4558; }
+  .bar { width: 100%; min-height: 0; border-radius: 3px 3px 0 0; }
+  .bar.grey { background: #A6A6A6; } .bar.green { background: #1E7B45; } .bar.blue { background: #2B5BA8; }
+  .bgroup .labs { display: flex; gap: 14px; width: 100%; justify-content: center; font-size: 13px; color: #3A4558; }
+  .bgroup .labs span { width: 34%; text-align: center; }
+  .foot { color: #4B5563; font-size: 12px; padding: 0 48px; margin-top: 14px; }
+  .bottom { display: flex; flex-wrap: wrap; gap: 28px; padding: 0 48px; margin-top: 32px; }
+  .bottom .chartbox { flex: 1.15 1 560px; min-width: 0; }
+  .chartnote { color: #4B5563; font-size: 12px; margin-top: 4px; }
+  .bottom .advicebox { flex: 1 1 560px; min-width: 0; }
+  .sec-title { font-size: 20px; font-weight: 900; color: #1F3864; margin-bottom: 8px; }
+  .advice { font-size: 16px; line-height: 1.7; white-space: pre-wrap; }
+  .navyband { background: #1F3864; color: #fff; font-size: 17px; font-weight: 700; padding: 11px 20px; border-radius: 8px; margin: 36px 48px 0; }
+  table.det { border-collapse: collapse; width: 100%; font-size: 14px; }
+  table.det th, table.det td { padding: 9px 10px; text-align: right; }
+  table.det th:first-child, table.det td:first-child { text-align: left; }
+  table.det th { font-weight: 700; font-size: 13px; color: #3A4558; }
+  table.det td { border-bottom: 1px solid #E3E7EF; }
+  table.det td:last-child { font-weight: 700; }
+  .detL th { background: #E8F3EC; } .detR th { background: #E6EDF8; }
+  .decomp { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .decomp td { padding: 6px 8px; }
+  .decomp tr:last-child td { border-top: 2px solid #1F3864; }
+  .decomp .amt { text-align: right; white-space: nowrap; width: 130px; }
+  .barzone { display: flex; align-items: center; height: 16px; }
+  .barzone .neg { flex: 1; display: flex; justify-content: flex-end; }
+  .barzone .pos { flex: 1; }
+  .hbar { height: 14px; }
+  .factors { font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
+  .factors .fh { font-weight: bold; }
+  .note { font-size: 12px; color: #4B5563; padding: 0 48px; margin-top: 26px; line-height: 1.7; }
+  @media (max-width: 700px) {
+    .hdr { padding: 20px 16px; }
+    .hdr .store { font-size: 26px; }
+    .controls { padding: 14px 16px; }
+    .cols, .bottom { padding: 0 16px; }
+    .foot, .note { padding: 0 16px; }
+    .navyband { margin: 30px 16px 0; }
+    .card { padding: 14px; }
+    .card .main { flex-wrap: wrap; }
+    .card .diff { font-size: 30px; white-space: nowrap; }
+    .card .ratio { font-size: 24px; white-space: nowrap; }
+    table.det { display: block; overflow-x: auto; white-space: nowrap; }
+  }
+</style>
+<style>
+  .topband { background: #1F3864; color: #fff; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 12px 48px; border-bottom: 1px solid #16294d; }
+  .topband .brand { font-size: 17px; font-weight: 900; letter-spacing: .04em; }
+  .topband a { color: #D6DEEE; text-decoration: none; font-size: 15px; font-weight: 700; padding: 5px 14px; border-radius: 6px; }
+  .topband a.on { background: #fff; color: #1F3864; }
+  #msg { padding: 28px 48px; font-size: 15px; color: #3A4558; }
+  #msg.err { color: #D93025; }
+  #gate { padding: 28px 48px; background: #F2F4F8; border-bottom: 1px solid #D9DEE8; }
+  #gate .gl { font-size: 14px; font-weight: 700; margin-right: 10px; }
+  #gate input { font-family: inherit; font-size: 15px; padding: 8px 12px; border: 1px solid #C7CEDB; border-radius: 6px; width: 220px; max-width: 100%; }
+  #gate button { font-family: inherit; font-size: 14px; font-weight: 700; padding: 9px 20px; border: 0; border-radius: 6px; background: #1F3864; color: #fff; cursor: pointer; margin-left: 8px; }
+  #gate .ge { color: #D93025; font-size: 14px; margin-top: 8px; min-height: 1em; }
+  .yscroll { overflow-x: auto; margin: 18px 48px 0; }
+  table.yr { border-collapse: collapse; font-size: 14px; white-space: nowrap; width: 100%; }
+  table.yr th { background: #1F3864; color: #fff; font-weight: 700; font-size: 13px; padding: 9px 10px; text-align: right; position: sticky; top: 0; }
+  table.yr td { padding: 8px 10px; text-align: right; border-bottom: 1px solid #E3E7EF; }
+  table.yr th.l, table.yr td.l { text-align: left; }
+  table.yr tr:nth-child(even) td { background: #EAEEF6; }
+  table.yr td.ev-gold { background: #FFD966 !important; } table.yr td.ev-blue { background: #B3D8FF !important; } table.yr td.ev-pink { background: #F8CBD8 !important; }
+  @media (max-width: 700px) { .topband { padding: 10px 16px; } #msg, #gate { padding: 20px 16px; } .yscroll { margin: 14px 16px 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topband"><span class="brand">Prince 札幌</span><a href="#month" id="tabMonth">月別比較</a><a href="#year" id="tabYear">年間比較</a></div>
+  <div id="gate" hidden><span class="gl">キーを入れてください</span><input id="keyIn" type="password" autocomplete="off" aria-label="キー"><button id="keyGo">開く</button><div class="ge" id="gateErr"></div></div>
+  <div id="msg" hidden></div>
+  <div id="vMonth" hidden>
+  <div class="hdr"><div class="store" id="hdrStore">全体</div><div class="datenote" id="hdrDate"></div></div>
+  <div class="controls">
+    <span class="lab">店</span><select id="selStore" aria-label="店をえらぶ"></select>
+    <span class="exp">◀ 店をえらぶ（全店＝全体）。左は今年 1/1〜最新日 vs 去年の同じ日まで（固定）</span>
+    <span class="lab">見たい月</span><select id="selView" aria-label="見たい月"></select>
+    <span class="lab">比べる月</span><select id="selCmp" aria-label="比べる月"></select>
+    <span class="exp">同じ日まで比べます</span>
+  </div>
+  <div class="cols">
+    <div class="side" id="sideL"></div>
+    <div class="side" id="sideR"></div>
+  </div>
+  <div class="foot" id="footNote"></div>
+  <div class="bottom">
+    <div class="chartbox"><div class="sec-title" id="chartTitle"></div><div id="chart"></div><div class="chartnote" id="chartNote"></div></div>
+    <div class="advicebox"><div class="sec-title">改善提案</div><div class="advice" id="advice"></div></div>
+  </div>
+  <div class="navyband">■ 詳しい数字（今の期間 vs 比べる相手）</div>
+  <div class="cols">
+    <div class="side"><table class="det detL" id="detL"></table></div>
+    <div class="side"><table class="det detR" id="detR"></table></div>
+  </div>
+  <div class="cols" style="margin-top:20px">
+    <div class="side"><div class="sec-title" style="font-size:18px">売上の差を3つに分けると（左・昨年対比）</div><table class="decomp" id="decL"></table></div>
+    <div class="side"><div class="sec-title" style="font-size:18px">売上の差を3つに分けると（右・先月対比）</div><table class="decomp" id="decR"></table></div>
+  </div>
+  <div class="navyband">■ 売上が動いた要因（くわしく）</div>
+  <div class="cols">
+    <div class="side"><div class="factors" id="facL"></div></div>
+    <div class="side"><div class="factors" id="facR"></div></div>
+  </div>
+  <div class="note">注: 3つの内訳は計算上のもの（足すと売上の差と一致）。周年・誕生日・キャンペーンは「期間にかかる月の記録」で、売上をいくら動かしたかは表しません。誕生日・キャンペーンは個別の店を選ぶと詳しく出ます（元データは14店分）。客組数は欠けがあるので使っていません。期間の日数が違うと、出勤の分に日数の差が入ります。</div>
+  </div>
+  <div id="vYear" hidden>
+    <div class="hdr"><div class="store" id="yHdr">年間比較</div><div class="datenote">1行 = 1店 × 1か月</div></div>
+    <div class="controls"><span class="lab">店</span><select id="ySel" aria-label="店をえらぶ"></select><span class="exp">全店 = 全部の店を年月順に並べます</span></div>
+    <div class="yscroll"><table class="yr" id="yTbl"></table></div>
+  </div>
+</div>
+<script>
+"use strict";
+let DATA = null;
+/* 期間比較 計算エンジン（設計_期間比較をスライド同形に_2026-12-08 / build_kikan.py / build_slides.py の式を移植） */
+const Engine = (() => {
+const BASE = Date.UTC(2025, 0, 1);
+const DAY = 86400000;
+const dstr = (off) => new Date(BASE + off * DAY);
+const off = (y, m, d) => Math.round((Date.UTC(y, m - 1, d) - BASE) / DAY);
+const parts = (dt) => ({ y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate()});
+const eom = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+function addMonths(y, m, n) { const t = (y * 12 + (m - 1)) + n; return { y: Math.floor(t / 12), m: (t % 12) + 1};}
+
+function makeAgg(recs) {
+return function agg(si, o0, o1) {
+let S = 0, K = 0, A = 0; const days = new Set();
+for (const r of recs) {
+if (r[1] < o0 || r[1] > o1) continue;
+if (si!== null && r[0]!== si) continue;
+S += r[2]; K += r[3]; A += r[4];
+if (r[2] > 0) days.add(si === null? r[1]: r[1]);
+}
+return { S, K, A, days: days.size};
+};
+}
+
+/* Python の format(x, ",.0f") / ",.1f" 相当（丸めは四捨五入ではなく Python と同じ銀行丸めに寄せる） */
+function roundHalfEven(x, digits) {
+const p = Math.pow(10, digits);
+const v = x * p;
+const f = Math.floor(v), diff = v - f;
+let r;
+if (diff > 0.5) r = f + 1; else if (diff < 0.5) r = f; else r = (f % 2 === 0)? f: f + 1;
+return r / p;
+}
+function fmtNum(x, digits) {
+const neg = x < 0; const v = roundHalfEven(Math.abs(x), digits);
+let s = v.toFixed(digits);
+const [i, d] = s.split(".");
+const gi = i.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+return (neg && v!== 0? "-": "") + gi + (d? "." + d: "");
+}
+function fmt2(x) { /* %.2f */
+const neg = x < 0; const v = roundHalfEven(Math.abs(x), 2);
+return (neg && v!== 0? "-": "") + v.toFixed(2);
+}
+function money(v, signed) {
+const a = Math.abs(v);
+const s = a >= 1e8? fmt2(a / 1e8) + "億円": fmtNum(a / 1e4, a >= 1e7? 0: 1) + "万円";
+if (signed) return (v >= 0? "▲": "▼") + s;
+return v >= 0? s: "−" + s;
+}
+function moneyS(v, signed) {
+const a = Math.abs(v);
+const s = a >= 1e8? fmt2(a / 1e8) + "億円": fmtNum(a / 1e4, 0) + "万円";
+return signed? (v >= 0? "▲": "▼") + s: s;
+}
+function pstr(p) {
+if (p === null || p === undefined ||!isFinite(p)) return "―";
+return (p >= 0? "▲": "▼") + fmtNum(Math.abs(p) * 100, 1) + "%";
+}
+function pct(c, b) { return b? c / b - 1: null;}
+function arrow(v) { return v >= 0? "▲": "▼";}
+function diffTxt(kind, d) {
+if (kind === "s") return money(d, true);
+return arrow(d) + fmtNum(Math.abs(d), 0) + (kind === "k"? "人": "人日");
+}
+function valTxt(kind, v) {
+return kind === "s"? money(v): fmtNum(v, 0) + (kind === "k"? "人": "人日");
+}
+function decomp(b, c) {
+const att = b.A > 0? (c.A - b.A) * b.S / b.A: null;
+const shu = (b.A > 0 && b.K > 0)? (c.K - c.A * b.K / b.A) * b.S / b.K: null;
+const uni = b.K > 0? c.S - c.K * b.S / b.K: null;
+return { att, shu, uni};
+}
+function hasBase(b) { return b && b.S > 0;}
+function okSide(b) { return hasBase(b) && b.K > 0 && b.A > 0;}
+
+function advice(b, c, baseLabel) {
+const { att, shu, uni} = decomp(b, c);
+const facs = [["att", att], ["shu", shu], ["uni", uni]];
+const neg = facs.filter(([, v]) => v!== null && v < 0).sort((x, y) => x[1] - y[1]);
+const pos = facs.filter(([, v]) => v!== null && v > 0).sort((x, y) => y[1] - x[1]);
+const lines = [];
+for (const [k, v] of neg.slice(0, 3)) {
+const amt = money(-v);
+if (k === "att") lines.push(`出勤が${baseLabel}より${fmtNum(b.A - c.A, 0)}人日少ない。シフトを${fmtNum(b.A - c.A, 0)}人日戻すと約${amt}増。`);
+else if (k === "shu") lines.push(`1人の出勤あたりのお客様が${fmtNum(b.K / b.A, 1)}人→${fmtNum(c.A? c.K / c.A: 0, 1)}人に減少。呼び込み・指名の強化で約${amt}増。`);
+else {
+const u0 = b.S / b.K, u1 = c.K? c.S / c.K: 0;
+lines.push(`お客様1人あたりの売上が${fmtNum(u0 - u1, 0)}円下がった(${fmtNum(u0, 0)}→${fmtNum(u1, 0)}円)。セット・ボトル提案で約${amt}増。`);
+}
+}
+if (!neg.length) lines.push(`出勤・集客力・客単価がそろって${baseLabel}を上回っている。今のやり方を続けましょう。`);
+if (pos.length && lines.length < 3) {
+const nm = { att: "出勤が増えて", shu: "お客様が増えて", uni: "お客様1人あたりの売上が上がり"}[pos[0][0]];
+lines.push(`強み: ${nm}${money(pos[0][1])}のプラス。維持しましょう。`);
+}
+if (!lines.length) lines.push("比較できる要因がありません。");
+return lines.slice(0, 3);
+}
+function adviceFor(L, R) {
+if (okSide(L.base)) return { src: "L", lines: advice(L.base, L.cur, "昨年")};
+if (okSide(R.base)) return { src: "R", lines: ["昨年データなし。先月との比較:"].concat(advice(R.base, R.cur, "先月").slice(0, 2))};
+return { src: "-", lines: ["比較できる期間のデータがたまるまでお待ちください。"]};
+}
+
+/* 期間。latest = {y,m,d} */
+function periodsLeft(latest) {
+const cur = { o0: off(latest.y, 1, 1), o1: off(latest.y, latest.m, latest.d)};
+const base = { o0: off(latest.y - 1, 1, 1), o1: off(latest.y - 1, latest.m, latest.d)};
+return { cur, base};
+}
+function resolveMonth(sel, latest) {
+if (sel === "cur") return { y: latest.y, m: latest.m};
+if (sel === "prev") return addMonths(latest.y, latest.m, -1);
+const [y, m] = sel.split("-").map(Number); return { y, m};
+}
+function monthPeriod(ym, latest) {
+const last = Math.min(eom(ym.y, ym.m), ym.y * 10000 + ym.m * 100 + 0, 0); // placeholder
+const endDay = Math.min(eom(ym.y, ym.m), latest.d + (0));
+const o0 = off(ym.y, ym.m, 1);
+const o1 = off(ym.y, ym.m, Math.min(eom(ym.y, ym.m), latest.d));
+return { o0, o1};
+}
+function periodsRight(viewSel, cmpSel, latest) {
+const v = resolveMonth(viewSel, latest), c = resolveMonth(cmpSel, latest);
+const cur = monthPeriod(v, latest), base = monthPeriod(c, latest);
+const isDefault = v.y === latest.y && v.m === latest.m && c.y === addMonths(latest.y, latest.m, -1).y && c.m === addMonths(latest.y, latest.m, -1).m;
+return { cur, base, view: v, cmp: c, isDefault};
+}
+function monthsSeries(agg, si, latest) {
+const out = [];
+for (let i = -12; i <= 0; i++) {
+const ym = addMonths(latest.y, latest.m, i);
+const last = i === 0? latest.d: eom(ym.y, ym.m);
+const c = agg(si, off(ym.y, ym.m, 1), off(ym.y, ym.m, Math.min(last, eom(ym.y, ym.m))));
+const py = { y: ym.y - 1, m: ym.m};
+const plast = Math.min(last, eom(py.y, py.m));
+const p = agg(si, off(py.y, py.m, 1), off(py.y, py.m, plast));
+out.push({ y: ym.y, m: ym.m, label: (i === -12 || ym.m === 1)? `${ym.m}月 '${String(ym.y).slice(2)}`: `${ym.m}月`, c, p: p.days? p: null});
+}
+return out;
+}
+
+/* 年間一覧_元 の要因（build_kikan.py の pick/j/sumL/top と同じ） */
+function monthsIn(period) {
+const a = parts(dstr(period.o0));
+const startOff = off(a.y, a.m, 1);
+return (fy, fm) => { const fo = off(fy, fm, 1); return fo >= startOff && fo <= period.o1;};
+}
+function jList(fac, si, colIdx, period, storeName) {
+if (si === null) return "（店を選ぶと詳しく出ます）";
+const inP = monthsIn(period); const items = [];
+for (const f of fac) {
+if (f[2]!== si ||!inP(f[0], f[1])) continue;
+const v = f[colIdx]; if (v) items.push(`${f[1]}月${v}`);
+}
+return items.join("／");
+}
+function birthdaySum(fac, si, period) {
+const inP = monthsIn(period); let s = 0;
+for (const f of fac) { if ((si === null || f[2] === si) && inP(f[0], f[1])) s += f[5] || 0;}
+return s;
+}
+function campTop(fac, si, period) {
+if (si === null) return "（店を選ぶと詳しく出ます）";
+const inP = monthsIn(period);
+for (const f of fac) {
+if (f[2]!== si ||!inP(f[0], f[1])) continue;
+if (f[7]) return f[7].split("\n").slice(0, 5).join(" ／ ");
+}
+return "";
+}
+const nz = (x) => (x === "" || x === null || x === undefined? "なし": x);
+
+function factorTexts(fac, si, P, cur, base) {
+const dc = decomp(base, cur);
+let numTxt;
+if (!(base.S > 0)) {
+numTxt = "比べる相手の期間に営業実績が無いため、比べられません。";
+} else {
+const diff = cur.S - base.S;
+const p = pct(cur.S, base.S);
+const ptxt = p === null ? "―" : (p >= 0 ? "▲" : "▼") + fmtNum(Math.abs(p) * 100, 1) + "%";
+const facArr = [["出勤の分", dc.att], ["集客力の分", dc.shu], ["客単価の分", dc.uni]];
+const valid = facArr.filter(([, v]) => v !== null);
+let big = "";
+if (valid.length) {
+let best = valid[0];
+for (const it of valid) if (Math.abs(it[1]) > Math.abs(best[1])) best = it;
+const sv = best[1] / 1e4;
+const sTxt = (sv >= 0 ? "+" : "-") + fmtNum(Math.abs(sv), 1);
+big = `3つに分けると、いちばん大きいのは${best[0]}（${sTxt}万円）です。`;
+}
+numTxt = `売上は${fmtNum(Math.abs(diff) / 1e4, 1)}万円${diff >= 0 ? "増えました" : "減りました"}（${ptxt}）。${big}`;
+}
+const shunen = `今の期間にかかる月: ${nz(jList(fac, si, 3, P.cur))}　／　比べる相手の月: ${nz(jList(fac, si, 3, P.base))}`;
+const tanjo = `今の期間の月: ${nz(jList(fac, si, 4, P.cur))}（売上 合計 ${fmtNum(birthdaySum(fac, si, P.cur) / 1e4, 0)}万円）　／　比べる相手の月: ${nz(jList(fac, si, 4, P.base))}（売上 合計 ${fmtNum(birthdaySum(fac, si, P.base) / 1e4, 0)}万円）`;
+const camp = `今の期間の月: ${nz(jList(fac, si, 6, P.cur))}　上位: ${campTop(fac, si, P.cur)}\n比べる相手の月: ${nz(jList(fac, si, 6, P.base))}　上位: ${campTop(fac, si, P.base)}`;
+let shukkin;
+if (cur.days > 0 && base.days > 0 && cur.K > 0 && base.K > 0) {
+shukkin = `1日あたり出勤 ${fmtNum(cur.A / cur.days, 1)} → 相手 ${fmtNum(base.A / base.days, 1)} 人日　／　客単価 ${fmtNum(cur.S / cur.K, 0)} 円（相手 ${fmtNum(base.S / base.K, 0)} 円）`;
+} else shukkin = "―";
+return [
+["【数字から】", numTxt],
+["【周年・リニューアル】", shunen],
+["【誕生日Cast（月の上位）】", tanjo],
+["【キャンペーン】", camp],
+["【出勤・客単価】", shukkin],
+];
+}
+
+function detailRows(cur, base) {
+const row = (name, cv, bv, fmt) => ({ name, cv, bv, fmt});
+const per = (t) => ({ u: t.K > 0? t.S / t.K: null, pa: t.A > 0? t.K / t.A: null, pd: t.days > 0? t.S / t.days: null});
+const pc = per(cur), pb = per(base);
+return [
+row("総売上", cur.S, base.S, "yen"),
+row("出勤（人日）", cur.A, base.A, "num"),
+row("客数", cur.K, base.K, "num"),
+row("客単価", pc.u, pb.u, "yen"),
+row("出勤1人あたり客数", pc.pa, pb.pa, "dec2"),
+row("営業日数", cur.days, base.days, "num"),
+row("1日あたり売上", pc.pd, pb.pd, "yen"),
+];
+}
+
+return { BASE, dstr, off, parts, eom, addMonths, makeAgg, fmtNum, fmt2, money, moneyS, pstr, pct, diffTxt, valTxt, decomp, hasBase, okSide, advice, adviceFor, periodsLeft, periodsRight, resolveMonth, monthsSeries, factorTexts, detailRows};
+})();
+if (typeof module!== "undefined") module.exports = Engine;
+
+</script>
+<script>
+let monthBooted = false;
+function bootMonth() {
+  if (monthBooted) return; monthBooted = true;
+  const E = Engine;
+  const agg = E.makeAgg(DATA.recs);
+  const [ly, lm, ld] = DATA.latest.split("-").map(Number);
+  const latest = { y: ly, m: lm, d: ld };
+  const storeSel = document.getElementById("selStore");
+  const viewSel = document.getElementById("selView");
+  const cmpSel = document.getElementById("selCmp");
+  const opt = (v, t) => { const o = document.createElement("option"); o.value = v; o.textContent = t; return o; };
+  storeSel.appendChild(opt("all", "全店"));
+  DATA.stores.forEach((s, i) => storeSel.appendChild(opt(String(i), s)));
+  const monthOpts = (sel) => {
+    sel.appendChild(opt("cur", "今月（最新）"));
+    sel.appendChild(opt("prev", "先月"));
+    for (let y = 2025; y <= 2027; y++) for (let m = 1; m <= 12; m++) sel.appendChild(opt(`${y}-${m}`, `${y}年${m}月`));
+  };
+  monthOpts(viewSel); monthOpts(cmpSel);
+  viewSel.value = "cur"; cmpSel.value = "prev";
+  document.getElementById("hdrDate").textContent = `データは ${lm}/${ld} まで`;
+
+  const fmtD = (offv) => { const p = E.parts(E.dstr(offv)); return `${p.y}/${p.m}/${p.d}`; };
+  const fmtDmd = (offv) => { const p = E.parts(E.dstr(offv)); return `${p.m}/${p.d}`; };
+
+  function sideHTML(side, kind) {
+    const { cur, base } = side;
+    const isL = kind === "L";
+    const col = isL ? "green" : "blue";
+    let band;
+    if (isL) band = `昨年対比 (${fmtD(side.pb0)}〜${fmtDmd(side.pb1)} と比較)`;
+    else if (side.isDefault) band = `先月対比 (${fmtDmd(side.pb0)}〜${fmtDmd(side.pb1)} と比較)`;
+    else band = `月の比較 ${side.view.y}年${side.view.m}月 vs (${fmtDmd(side.pb0)}〜${fmtDmd(side.pb1)} と比較)`;
+    const curLab = isL ? "今年" : (side.isDefault ? "今月" : `${side.view.m}月`);
+    const baseLab = isL ? "昨年" : (side.isDefault ? "先月" : `${side.cmp.m}月`);
+    const metrics = [
+      { nm: "売上", k: "s", cv: cur.S, bv: base.S },
+      { nm: "客数", k: "k", cv: cur.K, bv: base.K },
+      { nm: "出勤", k: "a", cv: cur.A, bv: base.A },
+    ];
+    let h = `<div class="band ${col}">${band}</div>`;
+    for (const mt of metrics) {
+      h += `<div class="card"><div class="nm">${mt.nm}</div>`;
+      if (!(mt.bv > 0)) {
+        h += `<div class="none">比較できません</div>`;
+      } else {
+        const d = mt.cv - mt.bv;
+        const red = d < 0 ? " red" : "";
+        h += `<div class="main"><span class="diff${red}">${E.diffTxt(mt.k, d)}</span><span class="ratio${red}">${E.pstr(E.pct(mt.cv, mt.bv))}</span></div>`;
+        h += `<div class="sub">${curLab} ${E.valTxt(mt.k, mt.cv)} ／ ${baseLab} ${E.valTxt(mt.k, mt.bv)}</div>`;
+      }
+      h += `</div>`;
+    }
+    /* 2本棒 */
+    const unit = Math.max(cur.S, base.S) >= 1e8 ? 1e8 : 1e4;
+    const unitName = unit === 1e8 ? "億円" : "万円";
+    const sNum = (v) => unit === 1e8 ? E.fmt2(v / 1e8) : E.fmtNum(v / 1e4, 0);
+    h += `<div class="bars">`;
+    for (const mt of metrics) {
+      const title = mt.k === "s" ? `売上（${unitName}）` : (mt.k === "k" ? "客数（人）" : "出勤（人日）");
+      const ymax = Math.max(mt.cv, mt.bv, 1);
+      const nb = mt.k === "s" ? sNum(mt.bv) : E.fmtNum(mt.bv, 0);
+      const nc = mt.k === "s" ? sNum(mt.cv) : E.fmtNum(mt.cv, 0);
+      const pr = mt.bv > 0 ? E.pstr(E.pct(mt.cv, mt.bv)) : "―";
+      const red = (mt.bv > 0 && mt.cv - mt.bv < 0) ? " red" : "";
+      h += `<div class="bgroup"><div class="t ${col}">${title}</div><div class="p${red}">${pr}</div>` +
+        `<div class="barea"><div class="bcol"><div class="bv base">${nb}</div><div class="bar grey" style="height:${Math.round(mt.bv / ymax * 96)}px"></div></div>` +
+        `<div class="bcol"><div class="bv">${nc}</div><div class="bar ${col}" style="height:${Math.round(mt.cv / ymax * 96)}px"></div></div></div>` +
+        `<div class="labs"><span>${baseLab}</span><span>${curLab}</span></div></div>`;
+    }
+    h += `</div>`;
+    return h;
+  }
+
+  function detHTML(el, side) {
+    const rows = E.detailRows(side.cur, side.base);
+    let h = `<tr><th>項目</th><th>今の期間</th><th>比べる相手</th><th>差</th><th>比</th></tr>`;
+    for (const r of rows) {
+      const fmt = (v) => v === null ? "―" : (r.fmt === "dec2" ? E.fmtNum(v, 2) : E.fmtNum(v, 0));
+      const dv = (r.cv === null || r.bv === null) ? null : r.cv - r.bv;
+      const pv = (r.cv === null || r.bv === null || r.bv === 0) ? null : r.cv / r.bv - 1;
+      const dCls = dv !== null && dv < 0 ? ' class="red"' : "";
+      const pCls = pv !== null && pv < 0 ? ' class="red"' : "";
+      h += `<tr><td>${r.name}</td><td>${fmt(r.cv)}</td><td>${fmt(r.bv)}</td><td${dCls}>${dv === null ? "―" : fmt(dv)}</td><td${pCls}>${E.pstr(pv)}</td></tr>`;
+    }
+    el.innerHTML = h;
+  }
+
+  function decHTML(el, side, color) {
+    const dc = E.decomp(side.base, side.cur);
+    const items = [["出勤の分", dc.att], ["集客力の分（出勤1人あたり客数）", dc.shu], ["客単価の分", dc.uni]];
+    const max = Math.max(1, ...items.map(([, v]) => Math.abs(v || 0)));
+    let h = "";
+    for (const [nm, v] of items) {
+      let bar = `<div class="barzone"><div class="neg"></div><div class="pos"></div></div>`;
+      if (v !== null) {
+        const w = Math.round(Math.abs(v) / max * 100);
+        if (v < 0) bar = `<div class="barzone"><div class="neg"><div class="hbar" style="width:${w}%;background:#D93025"></div></div><div class="pos"></div></div>`;
+        else bar = `<div class="barzone"><div class="neg"></div><div class="pos"><div class="hbar" style="width:${w}%;background:${color}"></div></div></div>`;
+      }
+      h += `<tr><td>${nm}</td><td>${bar}</td><td class="amt">${v === null ? "―" : E.fmtNum(v, 0)}</td></tr>`;
+    }
+    const tot = items.reduce((a, [, v]) => a + (v || 0), 0);
+    h += `<tr><td><b>合計（＝総売上の差）</b></td><td></td><td class="amt"><b>${E.fmtNum(tot, 0)}</b></td></tr>`;
+    el.innerHTML = h;
+  }
+
+  function facHTML(el, si, P, curAgg, baseAgg) {
+    const ft = E.factorTexts(DATA.fac, si, P, curAgg, baseAgg);
+    el.innerHTML = ft.map(([hd, tx]) => `<div><span class="fh">${hd}</span> ${tx.replace(/\n/g, "<br>")}</div>`).join("");
+  }
+
+  function chartSVG(si) {
+    const ms = E.monthsSeries(agg, si, latest);
+    const maxS = Math.max(1, ...ms.map(x => Math.max(x.c.S, x.p ? x.p.S : 0)));
+    const unit = maxS >= 1e8 ? 1e8 : 1e4;
+    document.getElementById("chartTitle").textContent = `13か月の推移（売上:${unit === 1e8 ? "億円" : "万円"}）`;
+    document.getElementById("chartNote").textContent = `今月は1日〜${latest.d}日の途中経過（昨年も同日まで）。昨年データがない月は昨年の棒なし。`;
+    const W = 744, H = 264, top = 26, bot = 24, L = 38, Rr = 50;
+    const pw = W - L - Rr, ph = H - top - bot;
+    const gw = pw / 13, bw = Math.min(22, gw * 0.32);
+    const maxR = Math.max(1, ...ms.map(x => Math.max(x.c.K, x.c.A)));
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="13か月の推移">`;
+    s += `<g font-size="11" fill="#1B2230"><rect x="${L}" y="2" width="10" height="10" fill="#A6A6A6"/><text x="${L + 14}" y="11">昨年</text>` +
+      `<rect x="${L + 52}" y="2" width="10" height="10" fill="#1F3864"/><text x="${L + 66}" y="11">今年</text>` +
+      `<line x1="${L + 104}" y1="7" x2="${L + 124}" y2="7" stroke="#ED7D31" stroke-width="2"/><circle cx="${L + 114}" cy="7" r="3.5" fill="#ED7D31"/><text x="${L + 128}" y="11">客数(人)</text>` +
+      `<line x1="${L + 196}" y1="7" x2="${L + 216}" y2="7" stroke="#2E75B6" stroke-width="2"/><rect x="${L + 202}" y="3.5" width="7" height="7" fill="#2E75B6"/><text x="${L + 220}" y="11">出勤(人日)</text>` +
+      `<text x="${W - 2}" y="11" text-anchor="end" fill="#4B5563">右軸: 客数・出勤</text></g>`;
+    for (let g = 0; g <= 4; g++) {
+      const y = top + ph - ph * g / 4;
+      const lv = unit === 1e8 ? E.fmt2(maxS * g / 4 / 1e8) : E.fmtNum(maxS * g / 4 / 1e4, 0);
+      const rv = E.fmtNum(maxR * g / 4, 0);
+      s += `<line x1="${L}" y1="${y}" x2="${W - Rr}" y2="${y}" stroke="#E3E6EB" stroke-width="1"/>` +
+        `<text x="${L - 5}" y="${y + 3}" font-size="10" text-anchor="end" fill="#4B5563">${lv}</text>` +
+        `<text x="${W - Rr + 5}" y="${y + 3}" font-size="10" text-anchor="start" fill="#4B5563">${rv}</text>`;
+    }
+    ms.forEach((x, i) => {
+      const cx = L + gw * i + gw / 2;
+      if (x.p) { const h = ph * x.p.S / maxS; s += `<rect x="${cx - bw - 1}" y="${top + ph - h}" width="${bw}" height="${h}" fill="#A6A6A6"/>`; }
+      const h = ph * x.c.S / maxS;
+      s += `<rect x="${cx + 1}" y="${top + ph - h}" width="${bw}" height="${h}" fill="#1F3864"/>`;
+      s += `<text x="${cx}" y="${H - 8}" font-size="10.5" text-anchor="middle" fill="#4B5563">${x.label}</text>`;
+    });
+    const line = (key, color, square) => {
+      let pts = "";
+      ms.forEach((x, i) => { const cx = L + gw * i + gw / 2; const y = top + ph - ph * x.c[key] / maxR; pts += `${cx},${y} `; });
+      let out = `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2"/>`;
+      ms.forEach((x, i) => { const cx = L + gw * i + gw / 2; const y = top + ph - ph * x.c[key] / maxR; out += square ? `<rect x="${cx - 3.5}" y="${y - 3.5}" width="7" height="7" fill="${color}"/>` : `<circle cx="${cx}" cy="${y}" r="3.5" fill="${color}"/>`; });
+      return out;
+    };
+    s += line("K", "#ED7D31", false) + line("A", "#2E75B6", true);
+    s += `</svg>`;
+    return s;
+  }
+
+  function render() {
+    const si = storeSel.value === "all" ? null : Number(storeSel.value);
+    document.getElementById("hdrStore").textContent = si === null ? "全体" : DATA.stores[si];
+    const L = E.periodsLeft(latest);
+    const R = E.periodsRight(viewSel.value, cmpSel.value, latest);
+    const sL = { cur: agg(si, L.cur.o0, L.cur.o1), base: agg(si, L.base.o0, L.base.o1), pb0: L.base.o0, pb1: L.base.o1 };
+    const sR = { cur: agg(si, R.cur.o0, R.cur.o1), base: agg(si, R.base.o0, R.base.o1), view: R.view, cmp: R.cmp, isDefault: R.isDefault, pb0: R.base.o0, pb1: R.base.o1 };
+    document.getElementById("sideL").innerHTML = sideHTML(sL, "L");
+    document.getElementById("sideR").innerHTML = sideHTML(sR, "R");
+    const rl = R.isDefault ? "先月対比" : "月の比較";
+    document.getElementById("footNote").textContent =
+      `今年 ${latest.y}/1/1〜${latest.m}/${latest.d} ／ ${rl}は ${fmtD(R.cur.o0)}〜${fmtDmd(R.cur.o1)} vs ${fmtD(R.base.o0)}〜${fmtDmd(R.base.o1)} ／ 同じ日数で比較`;
+    document.getElementById("chart").innerHTML = chartSVG(si);
+    const adv = E.adviceFor(sL, sR);
+    document.getElementById("advice").textContent = adv.lines.map(l => "● " + l).join("\n");
+    detHTML(document.getElementById("detL"), sL);
+    detHTML(document.getElementById("detR"), sR);
+    decHTML(document.getElementById("decL"), sL, "#1E7B45");
+    decHTML(document.getElementById("decR"), sR, "#2B5BA8");
+    facHTML(document.getElementById("facL"), si, L, sL.cur, sL.base);
+    facHTML(document.getElementById("facR"), si, { cur: R.cur, base: R.base }, sR.cur, sR.base);
+  }
+  storeSel.addEventListener("change", render);
+  viewSel.addEventListener("change", render);
+  cmpSel.addEventListener("change", render);
+  render();
+}
+</script>
+<script>
+const EXEC = "https://script.google.com/macros/s/AKfycbyAasZtWwNfYKyYRbV41yncBNdbBrtXHzcXknU-aG6-xHuo7xWtdg8NoxWDxhkwTzBq/exec";
+function loadKikan(k) {
+  return fetch(EXEC, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, credentials: "omit", body: JSON.stringify({ fn: "getKikanData", args: [], k: k }) }).then(r => r.json());
+}
+const $ = (id) => document.getElementById(id);
+function curTab() { return location.hash === "#year" ? "year" : "month"; }
+function showTab() {
+  const t = curTab();
+  $("tabMonth").className = t === "month" ? "on" : ""; $("tabYear").className = t === "year" ? "on" : "";
+  document.title = "Prince 札幌 " + (t === "year" ? "年間比較" : "月別比較");
+  $("vMonth").hidden = !(DATA && t === "month"); $("vYear").hidden = !(DATA && t === "year");
+  if (DATA && t === "month") bootMonth(); else if (DATA) bootYear();
+}
+const yen = (v) => (v === "" || v == null || v === 0) ? "" : Number(v).toLocaleString("en-US");
+let yearBooted = false;
+function bootYear() {
+  if (!yearBooted) {
+    yearBooted = true;
+    const sel = $("ySel"), opt = (v, t) => { const o = document.createElement("option"); o.value = v; o.textContent = t; return o; };
+    sel.appendChild(opt("all", "全店")); DATA.stores.forEach((s) => sel.appendChild(opt(s, s)));
+    sel.addEventListener("change", renderYear);
+  }
+  renderYear();
+}
+function renderYear() {
+  const v = $("ySel").value, esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  $("yHdr").textContent = v === "all" ? "年間比較（全店）" : "年間比較　" + v;
+  const rows = DATA.nenkan.filter((r) => v === "all" || r[2] === v).map((r, i) => ({ r, i })).sort((a, b) => (a.r[0] * 12 + a.r[1]) - (b.r[0] * 12 + b.r[1]) || a.i - b.i);
+  let h = "<tr>" + ["年月", "店舗名", "営業日数", "組数", "客数", "総売上", "客単価", "出勤", "女子給与", "代表イベント", "誕生日売上", "レース売上", "詳細"].map((t, i) => '<th' + (i === 0 || i === 1 || i >= 9 && i !== 10 && i !== 11 ? ' class="l"' : '') + '>' + t + '</th>').join("") + "</tr>";
+  for (const { r } of rows) {
+    const zhou = r[10], bday = r[11], camp = r[13], rank = r[14];
+    const ev = [zhou, camp ? String(camp).replace(/^\d{4}[夏冬春秋]季/, "賞金レース") : "", bday ? "誕生日(" + bday + ")" : ""].filter((x) => x !== "" && x != null).join(" ／ ");
+    const race = rank ? [...String(rank).matchAll(/¥(\d[\d,]*)/g)].reduce((s, m) => s + Number(m[1].replace(/,/g, "")), 0) : "";
+    const det = [rank ? "【賞金レース】" + rank : "", bday ? "【誕生日】" + bday + "（上位の合計 ¥" + Number(r[12] || 0).toLocaleString("en-US") + "）" : ""].filter(Boolean).join("　｜　");
+    const cls = zhou ? "ev-gold" : camp ? "ev-blue" : ev ? "ev-pink" : "";
+    h += "<tr><td class=\"l\">" + r[0] + "年" + r[1] + "月</td><td class=\"l\">" + esc(r[2]) + "</td>" + [3, 4, 5, 6, 7, 8, 9].map((k) => "<td>" + yen(r[k]) + "</td>").join("") +
+      "<td class=\"l " + cls + "\">" + esc(ev) + "</td><td>" + yen(r[12]) + "</td><td>" + yen(race) + "</td><td class=\"l\">" + esc(det) + "</td></tr>";
+  }
+  $("yTbl").innerHTML = h;
+}
+function start() {
+  const q = new URLSearchParams(location.search);
+  if (q.get("k")) { try { localStorage.setItem("ivKey", q.get("k")); } catch (e) {} history.replaceState(null, "", location.pathname + location.hash); }
+  if (location.hash !== "#month" && location.hash !== "#year") history.replaceState(null, "", location.pathname + location.search + "#month");
+  showTab();
+  let k = ""; try { k = localStorage.getItem("ivKey") || ""; } catch (e) {}
+  if (k) go(k, false); else askKey("");
+}
+function askKey(err) { $("msg").hidden = true; $("gate").hidden = false; $("gateErr").textContent = err; $("keyIn").focus(); }
+function go(k, fromGate) {
+  $("gate").hidden = true; $("msg").className = ""; $("msg").hidden = false; $("msg").textContent = "読み込み中…";
+  loadKikan(k).then((j) => {
+    if (j && j.needKey) { try { localStorage.removeItem("ivKey"); } catch (e) {} askKey(fromGate ? "キーが違います" : "キーを入れてください"); return; }
+    if (!j || !j.ok) throw new Error(j && j.error || "不明なエラー");
+    try { localStorage.setItem("ivKey", k); } catch (e) {}
+    DATA = j.result; $("msg").hidden = true; showTab();
+  }).catch((e) => { $("msg").className = "err"; $("msg").textContent = "読み込みに失敗しました（" + (e && e.message || e) + "）。ページを開き直してください。"; });
+}
+$("keyGo").addEventListener("click", () => { const k = $("keyIn").value.trim(); if (k) go(k, true); });
+$("keyIn").addEventListener("keydown", (e) => { if (e.key === "Enter") $("keyGo").click(); });
+window.addEventListener("hashchange", showTab);
+start();
+</script>
+</body>
+</html>
