@@ -16,6 +16,12 @@
   .hdr { background: #1F3864; color: #fff; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding: 28px 48px; }
   .hdr .store { font-size: 36px; font-weight: 900; letter-spacing: .04em; }
   .hdr .datenote { font-size: 14px; color: #D6DEEE; }
+  .hdr .storesel { appearance: none; -webkit-appearance: none; background: transparent url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='18' viewBox='0 0 28 18'><path d='M3 3l11 12L25 3' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat right 6px center; border: none; border-bottom: 2px dashed rgba(255,255,255,.45); color: #fff; font-family: inherit; font-size: 36px; font-weight: 900; letter-spacing: .04em; padding: 0 46px 4px 0; max-width: 100%; cursor: pointer; }
+  .hdr .storesel option { color: #1B2230; font-size: 16px; font-weight: 500; }
+  .rctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; min-height: 54px; padding: 8px 0; }
+  .rctl .lab { font-size: 14px; font-weight: 500; }
+  .rctl .exp { font-size: 13px; color: #4B5563; }
+  .rctl select { background: #FFA726; border: none; font-family: inherit; font-size: 14px; font-weight: 700; padding: 9px 18px; border-radius: 6px; color: #1B2230; max-width: 100%; }
   .controls { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; padding: 18px 48px; background: #F2F4F8; border-bottom: 1px solid #D9DEE8; }
   .controls select { background: #FFA726; border: none; font-family: inherit; font-size: 14px; font-weight: 700; padding: 9px 18px; border-radius: 6px; color: #1B2230; max-width: 100%; }
   .controls .lab { font-size: 14px; font-weight: 500; }
@@ -74,7 +80,7 @@
   .note { font-size: 12px; color: #4B5563; padding: 0 48px; margin-top: 26px; line-height: 1.7; }
   @media (max-width: 700px) {
     .hdr { padding: 20px 16px; }
-    .hdr .store { font-size: 26px; }
+    .hdr .store, .hdr .storesel { font-size: 26px; }
     .controls { padding: 14px 16px; }
     .cols, .bottom { padding: 0 16px; }
     .foot, .note { padding: 0 16px; }
@@ -114,17 +120,10 @@
   <div id="gate" hidden><span class="gl">キーを入れてください</span><input id="keyIn" type="password" autocomplete="off" aria-label="キー"><button id="keyGo">開く</button><div class="ge" id="gateErr"></div></div>
   <div id="msg" hidden></div>
   <div id="vMonth" hidden>
-  <div class="hdr"><div class="store" id="hdrStore">全体</div><div class="datenote" id="hdrDate"></div></div>
-  <div class="controls">
-    <span class="lab">店</span><select id="selStore" aria-label="店をえらぶ"></select>
-    <span class="exp">◀ 店をえらぶ（全店＝全体）。左は今年 1/1〜最新日 vs 去年の同じ日まで（固定）</span>
-    <span class="lab">見たい月</span><select id="selView" aria-label="見たい月"></select>
-    <span class="lab">比べる月</span><select id="selCmp" aria-label="比べる月"></select>
-    <span class="exp">同じ日まで比べます</span>
-  </div>
+  <div class="hdr"><select class="storesel" id="selStore" aria-label="店をえらぶ"></select><div class="datenote" id="hdrDate"></div></div>
   <div class="cols">
-    <div class="side" id="sideL"></div>
-    <div class="side" id="sideR"></div>
+    <div class="side"><div class="rctl"><span class="exp">今年 1/1〜最新日 vs 去年の同じ日まで（固定）</span></div><div id="sideL"></div></div>
+    <div class="side"><div class="rctl"><span class="lab">見たい月</span><select id="selView" aria-label="見たい月"></select><span class="exp">前の月と同じ日まで比べます</span></div><div id="sideR"></div></div>
   </div>
   <div class="foot" id="footNote"></div>
   <div class="bottom">
@@ -397,7 +396,6 @@ function bootMonth() {
   const latest = { y: ly, m: lm, d: ld };
   const storeSel = document.getElementById("selStore");
   const viewSel = document.getElementById("selView");
-  const cmpSel = document.getElementById("selCmp");
   const opt = (v, t) => { const o = document.createElement("option"); o.value = v; o.textContent = t; return o; };
   storeSel.appendChild(opt("all", "全店"));
   DATA.stores.forEach((s, i) => storeSel.appendChild(opt(String(i), s)));
@@ -406,8 +404,9 @@ function bootMonth() {
     sel.appendChild(opt("prev", "先月"));
     for (let y = 2025; y <= 2027; y++) for (let m = 1; m <= 12; m++) sel.appendChild(opt(`${y}-${m}`, `${y}年${m}月`));
   };
-  monthOpts(viewSel); monthOpts(cmpSel);
-  viewSel.value = "cur"; cmpSel.value = "prev";
+  monthOpts(viewSel);
+  viewSel.value = "cur";
+  const cmpVal = () => { const v = E.resolveMonth(viewSel.value, latest); const c = E.addMonths(v.y, v.m, -1); return c.y + "-" + c.m; };
   document.getElementById("hdrDate").textContent = `データは ${lm}/${ld} まで`;
 
   const fmtD = (offv) => { const p = E.parts(E.dstr(offv)); return `${p.y}/${p.m}/${p.d}`; };
@@ -545,9 +544,8 @@ function bootMonth() {
 
   function render() {
     const si = storeSel.value === "all" ? null : Number(storeSel.value);
-    document.getElementById("hdrStore").textContent = si === null ? "全体" : DATA.stores[si];
     const L = E.periodsLeft(latest);
-    const R = E.periodsRight(viewSel.value, cmpSel.value, latest);
+    const R = E.periodsRight(viewSel.value, cmpVal(), latest);
     const sL = { cur: agg(si, L.cur.o0, L.cur.o1), base: agg(si, L.base.o0, L.base.o1), pb0: L.base.o0, pb1: L.base.o1 };
     const sR = { cur: agg(si, R.cur.o0, R.cur.o1), base: agg(si, R.base.o0, R.base.o1), view: R.view, cmp: R.cmp, isDefault: R.isDefault, pb0: R.base.o0, pb1: R.base.o1 };
     document.getElementById("sideL").innerHTML = sideHTML(sL, "L");
@@ -567,7 +565,6 @@ function bootMonth() {
   }
   storeSel.addEventListener("change", render);
   viewSel.addEventListener("change", render);
-  cmpSel.addEventListener("change", render);
   render();
 }
 </script>
