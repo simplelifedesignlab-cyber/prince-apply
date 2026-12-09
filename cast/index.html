@@ -157,6 +157,24 @@ function mkSel(opts, cur, blankLabel, onchg) {
   sel.onchange = function () { onchg(sel.value); };
   return sel;
 }
+// 迎え・送り先の選択。自宅の次に「別の住所」(送迎管理票の出2・出3 / 帰り用) を並べる。選ぶと 「その他」+ 記入欄に住所を入れる形で保存する (送迎表以降は今のまま)
+function mkPlaceSel(opts, alts, d, kPick, kOther) {
+  alts = alts || [];
+  var cur = d[kPick] || '自宅', sel = el('select');
+  if (cur === 'その他' && alts.indexOf(d[kOther]) >= 0) cur = '@' + d[kOther];
+  var add = function (val, label) { var op = el('option', '', label); op.value = val; if (val === cur) op.selected = true; sel.appendChild(op); };
+  opts.forEach(function (o) {
+    if (o === 'その他') alts.forEach(function (a, i) { add('@' + a, '別の住所' + (i + 1) + ': ' + a); });
+    add(o, o);
+  });
+  sel.onchange = function () {
+    var v = sel.value;
+    if (v.charAt(0) === '@') { d[kPick] = 'その他'; d[kOther] = v.slice(1); }
+    else { d[kPick] = v; if (alts.indexOf(d[kOther]) >= 0) d[kOther] = ''; }
+    render();
+  };
+  return sel;
+}
 function isT(s) { return /^\d\d:\d\d$/.test(s); }
 function mins(s) { return Number(s.slice(0, 2)) * 60 + Number(s.slice(3)); }
 function hhmm(m) { return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); }
@@ -340,9 +358,9 @@ function render() {
 
       if (d.go) {
         bd.appendChild(rw('迎え',
-          mkSel(data.pickOpts.map(function (o) { return o; }), d.pick || '自宅', null, function (v) { d.pick = v; render(); }),
+          mkPlaceSel(data.pickOpts, data.goAlts, d, 'pick', 'pickOther'),
           mkSel(data.arriveOpts, d.arrive || (isT(d.shift) ? d.shift : ''), isT(d.shift) ? null : '出勤に合わせる', function (v) { d.arrive = v; })));
-        if ((d.pick || '自宅') === 'その他') {
+        if ((d.pick || '自宅') === 'その他' && (data.goAlts || []).indexOf(d.pickOther) < 0) {
           var po = el('input'); po.type = 'text'; po.maxLength = 40; po.placeholder = '迎えの場所 (例: 札幌プリンスビル)'; po.value = d.pickOther || '';
           po.oninput = function () { d.pickOther = po.value; };
           bd.appendChild(rw('', po));
@@ -352,8 +370,8 @@ function render() {
       if (d.back) {
         var ac = el('div', 'chips sm');
         ac.appendChild(chip('アフター ' + (d.after ? 'あり' : 'なし'), d.after, function () { d.after = !d.after; }));
-        bd.appendChild(rw('送り', mkSel(data.dropOpts, d.drop || '自宅', null, function (v) { d.drop = v; render(); }), ac));
-        if ((d.drop || '自宅') === 'その他') {
+        bd.appendChild(rw('送り', mkPlaceSel(data.dropOpts, data.backAlts, d, 'drop', 'dropOther'), ac));
+        if ((d.drop || '自宅') === 'その他' && (data.backAlts || []).indexOf(d.dropOther) < 0) {
           var dof = el('input'); dof.type = 'text'; dof.maxLength = 40; dof.placeholder = '送り先 (例: 札幌プリンスビル)'; dof.value = d.dropOther || '';
           dof.oninput = function () { d.dropOther = dof.value; };
           bd.appendChild(rw('', dof));
