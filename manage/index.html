@@ -21,6 +21,10 @@ a.card .d{margin-top:8px;font-size:14px;color:#4B5563;line-height:1.6}
 .back{display:inline-block;margin:18px 28px 0;font-size:14px;color:#1F3864;text-decoration:none;font-weight:700}
 .card.off{background:#F2F4F8;border:1px solid #D9DEE8;border-left:8px solid;border-radius:10px;padding:22px;opacity:.55}.card.off .t{font-size:24px;font-weight:900}.card.off .d{margin-top:8px;font-size:14px;color:#4B5563;line-height:1.6}.soon{font-size:12px;font-weight:700;border:1px solid #4B5563;border-radius:20px;padding:1px 8px;vertical-align:middle}
 .hide{display:none}
+.updatebar{display:flex;align-items:center;justify-content:flex-end;gap:14px;padding:14px 28px 0}
+.updatebar .st{font-size:13px;color:#4B5563;text-align:right;line-height:1.5}
+.updatebar button{font:inherit;font-weight:900;color:#fff;background:#1F3864;border:0;border-radius:8px;padding:10px 22px;cursor:pointer}
+.updatebar button:disabled{opacity:.45;cursor:default}
 </style></head><body><div class="wrap">
 <header><div class="en">PRINCE</div><h1 id="ttl">Management App</h1></header>
 <div id="v-top">
@@ -33,6 +37,7 @@ a.card .d{margin-top:8px;font-size:14px;color:#4B5563;line-height:1.6}
 <div id="v-sapporo" class="hide">
   <a class="back" href="#top">← Management App</a>
   <div class="sub">Prince 札幌　（キーが必要です）</div>
+  <div class="updatebar"><div class="st" id="updateStatus">最終更新: -</div><button id="sapporoUpdate" type="button">更新</button></div>
   <div class="grid">
     <a class="card g" href="../kikan/#month"><div class="t">月別比較</div><div class="d">今年と去年・今月と先月の売上、客数、出勤</div></a>
     <a class="card b" href="../kikan/#year"><div class="t">年間比較</div><div class="d">店ごと・月ごとの一覧（周年・賞金レース・誕生日）</div></a>
@@ -57,4 +62,23 @@ document.getElementById('v-sapporo').className=h==='sapporo'?'':'hide';
 document.getElementById('ttl').textContent=h==='sapporo'?'Prince 札幌':'Management App';
 document.title=h==='sapporo'?'Prince 札幌 | Management App':'Management App';}
 window.addEventListener('hashchange',show);show();
+
+var UPDATE_EXEC='https://script.google.com/macros/s/AKfycbyAasZtWwNfYKyYRbV41yncBNdbBrtXHzcXknU-aG6-xHuo7xWtdg8NoxWDxhkwTzBq/exec', updateBusy=false, updateTimer=null;
+try{var q0=new URLSearchParams(location.search);if(q0.get('k')){localStorage.setItem('ivKey',q0.get('k'));q0.delete('k');history.replaceState(null,'',location.pathname+(q0.toString()?'?'+q0.toString():'')+location.hash);}}catch(e){}
+function updateKey(){try{return localStorage.getItem('ivKey')||'';}catch(e){return '';}}
+function updateApi(fn){return fetch(UPDATE_EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit',body:JSON.stringify({fn:fn,args:[],k:updateKey()})}).then(function(r){return r.json();}).then(function(j){if(j&&j.needKey)throw new Error('キーが必要です');if(!j||!j.ok)throw new Error((j&&j.error)||'更新に失敗しました');return j.result;});}
+function showUpdate(st){var b=document.getElementById('sapporoUpdate'),e=document.getElementById('updateStatus');if(!b||!e)return;
+var active=['accepted','running','exported','importing'].indexOf(st.state)>=0;b.disabled=active||updateBusy;
+var last=st.last_completed_at?'最終更新: '+st.last_completed_at:'最終更新: -';
+if(st.state==='accepted')e.textContent='受け付けました　'+last;
+else if(active)e.textContent=(st.message||'取り込み中')+'　'+last;
+else if(st.state==='complete')e.textContent=(st.message||'完了')+'（'+(st.completed_at||st.last_completed_at||'')+'）';
+else if(st.state==='failed')e.textContent='失敗: '+(st.error||'理由不明')+'　'+last;
+else e.textContent=last;}
+function pollUpdate(){if(location.hash!=='#sapporo'||!updateKey())return;updateApi('getSapporoUpdateStatus').then(showUpdate).catch(function(e){document.getElementById('updateStatus').textContent=e.message;});}
+document.getElementById('sapporoUpdate').addEventListener('click',function(){if(updateBusy)return;
+if(!updateKey()){document.getElementById('updateStatus').textContent='キーが必要です（月別比較を開いてキーを入れてください）';return;}
+updateBusy=true;this.disabled=true;document.getElementById('updateStatus').textContent='受け付け中';
+updateApi('requestSapporoUpdate').then(function(st){updateBusy=false;showUpdate(st);}).catch(function(e){updateBusy=false;document.getElementById('sapporoUpdate').disabled=false;document.getElementById('updateStatus').textContent='失敗: '+e.message;});});
+window.addEventListener('hashchange',pollUpdate);pollUpdate();updateTimer=setInterval(pollUpdate,10000);
 </script></div></body></html>
