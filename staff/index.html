@@ -551,7 +551,9 @@ var INTERVIEW = 'https://simplelifedesignlab-cyber.github.io/prince-apply/interv
 var BOOK = 'https://docs.google.com/spreadsheets/d/1nOuWwEVRQcZfO73t8YzMKEeAEmMHjUW4WZ8EoCpPYxg/edit'; // 出勤表ブック (シフト表 = 日別タブ / 送迎の割り振り = 送迎 当日タブ)
 var SALON = 'https://simplelifedesignlab-cyber.github.io/prince-apply/salon/?as=staff'; // 美容室の画面 (美容師と同じ)。?as=staff = 黒服の鍵 (ivKey) で開く・鍵は URL に付けない
 var SOUGEI = 'https://simplelifedesignlab-cyber.github.io/prince-apply/sougei-board/?as=staff'; // 送迎の 3 タブの画面 (ドライバーと同じ・鍵なし)
-var STORES = [{id:'RegentClub千歳',s:'RC千歳',l:'regent'},{id:'328',s:'328',l:'328'},{id:'WAVE千歳',s:'WAVE千歳',l:'wave'},{id:'花もみじ千歳',s:'花もみじ千歳',l:'hanamomiji'}];
+var AREA = new URLSearchParams(location.search).get('area') || '';
+var STORES = AREA === 'sapporo' ? [{id:'さくらこ',s:'さくらこ',l:''},{id:'札幌フェアリー',s:'フェアリー',l:''},{id:'フォーシーズン',s:'フォーシーズン',l:''},{id:'Club 花みずき',s:'花みずき',l:''},{id:'花すみれ',s:'花すみれ',l:''},{id:'CLUB 花椿',s:'花椿',l:''},{id:'NOBLE札幌',s:'NOBLE',l:''},{id:'パリコレクション',s:'パリコレクション',l:''},{id:'RegentClub札幌',s:'Regent札幌',l:''},{id:'ロイヤルガーデン',s:'ロイヤルガーデン',l:''},{id:'札幌レッドシューズ',s:'レッドシューズ',l:''},{id:'シーサイドCLUB',s:'シーサイド',l:''}]
+  : [{id:'RegentClub千歳',s:'RC千歳',l:'regent'},{id:'328',s:'328',l:'328'},{id:'WAVE千歳',s:'WAVE千歳',l:'wave'},{id:'花もみじ千歳',s:'花もみじ千歳',l:'hanamomiji'}];
 var $ = function(id){return document.getElementById(id);};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 // 黒服用の鍵は ?k= -> localStorage (面接画面と同じ ivKey を共有)。2026-11-02
@@ -601,6 +603,7 @@ function bindCasts(){[].forEach.call(document.querySelectorAll('[data-g]'),funct
 function go(v){location.hash=v||'';}
 function route(){
   var v=location.hash.replace('#','');
+  if(AREA==='sapporo'&&v!=='sales'&&v!=='rank'&&v!=='cast'&&v!=='roster'){location.href='../manage/#sapporo';return;} // 札幌は4画面だけ (2026-12-10)
   if(window.__shBack){window.__shBack=false;return;} // 2026-11-28 シフト管理の未保存の確認でキャンセルした回は何もしない (描き直すと入力が消える)
   if(v!=='shift'&&shDirty()&&!window.confirm('保存していない変更があります。捨てて移動しますか？')){window.__shBack=true;location.hash='shift';return;}
   var hx=$('hdx');hx.innerHTML='';hx.hidden=true;document.querySelector('header').classList.remove('tday','tsh'); // 出勤一覧・シフト管理だけ 日付(週)・店・タブを濃紺の帯に入れる
@@ -613,7 +616,7 @@ function route(){
   var el=$('app');
   if(VIEWS[v].all){el.innerHTML=gdHtml(v)+'<div id="body"></div><div class="upd" id="upd"></div>';VIEWS[v].run();return;} // 店を選ばない画面 (出勤一覧 = 4 店まとめて)
   el.innerHTML=gdHtml(v)+(v==='shift'?'':'<div class="stores" id="stores"></div>')+'<div id="body"></div><div class="upd" id="upd"></div>';
-  if(v==='shift')shHead();else $('stores').innerHTML=STORES.map(function(s){return '<button class="st'+(s.id===store?' on':'')+'" data-s="'+esc(s.id)+'"><img src="../logo/'+s.l+'.png" alt=""><span>'+esc(s.s)+'</span></button>';}).join('');
+  if(v==='shift')shHead();else $('stores').innerHTML=STORES.map(function(s){return '<button class="st'+(s.id===store?' on':'')+'" data-s="'+esc(s.id)+'">'+(s.l?'<img src="../logo/'+s.l+'.png" alt="">':'')+'<span>'+esc(s.s)+'</span></button>';}).join('');
   [].forEach.call(document.querySelectorAll('.st'),function(b){b.onclick=function(){store=b.getAttribute('data-s');lsSet('staffStore',store);route();};});
   if(!store){$('body').innerHTML='<div class="msg">店舗を選んでください</div>';return;}
   $('body').innerHTML='<div class="msg">読み込み中...</div>';
@@ -1702,7 +1705,7 @@ function vIv(){
 }
 function ivHtml(r){
   var p=r.month.split('-'),y=+p[0],mo=+p[1],lead=new Date(y,mo-1,1,12).getDay(),last=new Date(y,mo,0).getDate(),t=bizDay(),h='';
-  h+='<div class="ivw"><div class="ivc"><div class="ivst"><button class="st'+(ivStore?'':' on')+'" data-s=""><span>全店</span></button>'+STORES.map(function(s){return '<button class="st'+(s.id===ivStore?' on':'')+'" data-s="'+esc(s.id)+'"><img src="../logo/'+s.l+'.png" alt=""><span>'+esc(s.s)+'</span></button>';}).join('')+'</div>';
+  h+='<div class="ivw"><div class="ivc"><div class="ivst"><button class="st'+(ivStore?'':' on')+'" data-s=""><span>全店</span></button>'+STORES.map(function(s){return '<button class="st'+(s.id===ivStore?' on':'')+'" data-s="'+esc(s.id)+'">'+(s.l?'<img src="../logo/'+s.l+'.png" alt="">':'')+'<span>'+esc(s.s)+'</span></button>';}).join('')+'</div>';
   h+='<div class="nav"><button class="nb" id="ivp">‹</button><div class="t">'+y+'年'+mo+'月</div><button class="nb" id="ivn">›</button>'+hq('iv')+'</div>';
   h+='<div class="dow">'+DOWS.map(function(x){return '<div>'+x+'</div>';}).join('')+'</div><div class="grid">';
   for(var i=0;i<lead;i++)h+='<div class="cell empty"></div>';
