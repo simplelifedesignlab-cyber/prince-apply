@@ -125,12 +125,19 @@ var data = null;
 
 function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
+function dayOut(d) { // 1 日分の保存する中身
+  return { date: d.date, shift: d.shift, shift0: d.shift0, go: d.go, back: d.back, hair: d.hair,
+    leave: d.leave, pick: d.pick, pickOther: d.pickOther, arrive: d.arrive, drop: d.drop, dropOther: d.dropOther, after: d.after, hairTime: d.hairTime, note: d.note,
+    plans: d.plans.filter(function (p) { return String(p.n || '').trim() || p.c || p.s || p.t; }) };
+}
+function markLoaded() { data.days.forEach(function (d) { d.sig0 = JSON.stringify(dayOut(d)); }); } // 今の中身を「触っていない」の基準にする
+
 function init() {
   var slow = setTimeout(function () { var l = document.getElementById('load'); if (!l.hidden) l.textContent = '読み込みに時間がかかっています。開き直してください。'; }, 20000);
   google.script.run.withSuccessHandler(function (r) {
     clearTimeout(slow);
     if (!r || !r.ok) { document.body.innerHTML = '<p style="padding:48px 20px;text-align:center">このページは使えません。お店にお問い合わせください</p>'; return; }
-    data = r;
+    data = r; markLoaded();
     document.getElementById('gen').textContent = r.gen + ' さん';
     document.getElementById('store').textContent = r.store;
     document.getElementById('load').hidden = true;
@@ -432,11 +439,7 @@ document.getElementById('save').onclick = function () {
   saving = true;
   var btn = this, msg = document.getElementById('msg');
   btn.disabled = true; btn.textContent = '保存中…'; msg.className = ''; msg.textContent = '';
-  var payload = data.days.map(function (d) {
-    return { date: d.date, shift: d.shift, shift0: d.shift0, go: d.go, back: d.back, hair: d.hair,
-      leave: d.leave, pick: d.pick, pickOther: d.pickOther, arrive: d.arrive, drop: d.drop, dropOther: d.dropOther, after: d.after, hairTime: d.hairTime, note: d.note,
-      plans: d.plans.filter(function (p) { return String(p.n || '').trim() || p.c || p.s || p.t; }) };
-  });
+  var payload = data.days.map(function (d) { var o = dayOut(d); o.same = JSON.stringify(o) === d.sig0; return o; });
   google.script.run.withSuccessHandler(function (res) {
     saving = false; btn.disabled = false; btn.textContent = '保存';
     msg.className = 'ok'; msg.textContent = '保存しました';
@@ -445,8 +448,9 @@ document.getElementById('save').onclick = function () {
     if (res && res.sougei !== undefined) data.sougei = res.sougei; // 送迎をなしにした時、「今日の送迎」を更新する (W9)
     if (res && res.pastDropped) { msg.className = 'ng'; msg.textContent = '日付が変わったので、昨日の分は保存しませんでした。開き直してください'; }
     data.days.forEach(function (d) { d.plans = d.plans.filter(function (p) { return String(p.n || '').trim() || p.c || p.s || p.t; }); });
+    payload.forEach(function (o, i) { delete o.same; if (res && res.shiftFix && res.shiftFix[o.date] !== undefined) o.shift = res.shiftFix[o.date]; o.shift0 = o.shift; data.days[i].sig0 = JSON.stringify(o); }); // 送った中身が次の基準 (保存中に直した日は「触った」のまま残る)
     if (data.hairOn) { // 出勤を変えた日は空き時刻も変わるので読み直す
-      google.script.run.withSuccessHandler(function (r) { if (r && r.ok) { data = r; render(); } }).withFailureHandler(function () {}).getPage(TOKEN);
+      google.script.run.withSuccessHandler(function (r) { if (r && r.ok) { data = r; markLoaded(); render(); } }).withFailureHandler(function () {}).getPage(TOKEN);
       return;
     }
     render();

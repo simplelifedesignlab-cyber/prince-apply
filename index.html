@@ -377,7 +377,7 @@ function infoHtml(a, req) {
 }
 function kata(s) { return s.replace(/[ぁ-ゖ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); }); }
 function fmtTel(v) {
-  var d = v.replace(/\D/g, '').slice(0, 11);
+  var d = v.normalize('NFKC').replace(/\D/g, '').slice(0, 11);
   if (d.length <= 3) return d;
   if (d.length <= 7) return d.slice(0, 3) + '-' + d.slice(3);
   return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
@@ -423,7 +423,7 @@ function infoBind() {
     fu.addEventListener('input', function (e) { if (!e.isComposing) conv(); });
     fu.addEventListener('compositionend', conv);
   }
-  $('f_tel').addEventListener('input', function () { this.value = fmtTel(this.value); });
+  ['input', 'compositionend'].forEach(function (ev) { $('f_tel').addEventListener(ev, function (e) { if (e.isComposing) return; this.value = fmtTel(this.value); }); }); // 日本語入力の変換中は触らない (全角の数字は確定した時に半角へ)
   ['f_by', 'f_bm', 'f_bd'].forEach(function (id) { $(id).onchange = syncAge; });
   $('f_pref').onchange = syncCity; $('f_city').onchange = syncCity;
   syncCity(); syncAge();

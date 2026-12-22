@@ -504,7 +504,7 @@ function drawSh(){
   $('shBody').innerHTML=h;
   [].forEach.call($('shBody').querySelectorAll('button'),function(b){b.onclick=function(){
     var n=r.stylists[+b.getAttribute('data-n')],j=+b.getAttribute('data-p');
-    if(j<0)delete shDraft[n];else shDraft[n]=r.places[j].place;
+    if(j<0||shDraft[n]===r.places[j].place)delete shDraft[n];else shDraft[n]=r.places[j].place;
     drawSh();
   };});
   $('shOk').disabled=shSaving||!r.stylists.length;$('shOk').textContent=shSaving?'反映中...':'決定';

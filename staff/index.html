@@ -33,7 +33,7 @@ header h1{margin:0;font-size:19px;flex:1}
 .ar.man,.vr.man{background:#FDEBD3}
 .ar.abs .ag{color:#b71c1c;text-decoration:line-through}.ar.abs .ab{color:#b71c1c}
 .ng{display:flex;align-items:center;gap:6px;min-width:0}
-.ab{font-size:15px;font-weight:700;color:var(--pri);min-width:26px}.ag{font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.ab{font-size:15px;font-weight:700;color:var(--pri);min-width:26px;white-space:nowrap}.ag{font-size:15px;font-weight:700;overflow-wrap:anywhere}
 .ag.dh{background:#2e7d32;color:#fff;border-radius:999px;padding:1px 12px}
 .f{display:flex;flex-direction:column;gap:1px;min-width:0}
 .f .lb{font-size:10px;color:#5A6275;line-height:1.3}
@@ -56,6 +56,7 @@ header h1{margin:0;font-size:19px;flex:1}
 .abar button{min-height:46px;min-width:140px;font:inherit;font-size:16px;font-weight:700;border:0;border-radius:4px;background:var(--pri);color:#fff;cursor:pointer}
 .abar button:disabled{opacity:.5;cursor:default}
 .abar .am2{flex:1;font-size:13px}.abar .am2.err{color:#b71c1c;font-weight:700}.abar .am2.ok{color:#2e7d32}
+@media(max-width:600px){.abar{flex-wrap:wrap}.abar .am2:not(:empty){flex:1 0 100%;order:9}}
 .shg{min-width:600px}.shg th,.shg td{padding:3px 2px}.shg td{position:relative}.shg td.nm{min-width:92px;max-width:130px;z-index:1;padding-left:8px}.shg th:first-child{position:sticky;left:0;z-index:3}
 .shs{-webkit-appearance:none;appearance:none;font:inherit;font-size:13px;color:#111;width:100%;min-width:60px;min-height:34px;border:1px solid #C3C8D1;border-radius:4px;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%235A6275'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center;background-size:8px 5px;padding:0 14px 0 4px;text-align:center;text-align-last:center;cursor:pointer}
 .shs.off{background-color:#E0E0E0;color:#777}.shs.und{background-color:#FFF3B0}.shs.chg{background-color:#FDEBD3;border-color:#E3A04A;font-weight:700}
@@ -115,7 +116,7 @@ header h1{margin:0;font-size:19px;flex:1}
 .calc .cv{min-height:34px;min-width:84px;display:flex;align-items:center;justify-content:flex-end;font-weight:700;color:var(--pri);font-size:14px}
 .bhint{font-size:12px;color:#5A6275;margin:-6px 2px 10px}
 .at{border-width:2px}.at.on .an2{opacity:1}
-.ad,.adh{grid-template-columns:minmax(140px,240px) 74px 74px 62px 62px 74px minmax(100px,1fr)!important}
+.ad,.adh{grid-template-columns:minmax(140px,240px) 74px 74px 62px 62px 74px minmax(100px,1fr) minmax(140px,200px)!important}
 @media (max-width:820px){ /* iPad 縦 (768〜820)・スマホ: PC と同じ表を横にスクロール。店番と名前は左に固定 (2026-11-28 767 → 820) */
  .sec.atsec{overflow-x:auto;-webkit-overflow-scrolling:touch}
  .ar,.arh{min-width:1000px}.ar.sr,.arh.srh{min-width:940px}.vr,.vrh{min-width:640px}
@@ -175,10 +176,10 @@ header h1{margin:0;font-size:19px;flex:1}
  /* 追加出勤 */
  .ad{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px;padding:8px 10px;align-items:end}
  .ad .f select,.ad .f input{height:36px;min-height:36px;font-size:13px}
- .ad>:nth-child(1){grid-column:1/-1}.ad>:nth-child(6),.ad>:nth-child(7){grid-column:span 2}
+ .ad>:nth-child(1){grid-column:1/-1}.ad>:nth-child(6),.ad>:nth-child(7){grid-column:span 2}.ad>:nth-child(8){grid-column:1/-1}
  .sec.atsec .ar:not(.sr),.sec.atsec .vr,.sec.atsec .ad{min-width:0}
  /* 2026-11-30 H「1 人 1 行・普段アコーディオン」: 閉じた行 = 1 行 (店番・源氏名・時刻・札)。押すとその人だけ .ac で今のカードが開く。入力欄は閉じていても DOM に残す (display:none だけ・attCollect は DOM を読む) */
- .ar:not(.sr):not(.ac){grid-template-columns:22px minmax(4.5em,1fr) minmax(0,auto) 12px;gap:0 6px;align-items:center;min-height:46px;padding:0 8px;margin:0;border:0;border-top:1px solid #EEF0F4;border-radius:0;cursor:pointer}
+ .ar:not(.sr):not(.ac){grid-template-columns:minmax(22px,auto) minmax(4.5em,1fr) minmax(0,auto) 12px;gap:0 6px;align-items:center;min-height:46px;padding:0 8px;margin:0;border:0;border-top:1px solid #EEF0F4;border-radius:0;cursor:pointer}
  .ar:not(.sr):not(.ac)>*{align-self:center}
  .ar:not(.sr):not(.ac)>.ab{order:1;font-size:14px;min-width:0}
  .ar:not(.sr):not(.ac)>.ng{order:2;grid-column:auto}
@@ -648,8 +649,8 @@ var HELP={
  shLegend:'色の意味\n✓(濃い青)=出勤 / 白=出勤なし / オレンジ=今押した所 (まだ保存していません) / 黄=基本の時刻が未設定。\n今日の営業日より前の日は見るだけです。',
  shSave:'更新\nオレンジの所だけを保存します。直せるのは今日の営業日以降の日だけです。\n保存すると、出勤表の月シフトとキャストのシフト入力に入ります。入れられなかった所は赤い枠にまとめて出て、オレンジのまま残ります。',
  shDrv:'ドライバー出勤\n○を押すと出勤、もう一度押すと取消です。\n薄い○は、送迎の予定にその人がいる日 (候補)。押すと出勤に確定します。',
- trans:'送迎管理 (見るだけ)\n日付のボタンで日を選ぶと、その日の行き・帰りの人数と一覧が出ます。← 前 / 次 → は週の移動、上の店のボタンで店を切り替えます。\n下のドライバー出勤の表は、○を押して出勤を入れられます。',
- hairpay:'ヘアメイク 人数と金額 (見るだけ)\n日付のボタンで日を選ぶと、その日のヘアメイクの人数と金額 (1 人 1,000 円で計算) が出ます。\n「優先」=同伴・来店の予定がある人 (上に並びます)。',
+ trans:'送迎管理 (一覧は見るだけ・下のドライバー出勤は押して入れます)\n日付のボタンで日を選ぶと、その日の行き・帰りの人数と一覧が出ます。← 前 / 次 → は週の移動、上の店のボタンで店を切り替えます。\n下のドライバー出勤の表は、○を押して出勤を入れられます。',
+ hairpay:'ヘアメイク 人数と金額 (見るだけ)\n日付のボタンで日を選ぶと、その日のヘアメイクの予約の人数と見込みの金額 (1 人 1,000 円で計算) が出ます。来なかった子も数に入ります。\n「優先」=同伴・来店の予定がある人 (上に並びます)。',
  iv:'面接枠 (見るだけ)\nカレンダーの「予約」は応募者が取った数、「空き」はこれから取れる枠です。日を押すと、時刻×店の表が出ます。上の店のボタンで、その店だけの数になります。\n日曜は枠がありません。予約を変える時は Prince App の「面接枠」タブで行います。',
  ivDay:'時刻×店の表\n色の付いた枠=予約済み (名前と状態、希望の店が違う時は「希望 ○○」)。「空」=まだ取れる枠です。薄い行は、もう過ぎた時刻です。',
  roster:'在籍一覧\n店ごとの名簿です。「QR」を押すと、そのキャストの個人ページの QR と URL が出ます (キャストが自分のスマホで読み取ります)。\nそこで URL の作り直しと退店もできます (どちらも確認が出ます)。',
@@ -658,10 +659,10 @@ var HELP={
  cast:'キャスト明細\n「今月の進み具合」と給与明細です。← 前 / 次 → で月を移動します。左上の「← 売上」で売上管理に戻ります。'
 };
 var GUIDE={
- today:'日付と店を選び、キャストの出勤・退勤などを入れて、下の「更新」で保存します。美容室・送迎は上のタブで切り替えます。',
+ today:'日付と店を選び、キャストの出勤・退勤などを入れて、下の「更新」で保存します。来ない時は状態を「欠勤」か「当欠」にします。美容室・送迎は上のタブで切り替えます。',
  shift:'週のシフトを選んで入れ、「更新」で保存します (オレンジ=まだ保存していない所)。',
- trans:'日を選ぶと、その日の送迎の行き・帰りの一覧が見られます (見るだけ)。',
- hairpay:'日を選ぶと、その日のヘアメイクの人数と金額が見られます (見るだけ)。',
+ trans:'日を選ぶと、その日の送迎の行き・帰りの一覧が見られます (見るだけ)。下の「ドライバー出勤」は○を押して入れます。',
+ hairpay:'日を選ぶと、その日のヘアメイクの予約の人数と見込みの金額が見られます (見るだけ)。',
  iv:'面接の予約と空きをカレンダーで見ます。日を押すと、時刻ごとの表が出ます (見るだけ)。',
  roster:'店ごとの在籍の名簿です。「QR」でキャストの個人ページの QR と URL を出せます。',
  sales:'月ごとの売上です。名前を押すと、そのキャストの明細が開きます。',
@@ -831,6 +832,8 @@ function vToday(){
   $('asave').onclick=tdSave;
   slBind();
   renderBand();showTab();
+  var old=AT_LAST[attDay];
+  if(old){attRender(old,'前に読んだ内容です。新しくしています...');atAuto.busy=0;atTick(function(e){setMsg(e?'新しくできませんでした (前に読んだ内容のままです): '+(e.message||e):'',!!e);});return;}
   api('getAttendanceList',[attDay]).then(function(r){
     if(my!==seq)return;
     attRender(r);
@@ -847,22 +850,24 @@ function atQuiet(){ // 描き直してよい状態か (入力・選択・窓・�
   if(document.querySelector('.slov:not([hidden])'))return false;
   return true;
 }
-function atTick(){
-  if(document.hidden||atAuto.busy||!attDay||!attData||tdTab!=='att'||!$('att'))return;
-  var my=seq,day=attDay;atAuto.busy=1;atAuto.last=Date.now();
+function atTick(done){ // done = 前の内容を先に出した時だけ渡す (終わったら知らせる)
+  if((!done&&(document.hidden||tdTab!=='att'))||atAuto.busy||!attDay||!attData||!$('att'))return; // 先出しの後は、どのタブを見ていても必ず読む
+  var my=seq,day=attDay,at0=attData;atAuto.busy=1;atAuto.last=Date.now();
   api('getAttendanceList',[day]).then(function(r){
     atAuto.busy=0;
-    if(my!==seq||day!==attDay||!r||r.error||!attData||r.date!==attData.date)return;
+    if(my!==seq||day!==attDay||attData!==at0)return; // 読んでいる間に保存・読み直しが済んだら、古い返事は捨てる
+    if(done)done(!r||r.error?(r&&r.error)||'返事が空です':null);
+    if(!r||r.error||!attData||r.date!==attData.date)return;
     var same=atSig(r)===atSig(attData),an=$('anew');
     if(same){if(an&&atQuiet())an.hidden=true;return;}
-    if(!atQuiet()){if(an)an.hidden=false;return;}
+    if(!atQuiet()&&!(done&&tdTab!=='att'&&!attBusy&&!unsavedN())){if(an)an.hidden=false;return;}
     var op=[].map.call(document.querySelectorAll('#att .ar.open'),function(e){return e.getAttribute('data-gen');}),ad=document.querySelectorAll('#addsec .ad:not(.off)').length,y=window.scrollY;
     attRender(r);
     op.forEach(function(g){[].forEach.call(document.querySelectorAll('#att .ar:not(.sr)'),function(e){if(e.getAttribute('data-gen')===g){e.classList.add('open');var b=e.querySelector('.dtb');if(b)b.textContent='詳細 ▲';}});});
     for(var i=1;i<ad;i++){var ab=$('addbtn');if(ab&&!ab.disabled)ab.onclick();}
     var f=document.activeElement;if(f&&f!==document.body&&f.blur)f.blur();
     window.scrollTo(0,y);
-  }).catch(function(){atAuto.busy=0;});
+  }).catch(function(e){atAuto.busy=0;if(done&&my===seq&&day===attDay&&attData===at0)done(e);});
 }
 if(!window.__atAutoOn){window.__atAutoOn=1;
   setInterval(function(){if(!document.hidden)atTick();},60000);
@@ -892,7 +897,9 @@ function opts(list,cur,lab,blank){
   return '<option value="">'+esc(blank||'')+'</option>'+l.map(function(x){return '<option value="'+esc(x)+'"'+(x===cur?' selected':'')+'>'+esc(lab&&lab[x]||x)+'</option>';}).join('');
 }
 function seatRank(s,store){if(s==='VIP')return 0;var i=(SEAT_BY_STORE[store]||[]).indexOf(s);if(i>=0)return 1+i/1000;if(/^\d+$/.test(s))return 1+(+s)/1000;if(s==='ホール')return 2;return 3;}
+var AT_LAST={}; // 日付 -> 前に読んだ出勤簿 (この画面を開いている間だけ・端末には残さない)。先に出してから裏で読み直す
 function attRender(r,msg,isErr){
+  if(!r.error)AT_LAST[r.date]=r;
   attData=r;attDirty=false;attBusy=false;var an=$('anew');if(an)an.hidden=true;var sb0=$('asave');if(sb0&&!sgBusy)sb0.disabled=false; // 2026-11-28 保存・読み直しの後に「更新」が押せないままになっていたので戻す
   var tag=function(t,c){return '<span class="tag'+(c?' '+c:'')+'">'+t+'</span>';};
   var logo={};STORES.forEach(function(x){logo[x.id]=x;});
@@ -962,17 +969,20 @@ function attRender(r,msg,isErr){
   var shown=r.stores.filter(function(s){return !attStore||s.id===attStore;});
   shown.forEach(function(s){
     var c=cnt(s);
-    h+='<div class="sec atsec"><h3>'+esc(s.short)+'　予定 '+c.p+'人 / 当欠 '+c.a+'人 / 確定 '+c.f+'人'+(s.undecided?'　未定 '+s.undecided+'人':'')+(s.off?'　休み '+s.off+'人':'')+'<span class="lks">'+tl('salon','美容室 ↗')+tl('sougei','送迎 ↗')+'</span>'+hq('attCols')+'</h3>';
+    h+='<div class="sec atsec"><h3>'+esc(s.short)+'　予定 '+c.p+'人 / 欠勤・当欠 '+c.a+'人 / 確定 '+c.f+'人'+(s.undecided?'　未定 '+s.undecided+'人':'')+(s.off?'　休み '+s.off+'人':'')+'<span class="lks">'+tl('salon','美容室 ↗')+tl('sougei','送迎 ↗')+'</span>'+hq('attCols')+'</h3>';
     if(s.on.length)h+='<div class="arh"><span>店番</span><span>源氏名</span><span>状態'+hq('hdState')+'</span><span>出勤</span><span>退勤</span><span>勤務H</span><span>担当</span><span>方面</span><span>'+tl('salon','美容室 ↗')+'</span><span>'+tl('sougei','送迎 朝 ↗','go')+'</span><span>'+tl('sougei','送迎 帰 ↗','back')+'</span><span>送迎額'+hq('hdFare')+'</span><span>ロッカー</span><span>ドレス</span><span>靴</span><span>充電器</span><span>メモ</span></div>';
-    h+=s.on.length?s.on.map(rowHtml).join(''):'<div class="li" style="color:#888">出勤予定なし</div>';
+    var trs=s.on.filter(function(x){return x.trial;}),hks=s.on.filter(function(x){return !x.trial&&parseInt(x.ban,10)>=101;}),zai=s.on.filter(function(x){return trs.indexOf(x)<0&&hks.indexOf(x)<0;});
+    var grp=function(t,a){return a.length?'<div class="li" style="font-weight:700;color:#5A6275">── '+t+' '+a.length+'人 ──</div>'+a.map(rowHtml).join(''):'';};
+    h+=s.on.length?zai.map(rowHtml).join('')+grp('派遣',hks)+grp('一日体験',trs):'<div class="li" style="color:#888">出勤予定なし</div>';
+    if((s.trials||[]).length)h+='<div class="li" style="flex-wrap:wrap;justify-content:flex-start;gap:6px 12px">面接アプリの本日分:'+s.trials.map(function(t){return '<span><b>'+esc(t.gen)+'</b>'+(edit&&attStore?' <button type="button" class="adbtn trin" data-g="'+esc(t.gen)+'" data-go="'+(t.go?'あり':'')+'" data-back="'+(t.back?'あり':'')+'">入れる</button>':'')+'</span>';}).join('')+'</div>';
     h+='</div>';
   });
   if(edit){
     var st=shown[0],nm=st.on.map(function(x){return x.gen;});
-    h+='<div class="sec atsec" id="addsec"><h3>追加出勤 (手入力)　名前と出勤時刻を入れて「更新」'+hq('add')+'</h3>';
-    h+='<div class="adh"><span>源氏名 (在籍から選ぶか、直接入力)</span><span>出勤</span><span>退勤</span><span>行き送迎</span><span>帰り送迎</span><span>ヘア時間</span><span>メモ</span></div>';
+    h+='<div class="sec atsec" id="addsec"><h3>一日体験・追加出勤 (手入力)　名前と出勤時刻を入れて「更新」'+hq('add')+'</h3>';
+    h+='<div class="adh"><span>源氏名 (在籍から選ぶか、直接入力)</span><span>出勤</span><span>退勤</span><span>行き送迎</span><span>帰り送迎</span><span>ヘア時間</span><span>メモ</span><span>住所・場所</span></div>';
     var adSel=function(a){return '<select data-a="'+a+'"><option value="">なし</option><option value="あり">あり</option></select>';};
-    for(var i=0;i<5;i++)h+='<div class="ad'+(i?' off':'')+'"><div class="f nmi"><span class="lb">源氏名 (在籍から選ぶか、直接入力)</span><input data-a="gen" list="dl_cast" maxlength="40" autocomplete="off"></div>'+f('t','出勤','<input data-a="tin" list="dl_in" maxlength="8" autocomplete="off">')+f('t','退勤','<input data-a="tout" list="dl_out" maxlength="8" autocomplete="off">')+f('s','行き送迎',adSel('go'))+f('s','帰り送迎',adSel('back'))+f('t','ヘア時間','<select data-a="hairT">'+opts(T_HAIR,'')+'</select>')+f('m','メモ','<input data-a="memo" maxlength="100" autocomplete="off">')+'</div>';
+    for(var i=0;i<5;i++)h+='<div class="ad'+(i?' off':'')+'"><div class="f nmi"><span class="lb">源氏名 (在籍から選ぶか、直接入力)</span><input data-a="gen" list="dl_cast" maxlength="40" autocomplete="off"></div>'+f('t','出勤','<input data-a="tin" list="dl_in" maxlength="8" autocomplete="off">')+f('t','退勤','<input data-a="tout" list="dl_out" maxlength="8" autocomplete="off">')+f('s','行き送迎',adSel('go'))+f('s','帰り送迎',adSel('back'))+f('t','ヘア時間','<select data-a="hairT">'+opts(T_HAIR,'')+'</select>')+f('m','メモ','<input data-a="memo" maxlength="100" autocomplete="off">')+f('m','住所・場所','<input data-a="place" maxlength="60" placeholder="例 札幌市豊平区平岸3条" autocomplete="off">')+'</div>';
     h+='<div class="adbar"><button type="button" class="adbtn" id="addbtn">＋ 追加</button></div>'; // 2026-11-30 H: 入力欄は最初から 1 行・「＋ 追加」で下に 1 行ずつ (最大 5 行)。空の行は保存されず・未保存にも数えない (attCollect は何か入っている行だけ)
     h+='</div><datalist id="dl_cast">'+st.casts.map(function(g){return '<option value="'+esc(g)+'">';}).join('')+'</datalist>';
     // 同伴・来店 (同伴が上 → 席 VIP → 卓番 → ホール → 未定)
@@ -1013,8 +1023,8 @@ function attRender(r,msg,isErr){
   [].forEach.call(document.querySelectorAll('.vx'),function(b){b.onclick=function(){var row=b.parentNode;['visT','keep','visN','seat'].forEach(function(k){var e=row.querySelector('[data-f="'+k+'"]');if(e){e.value='';attDirty=true;}});};});
   [].forEach.call(document.querySelectorAll('.stt'),function(sel){sel.onchange=function(){
     var row=sel.closest('.ar'),t=row.querySelector('[data-f="tout"]');
-    if(sel.value==='欠勤'||sel.value==='当欠'){t.value=sel.value;row.classList.add('abs');} // 2026-11-28 当欠も選べる (退勤欄に「当欠」= saveAttendance が 当欠☑ にする)
-    else{if(t.value==='欠勤'||t.value==='当欠')t.value='';row.classList.remove('abs');}
+    if(sel.value==='欠勤'||sel.value==='当欠'){if(t.value!=='欠勤'&&t.value!=='当欠')t.setAttribute('data-was',t.value);t.value=sel.value;row.classList.add('abs');} // 2026-11-28 当欠も選べる (退勤欄に「当欠」= saveAttendance が 当欠☑ にする)
+    else{if(t.value==='欠勤'||t.value==='当欠')t.value=t.getAttribute('data-was')||'';row.classList.remove('abs');}
     attDirty=true;};});
   [].forEach.call(document.querySelectorAll('.f.kd select'),function(sel){sel.addEventListener('change',function(){sel.classList.toggle('dh',/^同伴/.test(sel.value));});});
   var ab=$('addbtn');if(ab)ab.onclick=function(){
@@ -1023,6 +1033,15 @@ function attRender(r,msg,isErr){
     if(!document.querySelector('#addsec .ad.off')){ab.disabled=true;ab.textContent='追加は 5 行まで';}
     var gi=r.querySelector('[data-a="gen"]');if(gi)gi.focus();
   };
+  // 面接アプリの本日分 -> 追加出勤の空き行に名前と行き/帰りを写すだけ (出勤時刻を入れて「更新」で保存)
+  [].forEach.call(document.querySelectorAll('#att .trin'),function(b){b.onclick=function(){
+    var rs=[].slice.call(document.querySelectorAll('#addsec .ad')),g=b.getAttribute('data-g'),v=function(r,k){return r.querySelector('[data-a="'+k+'"]');};
+    var r=rs.filter(function(x){return v(x,'gen').value===g;})[0]||rs.filter(function(x){return !v(x,'gen').value.trim()&&!v(x,'tin').value&&!v(x,'tout').value;})[0];
+    if(!r){var am=$('amsg');if(am){am.textContent='追加は 5 行までです。「更新」してから入れてください';am.className='am2 err';}return;}
+    r.classList.remove('off');v(r,'gen').value=g;v(r,'go').value=b.getAttribute('data-go');v(r,'back').value=b.getAttribute('data-back');
+    if(ab&&!document.querySelector('#addsec .ad.off')){ab.disabled=true;ab.textContent='追加は 5 行まで';}
+    attDirty=true;updUnsaved();v(r,'tin').focus();
+  };});
   [].forEach.call(document.querySelectorAll('#att .ntb'),function(b){b.onclick=function(){var n=b.parentNode;n.classList.toggle('open');b.textContent=n.classList.contains('open')?'畳む ▲':'続き ▼';};});
   ntWatch();
   [].forEach.call(document.querySelectorAll('#att .ar:not(.sr)'),function(row){
@@ -1099,10 +1118,13 @@ function attCollect(){
     }
     if(n&&!seen[g]){seen[g]=o;p.rows.push(o);}else if(n)seen[g]=o;
   });
+  var adSeen={};
   [].forEach.call(document.querySelectorAll('.ad'),function(row){
     var g=row.querySelector('[data-a="gen"]').value.trim(),a=row.querySelector('[data-a="tin"]').value,b=row.querySelector('[data-a="tout"]').value;
     var q=function(k){var e=row.querySelector('[data-a="'+k+'"]');return e?e.value:'';};
-    if(g||a||b)p.adds.push({gen:g,tin:a,tout:b||(a?'ラスト':''),go:q('go'),back:q('back'),hairT:q('hairT'),memo:q('memo')});
+    if(!g&&[a,b,q('go'),q('back'),q('hairT'),q('memo').trim(),q('place').trim()].some(String))throw new Error('「一日体験・追加出勤」に名前の無い行があります。源氏名を入れてください');
+    if(g){if(adSeen[g])throw new Error('「一日体験・追加出勤」に '+g+' が 2 行あります。1 行にしてください');adSeen[g]=1;}
+    if(g)p.adds.push({gen:g,tin:a,tout:b||(a?'ラスト':''),go:q('go'),back:q('back'),hairT:q('hairT'),memo:q('memo'),place:q('place')});
   });
   [].forEach.call(document.querySelectorAll('.vr[data-gen]'),function(row){
     var o={gen:row.getAttribute('data-gen')},n=0;
@@ -1124,6 +1146,8 @@ function attSave(){
   var show=function(t,err){msg.textContent=t;msg.className='am2'+(err?' err':' ok');};
   try{p=attCollect();}catch(e){show(e.message,true);return;}
   var n=p.rows.length+p.adds.length+p.visits.length;
+  var here=((attData&&attData.stores)||[]).filter(function(x){return x.id===attStore;})[0],dup=here?p.adds.filter(function(a){return a.tin&&here.on.some(function(x){return x.gen===a.gen&&(x.tin||x.arrive||x.shift)!==a.tin;});}):[];
+  if(dup.length&&!window.confirm(dup.map(function(a){return a.gen;}).join('、')+' は、もうこの日の出勤に入っています。\n手入力の時刻 ('+dup.map(function(a){return a.tin;}).join('、')+') に書きかえますか？'))return;
   attBusy=true;btn.disabled=true;show(n?'保存中...':'読み直し中...',false);
   var call=(attStore&&n)?api('saveAttendance',[attDay,attStore,p]):api('getAttendanceList',[attDay]);
   call.then(function(r){
@@ -1313,6 +1337,7 @@ function sgRender(){
   var inSt=function(x){return !attStore||x.store===attStore;};
   var all=(sgDir==='go'?b.go:b.back).filter(inSt),canc=b.cancelled.filter(function(x){return x.dir===sgDir&&inSt(x);});
   var nodrv=function(x){return !sgEff(x)&&!(x.dir==='back'&&x.bin==='店スタッフ');};
+  var allN={};(sgDir==='go'?b.go:b.back).forEach(function(x){var d=sgEff(x);if(d)allN[d]=(allN[d]||0)+1;}); // 車の人数は全店の合計 (店を選んでいても定員は全店で数える)
   var undec=all.filter(nodrv).length,nG=b.go.filter(inSt).length,nB=b.back.filter(inSt).length;
   var h='<div class="sg-top"><div class="sg-dir"><button type="button" class="sgd'+(sgDir==='go'?' on':'')+'" data-d="go">行き ('+nG+')</button><button type="button" class="sgd'+(sgDir==='back'?' on':'')+'" data-d="back">帰り ('+nB+')</button></div><span class="sg-sum">'+(undec?'<b class="un">ドライバー未定 '+undec+' 人</b>':'ドライバー未定なし')+'</span>'+hq('sgPane')+'</div>';
   if(b.notes&&b.notes.length)h+='<div class="note">'+b.notes.map(esc).join(' / ')+'</div>';
@@ -1339,8 +1364,8 @@ function sgRender(){
   var cards=b.drivers.filter(function(d){return (groups[d.name]&&groups[d.name].length)||d.on;}).map(function(d){return d.name;});
   order.forEach(function(n){if(cards.indexOf(n)<0)cards.push(n);});
   cards.forEach(function(n){
-    var d=drvBy[n]||{name:n,no:'',model:'',cap:null,on:false},items=groups[n]||[],over=d.cap!=null&&items.length>d.cap;
-    var t=esc(n)+(d.no?'　車 NO.'+esc(String(d.no).replace(/^\s*(NO\.?|No\.?|no\.?|ＮＯ|№)\s*/,'').replace(/\s*番\s*$/,'')):'')+(d.model?' ('+esc(d.model)+')':'')+'　'+items.length+' 人'+(d.cap!=null?' / 定員 '+d.cap:'')+(d.on?'　出勤 ○':'　<span class="sgoff">出勤の入力なし</span>')+(over?'　<b class="un">定員超過</b>':'')+(drvBy[n]?'':'　<b class="un">名簿にない人</b>');
+    var d=drvBy[n]||{name:n,no:'',model:'',cap:null,on:false},items=groups[n]||[],tot=allN[n]||items.length,over=d.cap!=null&&tot>d.cap;
+    var t=esc(n)+(d.no?'　車 NO.'+esc(String(d.no).replace(/^\s*(NO\.?|No\.?|no\.?|ＮＯ|№)\s*/,'').replace(/\s*番\s*$/,'')):'')+(d.model?' ('+esc(d.model)+')':'')+'　'+items.length+' 人'+(tot>items.length?' (全店 '+tot+' 人)':'')+(d.cap!=null?' / 定員 '+d.cap:'')+(d.on?'　出勤 ○':'　<span class="sgoff">出勤の入力なし</span>')+(over?'　<b class="un">定員超過</b>':'')+(drvBy[n]?'':'　<b class="un">名簿にない人</b>');
     h+=items.length?card(t,'',items,false):'<div class="sec sgsec"><h3>'+t+'</h3><div class="li" style="color:#888">この向きの担当なし</div></div>';
   });
   if(staff.length)h+=card('店スタッフが送る　'+staff.length+' 人','',staff,false);
@@ -1348,7 +1373,7 @@ function sgRender(){
   if(canc.length)h+=card('当欠・欠勤 (送迎なし)　'+canc.length+' 人','sgcx',canc,true);
   var lw=b.lw||{};
   h+='<div class="sec sglw"><h3>LINE WORKS</h3><div class="li"><span><b class="'+(lw.sent?'sgok':'sgno')+'">'+(lw.sent?'送った':'まだ')+'</b>'+(lw.at&&lw.known?' ('+esc(lw.at)+' の記録)':'')+'</span><small>'+esc(lw.text||'')+'</small></div></div>';
-  h+='<div class="note">担当を替えたら下の「更新」で保存します。出勤表の「送迎 当日」シートには 10 分以内に反映されます。LINE WORKS へは、ここからは送りません (送る操作はシート側のメニュー)。送迎ログは 16:30 の自動送信が書くので、手で確定した分は「まだ」と出ることがあります。</div>';
+  h+='<div class="note">担当を替えたら下の「更新」で保存します。出勤表の「送迎 当日」シートには 10 分以内に反映されます。LINE WORKS へは、ここからは送りません (送る操作はシート側のメニュー)。送迎ログは自動の割り振り (行き 16:00・帰り 23:00) が書くので、手で確定した分は「まだ」と出ることがあります。</div>';
   p.innerHTML=h;
   [].forEach.call(p.querySelectorAll('.sgd'),function(x){x.onclick=function(){var d=x.getAttribute('data-d');if(d===sgDir)return;sgDir=d;lsSet('staffSgDir',d);sgRender();};});
   [].forEach.call(p.querySelectorAll('.sgsel'),function(sel){sel.onchange=function(){
@@ -1428,7 +1453,7 @@ function dayBtns(w){
 // ---- シフト管理 (2026-11-28): 黒服がキャストの週シフトを入れる。キャスト = 週表のセルが select (今日の営業日以降) / ドライバー = 送迎の週表 / 美容師 = 美容室の画面へ ----
 // SHIFT_OPTS は cast-app / staff-portal Code.js と同じ値 (休み・未定・19:00〜24:00 の 30 分刻み)
 var SHIFT_OPTS=['休み','未定'].concat((function(){var a=[];for(var m=19*60;m<=24*60;m+=30)a.push(pad(Math.floor(m/60))+':'+pad(m%60));return a;})());
-var SHS={chg:{},bchg:{},tab:'cast',busy:false,errs:[],mode:'week',ym:'',bk:{}}; // mode = 週 / 月。2026-11-29 月シフト: 画面は「押すだけ」(☑ ⇄ 空)。データ = 出勤表の _月シフトDB (getMonthBook / setMonthBook)。bk[ym] = getMonthBook の結果・chg['id|日付'] = 未保存の ☑・bchg['id|月'] = 未保存の基本の時刻 (B 出勤・C 退勤)
+var SHS={chg:{},bchg:{},tab:'cast',busy:false,errs:[],mode:'week',ym:'',bk:{},gen:0}; // mode = 週 / 月。2026-11-29 月シフト: 画面は「押すだけ」(☑ ⇄ 空)。データ = 出勤表の _月シフトDB (getMonthBook / setMonthBook)。bk[ym] = getMonthBook の結果・chg['id|日付'] = 未保存の ☑・bchg['id|月'] = 未保存の基本の時刻 (B 出勤・C 退勤)
 var BK_B_OPTS=SHIFT_OPTS.filter(function(o){return /^\d\d:\d\d$/.test(o);});
 var BK_C_OPTS=['ラストまで'].concat((function(){var a=[];for(var m=22*60;m<=27*60;m+=30)a.push(pad(Math.floor(m/60))+':'+pad(m%60));return a;})());
 function shN(){return Object.keys(SHS.chg).length+Object.keys(SHS.bchg).length;}
@@ -1442,9 +1467,21 @@ function shDays(){ // 表に出す日: 月 = その月の全日 / 週 = weekStar
 }
 function shYms(){var o=[],seen={};shDays().forEach(function(x){var m=x.date.slice(0,7);if(!seen[m]){seen[m]=1;o.push(m);}});return o;}
 function shHave(){return shYms().every(function(m){return !!SHS.bk[m];});}
+var SH_LAST={}; // 店|月 -> 前に読んだ月シフト (この画面を開いている間だけ)
 function shLoadBooks(){
   var st=store;
-  return Promise.all(shYms().map(function(m){return api('getMonthBook',[st,m]);})).then(function(a){if(store!==st)return;a.forEach(function(r){SHS.bk[r.ym]=r;});});
+  return Promise.all(shYms().map(function(m){return api('getMonthBook',[st,m]);})).then(function(a){a.forEach(function(r){SH_LAST[st+'|'+r.ym]=r;});if(store!==st)return;a.forEach(function(r){SHS.bk[r.ym]=r;});});
+}
+// 前に読んだ表があれば先に出し、裏で読み直す。未保存の ✓ はそのまま重なる。読んでいる間に保存が始まったら捨てる
+function shOld(){var o={};return shYms().every(function(m){return !!(o[m]=SHS.bk[m]||SH_LAST[store+'|'+m]);})?o:null;}
+function shFresh(){
+  var st=store,g=++SHS.gen,ms=shYms();
+  setMsg2('前に読んだ内容です。新しくしています...',false);
+  Promise.all(ms.map(function(m){return api('getMonthBook',[st,m]);})).then(function(a){
+    if(g!==SHS.gen||store!==st)return;
+    a.forEach(function(r){SH_LAST[st+'|'+r.ym]=SHS.bk[r.ym]=r;});
+    if($('shbkw')){shBkRe();setMsg2('',false);}
+  }).catch(function(e){if(g===SHS.gen&&store===st)setMsg2('新しくできませんでした (前に読んだ内容のままです): '+(e.message||String(e)),true);});
 }
 function shCasts(){var list=[],seen={};shYms().forEach(function(m){var b=SHS.bk[m];if(!b)return;b.casts.forEach(function(c){var k=c.id||('g:'+c.gen);if(seen[k])return;seen[k]=1;list.push({id:c.id,gen:c.gen,ban:c.ban});});});return list;}
 function shCastIn(m,id,gen){var b=SHS.bk[m];if(!b)return null;for(var i=0;i<b.casts.length;i++){var c=b.casts[i];if(id?c.id===id:c.gen===gen)return c;}return null;}
@@ -1479,7 +1516,7 @@ function shBkInner(){
   var days=shDays(),casts=shCasts(),biz=bizDay(),m0=days[0].date.slice(0,7),bk0=SHS.bk[m0],mon=SHS.mode==='month';
   if(!bk0)return '<div class="msg" style="padding:12px">読み込み中...</div>';
   var head='<tr><th>名前</th>'+days.map(function(d){return '<th class="'+(d.dow==='土'?'dsat':d.dow==='日'?'dsun':'')+(d.date<biz?' dpast':'')+'">'+(mon?d.d:(+d.date.slice(5,7))+'/'+d.d)+'<br>'+d.dow+'</th>';}).join('')+'</tr>';
-  var rows=casts.map(function(c){
+  var rowOf=function(c){
     var bc=shBC(c,m0);
     var nm='<td class="nm"><div class="nmn">'+esc(c.gen)+'</div>'+(c.id?'<button type="button" class="bkb'+(bc.b?'':' warn')+(SHS.bchg[c.id+'|'+m0]?' chg':'')+'" data-id="'+esc(c.id)+'" data-g="'+esc(c.gen)+'">'+esc(shBcLabel(bc))+'</button>':'<div class="bkn">在籍IDなし</div>')+'</td>';
     return '<tr>'+nm+days.map(function(d){
@@ -1487,14 +1524,17 @@ function shBkInner(){
       if(!ed)return '<td class="bkx'+(on?' on':'')+'">'+(on?'●':'')+'</td>';
       return '<td><button type="button" class="bkc'+(on?' on':'')+(SHS.chg[k]?' chg':'')+'" aria-pressed="'+on+'" data-id="'+esc(c.id)+'" data-g="'+esc(c.gen)+'" data-d="'+d.date+'" aria-label="'+esc(c.gen)+' '+d.date+'">'+(on?'✓':'')+'</button></td>';
     }).join('')+'</tr>';
-  }).join('');
+  };
+  var hk=function(c){return parseInt(c.ban,10)>=101;},hks=casts.filter(hk); // 派遣 = 店番 101 以降。在籍の下に見出し行を付けて並べる
+  var rows=casts.filter(function(c){return !hk(c);}).map(rowOf).join('')+(hks.length?'<tr><td class="nm" style="background:#E6E9F0;font-weight:700">派遣</td><td colspan="'+days.length+'" style="background:#E6E9F0"></td></tr>'+hks.map(rowOf).join(''):'');
   var sum='<tr class="sum"><td class="nm">出勤人数</td>'+days.map(function(d,i){return '<td id="shbsum'+i+'"></td>';}).join('')+'</tr>';
   var legend='<div class="upd shl"><i style="background:#2E4372"></i>✓＝出勤 (基本)　<i style="background:#fff;border:1px solid #C3C8D1"></i>白＝出勤なし　<i style="background:#FDEBD3"></i>オレンジ＝今押した所 (「更新」で保存)　<i style="background:#FFF3B0"></i>黄＝時刻が未設定 (名前の下を押して入れる。入れるまで流れません)　● ＝ 過ぎた日 (見るだけ)'+hq('shLegend')+'</div>';
   return legend+'<div class="card sc shm"><table class="shg shgm shbk'+(mon?'':' shwk')+'" id="shbk">'+head+(rows||'<tr><td colspan="8">在籍はいません</td></tr>')+sum+'</table></div>'; // 2026-11-29 H「注意表示は全部上」
 }
 function shBkRe(){var w=$('shbkw');if(!w)return;w.innerHTML=shBkInner();shBkBind();shUpd();shFit();}
 function shReload(){
-  var w=$('shbkw');if(!w)return;
+  var w=$('shbkw'),old=shOld();if(!w)return;
+  if(old){SHS.bk=Object.assign({},SHS.bk,old);shBkRe();shFresh();return;}
   w.innerHTML='<div class="msg" style="padding:12px">読み込み中...</div>';
   var st=store;
   shLoadBooks().then(function(){if(!$('shbkw')||store!==st)return;shBkRe();}).catch(function(e){if($('shbkw'))$('shbkw').innerHTML='<div class="msg" style="padding:12px;color:#b71c1c">'+esc(e.message||String(e))+'</div>';});
@@ -1585,7 +1625,7 @@ function shUpd(){
 function shSave(){
   var cells=Object.keys(SHS.chg).map(function(k){return SHS.chg[k];}),bases=Object.keys(SHS.bchg).map(function(k){return SHS.bchg[k];});
   if((!cells.length&&!bases.length)||SHS.busy)return;
-  SHS.busy=true;shUpd();
+  SHS.busy=true;SHS.gen++;shUpd();
   var chunks=[],i,saved=0,errs=[],st=store;
   for(i=0;i<cells.length;i+=600)chunks.push(cells.slice(i,i+600));
   if(!chunks.length)chunks.push([]);
@@ -1636,7 +1676,8 @@ function shBind(){
 function setMsg2(t,err){var m=$('shmsg');if(m){m.textContent=t||'';m.className='am2'+(err?' err':' ok');}}
 function vShift(){
   SHS.chg={};SHS.bchg={};SHS.errs=[];SHS.busy=false;SHS.bk={};if(!SHS.ym)SHS.ym=weekStart.slice(0,7);
-  var my=++seq;
+  var my=++seq,old=shOld();SHS.gen++;
+  if(old){SHS.bk=old;fin(my,null,'<div id="shroot">'+shInner()+'</div>');shBind();shFresh();return;}
   shLoadBooks().then(function(){
     if(my!==seq)return;
     fin(my,null,'<div id="shroot">'+shInner()+'</div>');
@@ -1746,7 +1787,7 @@ function vHair(){
   loadWeek(function(w){
     var arr=w.casts.filter(function(c){var x=c.days[selDay];return x&&x.hair;}).map(function(c){var x=c.days[selDay];return {c:c,x:x,p:!!(x.plan||x.planN>0)};});
     arr.sort(function(a,b){return (b.p?1:0)-(a.p?1:0);});
-    return dayBtns(w)+'<div class="card"><div class="cnt">'+arr.length+'人　'+yen(arr.length*1000)+'</div>'+
+    return dayBtns(w)+'<div class="card"><div class="cnt">予約 '+arr.length+'人　見込み '+yen(arr.length*1000)+'</div><div class="s" style="font-size:14px;color:#666">予約の数です (来なかった子も入ります)。実際にした人数は「美容室」の当日画面で見ます。</div>'+
       (arr.length?arr.map(function(o){return '<div class="row'+(o.p?' pri':'')+'"><span>'+esc(o.c.gen)+(o.p?'<span class="tag">優先</span>':'')+'</span><span class="s">'+esc(o.x.shift||'')+(o.x.plan?'<br>'+esc(o.x.plan):'')+(exText(o.x)?'<br>'+exText(o.x):'')+'</span></div>';}).join(''):'<div class="msg" style="padding:12px">なし</div>')+'</div>'+
       '<div class="upd">同伴・来店予定がある人が上（優先）</div>';
   });
