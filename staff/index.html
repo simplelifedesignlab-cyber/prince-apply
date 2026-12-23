@@ -542,6 +542,62 @@ header .hq:hover,header .hq[aria-expanded="true"]{background:#fff;color:#1F2A44;
 .tcat[open] summary::after{content:'閉じる ▲'}
 @media (max-width:360px){.abar button{min-width:112px}header.tday .hdx .nb{min-width:32px;padding:0 6px}header.tday .hdx .nav{gap:2px}header.tday .hdx .adow{margin:0}header.tday .hdx #atd{padding:0 6px;min-width:0}header.tday .hdx .nav .hq{margin-left:0}}
 .lkb{font:inherit;font-size:13px;color:var(--priD);background:none;border:0;text-decoration:underline;cursor:pointer;min-height:32px;padding:0 6px}
+/* 2026-12-23 出勤簿の見た目と「乗る人」 */
+#att{--ln:#E9ECF2}
+/* 見出し */
+.atsec{border:0!important;border-radius:12px!important;box-shadow:0 1px 2px rgba(31,42,68,.08),0 6px 18px rgba(31,42,68,.06);overflow-x:auto;overflow-y:hidden;background:#fff;margin-bottom:18px!important}
+.atsec>h3.ph{display:flex;align-items:center;gap:10px;background:#fff!important;border:0!important;padding:14px 18px 12px!important;font-size:17px!important;color:#1F2A44}
+.ph .cp{display:inline-flex;align-items:baseline;gap:5px;font-size:12px;font-weight:500;color:#5A6275;background:#F2F4F8;border-radius:999px;padding:3px 12px}
+.ph .cp b{font-size:17px;color:#1F2A44;line-height:1.2}.ph .cp.m{background:#1F2A44;color:#DCE2EF}.ph .cp.m b{color:#fff}.ph .cp.w{background:#FDECEA;color:#B3261E}.ph .cp.w b{color:#B3261E}
+.atsec>h3.ph,.arh{letter-spacing:0!important}.arh span{overflow:visible!important}
+.ar input::-webkit-calendar-picker-indicator{display:none!important}.ar:not(.sr) .f input{padding:0 5px!important}
+.ph .sp{flex:1}.ph .hq{margin:0!important}
+@media (min-width:821px){
+.ar:not(.sr),.arh:not(.srh){grid-template-columns:30px minmax(108px,1.5fr) 60px 56px 56px 38px 36px 56px 66px minmax(166px,1.3fr) minmax(166px,1.3fr) 58px 42px 38px 30px 38px minmax(44px,.7fr)!important;gap:0 5px!important;padding:0 12px!important}
+.arh:not(.srh){height:32px;align-items:center;background:#F7F8FB;border-top:1px solid var(--ln);border-bottom:1px solid #D9DEE8;font-size:11px!important;font-weight:700;position:sticky;top:0}
+.arh a{text-decoration:none!important;color:#2E4372!important}
+.ar:not(.sr){min-height:38px;border-top:1px solid var(--ln)!important;transition:background .12s}
+.ar:not(.sr):hover{background:#F5F8FF}
+.ar .ab{font-size:12px;color:#8A92A6;font-variant-numeric:tabular-nums;font-weight:500}
+.ar .ag{font-size:15px!important;font-weight:700;color:#1F2A44}
+/* 入力欄は、空なら静かに・入っていれば濃く */
+.ar:not(.sr) .f input,.ar:not(.sr) .f select{border-color:transparent!important;background-color:#F4F6FA;border-radius:6px;height:28px!important;min-height:28px!important;font-size:13px}
+.ar:not(.sr) .f input::placeholder{color:#9AA3B5;font-size:12px}
+.ar:not(.sr):hover .f input,.ar:not(.sr):hover .f select{border-color:#C9D1E0!important;background-color:#fff}
+.ar:not(.sr) .f input:focus,.ar:not(.sr) .f select:focus{border-color:#2F6FED!important;background:#fff;outline:2px solid rgba(47,111,237,.18)}
+.ar .stt{background-color:#E7F6EC!important;color:#1B6B3A;font-weight:700}
+.ar .k-tanto .ro,.ar .k-h .ro{font-size:12px;color:#5A6275}
+/* 方面 */
+.ar .k-area .ro{display:inline-block!important;width:auto;height:22px!important;min-height:22px!important;line-height:22px!important;border-radius:5px;padding:0 8px!important;font-size:11px;font-weight:700;background:#EEF1F6;color:#44506A}
+.ar .k-area .ro:empty{display:none!important}
+.a0 .k-area .ro{background:#E3EDFF!important;color:#1D4FB8!important}.a1 .k-area .ro{background:#E2F5F1!important;color:#0B6B60!important}.a2 .k-area .ro{background:#FFF0DB!important;color:#97530A!important}.a3 .k-area .ro{background:#EFE9FC!important;color:#5B3DB0!important}
+/* 送迎: 印 + ドライバー名を 1 行に */
+.ar .f.sg{display:flex!important;flex-direction:row!important;align-items:center;gap:6px}
+.ar .f.sg select.sgs{width:76px!important;flex:none;padding:0 14px 0 6px!important;font-size:12px}
+.ar .f.sg select.sgC{background-color:#FDE7C8!important}
+.ar .f.sg .sgt{font-size:13px!important;font-weight:700;line-height:1.2!important;color:#1F2A44;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ar .f.sg .sgt .bn{display:none}
+.ar .f.sg .un{display:inline-block;background:#D92D20;color:#fff;border-radius:999px;padding:3px 10px;font-size:11px}
+.ar.abs{background:#FFF4F3}.ar.abs .ag{color:#B3261E;text-decoration:line-through}.ar.abs .stt{background-color:#FAD4D0!important;color:#B3261E}.ar.abs .f:not(.sx){opacity:.35}
+}
+.ar:not(.sr) .f select.sgS{background-color:#E1D8F3!important}.ar:not(.sr) .f select.hvS{background-color:#DDE3F7!important}.ar:not(.sr) .f select.cxq{background-color:#FDECEA!important;border-color:#D32F2F!important}.ar:not(.sr) .f select.cxy,.ar:not(.sr) .f select.cxfee{background-color:#FFCDD2!important;border-color:#D32F2F!important}.ar:not(.sr) .f select.cxn{background-color:#E0E0E0!important}
+.f.sg select[data-f$=Cx]~.sgt{display:none!important}
+.ar .f.sg .plc~.sgt{flex-basis:100%}.ar .f.sg:has(.plc){flex-wrap:wrap;row-gap:2px;padding:2px 0}.ar:not(.sr) .ag.dh{padding:1px 6px}.ar .ag.dh{color:#fff!important}
+.f.sg.nr .sgt,.f.sg.nr .plc{display:none!important}
+.rdsec{padding-bottom:14px}.rh{display:flex;align-items:baseline;gap:8px;margin:10px 18px 8px;padding-left:10px;border-left:4px solid var(--c-sougei);font-size:16px;font-weight:700;line-height:1.3;color:#1F2A44}.rh span{font-size:13px;font-weight:500;color:#5A6275}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;padding:0 18px 6px}
+.rc{border:1px solid #E1E5ED;border-radius:10px;overflow:hidden;align-self:start}.rt{display:flex;justify-content:space-between;padding:6px 12px;font-size:14px;font-weight:700;background:#EEF1F6;color:#44506A}
+.rt.a0{background:#E3EDFF;color:#1D4FB8}.rt.a1{background:#E2F5F1;color:#0B6B60}.rt.a2{background:#FFF0DB;color:#97530A}.rt.a3{background:#EFE9FC;color:#5B3DB0}
+.rp{display:flex;align-items:center;gap:8px;padding:5px 8px 5px 12px;border-top:1px solid #E9ECF2}.rn{flex:1;min-width:0}.rn b{display:block;font-size:15px;line-height:1.35;color:#1F2A44}.rn small{display:block;font-size:12px;line-height:1.4;color:#5A6275}.rn .un{color:#D92D20;font-weight:700}
+.rx{flex:none;min-height:36px;padding:0 10px;border:1px solid #E5A9A3;border-radius:6px;background:#fff;color:#B3261E;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.rx:hover{background:#FDECEA}
+.r0{padding:8px 12px;font-size:13px;color:#8A92A6}
+@media (min-width:821px) and (max-width:1219px){ /* iPad 横 1024 で横スクロールなし */
+.ar:not(.sr),.arh:not(.srh){grid-template-columns:28px minmax(84px,1fr) 54px 46px 46px 32px 34px 50px 52px minmax(128px,1.2fr) minmax(128px,1.2fr) 48px 28px 26px 22px 26px minmax(30px,.5fr)!important;gap:0 3px!important;padding:0 8px!important}
+.ar .ag{font-size:14px!important}.arh:not(.srh){font-size:10px!important}.arh span{overflow:hidden!important}.arh .hq{display:none}
+.ar .f.sg{gap:3px}.ar .f.sg select.sgs{width:60px!important;font-size:11px;padding:0 10px 0 3px!important;background-position:right 2px center}.ar .f.sg .sgt{font-size:12px!important}.ar .f.sg .un{padding:3px 8px}
+.ar:not(.sr) .f input,.ar:not(.sr) .f select{font-size:12px;padding-left:3px!important}.ar:not(.sr) .f input{padding:0 2px!important}.ar .k-area .ro{padding:0 4px!important}
+}
+@media (max-width:600px){.atsec>h3.ph{flex-wrap:wrap;gap:6px}.ph .cp b{font-size:14px}.rg{grid-template-columns:1fr;padding:0 10px 6px}.rh{margin:10px 10px 8px}.rx{min-height:40px}}
 </style></head><body>
 <header><div class="in"><div class="ht"><div class="en">PRINCE CHITOSE</div><h1 id="ttl">Management App</h1></div><button id="back" hidden>← TOP</button></div><div id="hdx" class="hdx" hidden></div></header>
 <div class="wrap" id="app"></div>
@@ -915,7 +971,7 @@ function attRender(r,msg,isErr){
   var inp=function(fld,val,max){return '<input data-f="'+fld+'" data-o="'+esc(val)+'" value="'+esc(val)+'" maxlength="'+max+'"'+dis+'>';};
   var sel=function(fld,list,cur,lab,hint){return '<select data-f="'+fld+'" data-o="'+esc(cur)+'"'+(cur===''&&hint?' class="hint" data-hint="1"':'')+dis+'>'+opts(list,cur,lab,cur===''&&hint?hint+' (アプリ)':'')+'</select>';};
   var tl=function(t,l,d){return '<a href="#" class="tl" data-tab="'+t+'"'+(d?' data-dir="'+d+'"':'')+'>'+l+'</a>';};
-  var inpT=function(fld,val,hint,dl){return '<input data-f="'+fld+'" data-o="'+esc(val)+'" value="'+esc(val)+'" list="'+dl+'" placeholder="'+esc(hint?hint+' (アプリ)':'')+'" maxlength="8" autocomplete="off"'+dis+'>';};
+  var inpT=function(fld,val,hint,dl){return '<input data-f="'+fld+'" data-o="'+esc(val)+'" value="'+esc(val)+'" list="'+dl+'" placeholder="'+esc(hint)+'"'+(hint?' title="キャストのアプリの入力 '+esc(hint)+'"':'')+' maxlength="8" autocomplete="off"'+dis+'>';};
   // 2026-11-30 送迎 朝/帰 = プルダウン。保存値は ''/'あり' のまま (C/S/場所はラベルだけ)。S = 黒服が入れた送迎 (value 'S' は attCollect が 'あり' に直す)。キャンセル (送迎ボードで キャンセル/乗らず) の行は ?Cancel / 有Cancel / 無Cancel (data-f="goCx"/"backCx" = 送迎判断タブへ)
   var shortP=function(t){t=String(t||'自宅');return t.length>5?t.slice(0,5)+'…':t;};
   var sgSel=function(fld,on,src,place,cx,fee){
@@ -933,7 +989,7 @@ function attRender(r,msg,isErr){
     return '<select class="sgs plc" data-f="'+fld+'" data-o="'+esc(c)+'" title="'+esc(c)+'"'+dis+'>'+list.map(function(a){return '<option value="'+esc(a)+'"'+(a===c?' selected':'')+'>'+esc(a==='自宅'?'自宅':shortP(townOf(a)))+'</option>';}).join('')+'</select>';
   };
   var townOf=function(a){return String(a||'').normalize('NFKC').replace(/\s*\d+\s*[-ー−‐‑–—]\s*\d+.*$/,'').replace(/\s*\d+\s*番地?.*$/,'').replace(/\s*\d+\s*号.*$/,'').trim();}; // sbTown_ (SougeiBoard.js) と同じ
-  var sgt=function(on,t,bin,drv){if(!on)return '';return '<span class="sgt">'+esc(t||'')+(bin?' '+esc(bin):'')+' '+(drv?esc(drv):'<span class="un">未定</span>')+'</span>';};
+  var sgt=function(on,t,bin,drv){if(!on)return '';return '<span class="sgt"><span class="bn">'+esc(t||'')+(bin?' '+esc(bin):'')+'</span> '+(drv?esc(drv):'<span class="un">未定</span>')+'</span>';};
   var rowHtml=function(x){
     // 2026-11-30 美容: -- / C予約 (キャスト) / S予約 (黒服) / 同伴 20:00 / 撮影 19:30。黒服がここで選べるのは -- と S予約 だけ (S予約 = hairT '◯' = ヘアメイクあり・時刻なし)。時間指定・C予約は表示のみ
     var hairCell,hk=x.hairKind;
@@ -943,11 +999,11 @@ function attRender(r,msg,isErr){
     var stv=x.absent==='当欠'?'当欠':(x.absent?'欠勤':'出勤');
     var stSel='<select class="stt"'+dis+'>'+['出勤','欠勤','当欠'].map(function(o){return '<option'+(o===stv?' selected':'')+'>'+o+'</option>';}).join('')+'</select>';
     var sm=[];if(x.locker)sm.push('ロッカー'+x.locker);if(x.dress)sm.push('ドレス'+x.dress);if(x.shoes)sm.push('靴'+x.shoes);if(x.charger)sm.push('充電器'+x.charger);if(x.memo)sm.push('メモ: '+x.memo);
-    return '<div class="ar'+(x.manual?' man':'')+(x.absent?' abs':'')+'" data-gen="'+esc(x.gen)+'">'+
+    return '<div class="ar a'+areaRank(x.area)+(x.manual?' man':'')+(x.absent?' abs':'')+'" data-gen="'+esc(x.gen)+'">'+
       '<span class="ab">'+esc(x.ban)+'</span><span class="ng"><span class="ag'+(x.dohan?' dh':'')+'">'+esc(x.gen)+'</span>'+(x.dohan?'<span class="dc" title="同伴">'+dohanMark(x.dohan)+'</span>':'')+'</span>'+
       '<span class="smr"></span><span class="chv" aria-hidden="true"></span>'+ // 2026-11-30 スマホ (600px 以下): 閉じた行の札 (atSum が中の入力欄から作る) と開閉の印。PC/iPad では出ない
       '<label class="f sx"><span class="lb">状態</span>'+stSel+'</label>'+
-      '<div class="r2">'+fd('t k-tin','出勤',inpT('tin',x.tin,x.arrive||x.shift,'dl_in'))+f('t k-tout','退勤',inpT('tout',x.tout,x.leaveW,'dl_out').replace('placeholder="'+esc(x.leaveW?x.leaveW+' (アプリ)':'')+'"','data-lw="'+esc(x.leaveW)+'" placeholder="'+esc(x.leaveW?x.leaveW+' (アプリ)':'ラスト')+'"'))+fd('h k-h','勤務H','<span class="ro" title="出勤・退勤から自動計算">'+esc(x.hours)+'</span>')+fd('h k-tanto','担当','<span class="ro" title="'+esc(x.tanto)+'">'+esc(x.tanto)+'</span>')+fd('h k-area','方面','<span class="ro" title="'+esc(x.area)+'">'+esc(x.area)+'</span>')+fd('h k-hair','美容',hairCell)+'</div>'+
+      '<div class="r2">'+fd('t k-tin','出勤',inpT('tin',x.tin,x.arrive||x.shift,'dl_in'))+f('t k-tout','退勤',inpT('tout',x.tout,x.leaveW,'dl_out').replace('placeholder="'+esc(x.leaveW)+'"','data-lw="'+esc(x.leaveW)+'" placeholder="'+esc(x.leaveW||'ラスト')+'"'))+fd('h k-h','勤務H','<span class="ro" title="出勤・退勤から自動計算">'+esc(x.hours)+'</span>')+fd('h k-tanto','担当','<span class="ro" title="'+esc(x.tanto)+'">'+esc(x.tanto)+'</span>')+fd('h k-area','方面','<span class="ro" title="'+esc(x.area)+'">'+esc(x.area)+'</span>')+fd('h k-hair','美容',hairCell)+'</div>'+
       '<div class="r3">'+fd('sg k-go','送迎 朝',sgSel('go',x.go,x.goSrc,x.goPlace,x.goCx,x.goFee)+(x.goCx?'':plSel('pick',x.go,x.pick,x.pickAlts))+sgt(x.go,x.goT||x.arrive,x.goBin,x.goDrv))+fd('sg k-back','帰',sgSel('back',x.back,x.backSrc,x.backPlace,x.backCx,x.backFee)+(x.backCx?'':plSel('drop',x.back,x.drop,x.dropAlts))+sgt(x.back,x.leaveW,x.backBin,x.backDrv))+f('s k-sougei','送迎額','<select data-f="sougei" data-o="'+esc(x.sougei)+'" data-num="1"'+((x.goFee==='有'||x.backFee==='有')?' class="cxfee"':'')+dis+'>'+opts(SOUGEI_AMT,x.sougei)+'</select>'+((x.goFee==='有'||x.backFee==='有')&&!x.sougei?'<span class="sgt"><span class="un">送迎額 未入力</span></span>':''))+'<button type="button" class="dtb">詳細 ▼</button></div>'+
       '<div class="dtl">'+f('s k-locker','ロッカー',inp('locker',x.locker,20))+f('s k-dress','ドレス',inp('dress',x.dress,20))+f('s k-shoes','靴',inp('shoes',x.shoes,20))+f('s k-charger','充電器',inp('charger',x.charger,20))+f('m k-memo','メモ',inp('memo',x.memo,100))+'</div>'+
       (sm.length?'<div class="sum">'+esc(sm.join(' / '))+'</div>':'')+
@@ -959,23 +1015,17 @@ function attRender(r,msg,isErr){
     return '<div class="ar sr'+(x.manual?' man':'')+'" data-gen="'+esc(x.gen)+'"><span class="ab">'+esc(x.ban)+'</span><span class="ng"><span class="ag">'+esc(x.gen)+'</span></span>'+
       nin('hon',x.hon,4)+nin('jonai',x.jonai,4)+nin('douN',x.douN,4)+[0,1,2,3,4,5,6,7,8,9].map(function(i){return nin('sale'+(i+1),(x.sale||[])[i]||'',9);}).join('')+nin('dousub',x.dousub,9)+'</div>';
   };
-  var auxList=function(s){
-    var it=s.on.filter(function(x){return !x.absent&&(x.go||x.back||x.hairWish);}).sort(function(a,b){return areaRank(a.area)-areaRank(b.area)||(a.tanto<b.tanto?-1:a.tanto>b.tanto?1:0)||((parseInt(a.ban,10)||9999)-(parseInt(b.ban,10)||9999));});
-    var cell=function(on,a,b){return on?([a,b].filter(String).join(' ')||'◯'):'';};
-    return '<div class="sec atsec"><h3>送迎・ヘアメイク　'+esc(s.short)+'　'+it.length+'人</h3><div class="axh ax"><span>店番</span><span>源氏名</span><span>担当</span><span>方面</span><span>行き送迎</span><span>帰り送迎</span><span>ヘア時間</span></div>'+
-      (it.length?it.map(function(x){return '<div class="ax"><span>'+esc(x.ban)+'</span><span class="gn">'+esc(x.gen)+'</span><span>'+esc(x.tanto)+'</span><span>'+esc(x.area)+'</span><span>'+esc(cell(x.go,x.pick,x.arrive))+'</span><span>'+esc(cell(x.back,x.drop,[x.leaveW,x.after?'アフター':''].filter(String).join(' ')))+'</span><span>'+esc(x.hairBook||(x.hairWish?(x.hairT||'◯'):''))+'</span></div>';}).join(''):'<div class="li" style="color:#888">送迎・ヘアメイクの予定なし</div>')+'</div>';
-  };
   h+='<datalist id="dl_in">'+T_IN.map(function(t){return '<option value="'+t+'">';}).join('')+'</datalist><datalist id="dl_out">'+['ラスト'].concat(T_IN).map(function(t){return '<option value="'+t+'">';}).join('')+'</datalist>';
   var shown=r.stores.filter(function(s){return !attStore||s.id===attStore;});
   shown.forEach(function(s){
     var c=cnt(s);
-    h+='<div class="sec atsec"><h3>'+esc(s.short)+'　予定 '+c.p+'人 / 欠勤・当欠 '+c.a+'人 / 確定 '+c.f+'人'+(s.undecided?'　未定 '+s.undecided+'人':'')+(s.off?'　休み '+s.off+'人':'')+'<span class="lks">'+tl('salon','美容室 ↗')+tl('sougei','送迎 ↗')+'</span>'+hq('attCols')+'</h3>';
+    h+='<div class="sec atsec"><h3 class="ph">'+esc(s.short)+'<span class="cp m">確定 <b>'+c.f+'</b>人</span><span class="cp">予定 <b>'+c.p+'</b></span><span class="cp">欠勤・当欠 <b>'+c.a+'</b></span>'+(s.undecided?'<span class="cp">未定 <b>'+s.undecided+'</b></span>':'')+(s.off?'<span class="cp">休み <b>'+s.off+'</b></span>':'')+'<span class="lks">'+tl('salon','美容室 ↗')+tl('sougei','送迎 ↗')+'</span>'+hq('attCols')+'</h3>';
     if(s.on.length)h+='<div class="arh"><span>店番</span><span>源氏名</span><span>状態'+hq('hdState')+'</span><span>出勤</span><span>退勤</span><span>勤務H</span><span>担当</span><span>方面</span><span>'+tl('salon','美容室 ↗')+'</span><span>'+tl('sougei','送迎 朝 ↗','go')+'</span><span>'+tl('sougei','送迎 帰 ↗','back')+'</span><span>送迎額'+hq('hdFare')+'</span><span>ロッカー</span><span>ドレス</span><span>靴</span><span>充電器</span><span>メモ</span></div>';
     var trs=s.on.filter(function(x){return x.trial;}),hks=s.on.filter(function(x){return !x.trial&&parseInt(x.ban,10)>=101;}),zai=s.on.filter(function(x){return trs.indexOf(x)<0&&hks.indexOf(x)<0;});
     var grp=function(t,a){return a.length?'<div class="li" style="font-weight:700;color:#5A6275">── '+t+' '+a.length+'人 ──</div>'+a.map(rowHtml).join(''):'';};
     h+=s.on.length?zai.map(rowHtml).join('')+grp('派遣',hks)+grp('一日体験',trs):'<div class="li" style="color:#888">出勤予定なし</div>';
     if((s.trials||[]).length)h+='<div class="li" style="flex-wrap:wrap;justify-content:flex-start;gap:6px 12px">面接アプリの本日分:'+s.trials.map(function(t){return '<span><b>'+esc(t.gen)+'</b>'+(edit&&attStore?' <button type="button" class="adbtn trin" data-g="'+esc(t.gen)+'" data-go="'+(t.go?'あり':'')+'" data-back="'+(t.back?'あり':'')+'">入れる</button>':'')+'</span>';}).join('')+'</div>';
-    h+='</div>';
+    h+='</div><div class="sec atsec rdsec" data-ride="'+esc(s.id)+'"></div>';
   });
   if(edit){
     var st=shown[0],nm=st.on.map(function(x){return x.gen;});
@@ -1009,7 +1059,6 @@ function attRender(r,msg,isErr){
     h+=sl.length?sl.map(salesRow).join(''):'<div class="li" style="color:#888">出勤予定なし</div>';
     h+='<div class="calc"><div class="f"><span class="lb" style="display:block">伝票合計</span><input id="calcIn" data-nodirty="1" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="伝票合計"></div><div class="f"><span class="lb" style="display:block">15%抜き</span><div class="cv" id="calc1"></div></div><div class="f"><span class="lb" style="display:block">税10%抜き</span><div class="cv" id="calc2"></div></div>'+[2,3,4,5].map(function(n){return '<div class="f"><span class="lb" style="display:block">'+n+'人割り</span><div class="cv" id="calcN'+n+'"></div></div>';}).join('')+'</div></div>';
   }
-  h+=shown.map(auxList).join('');
   h+='<div class="sec"><h3>ヘアメイク 出勤の美容師</h3>'+(r.hairStaff.length?r.hairStaff.map(function(x){return '<div class="li"><span>'+esc(x.name)+'<small>'+esc(x.place)+'</small></span><b>'+esc(x.start)+'〜'+esc(x.end)+'</b></div>';}).join(''):'<div class="li" style="color:#888">入力なし</div>')+'</div>';
   h+='<div class="sec"><h3>送迎 出勤のドライバー (朝=行き / 帰り)</h3>'+(r.drivers.length?r.drivers.map(function(x){return '<div class="li"><span>'+esc(x.name)+'</span><span>'+(x.go?tag('朝'+(x.goT?' '+esc(x.goT):'')):'')+(x.back?tag('帰り'+(x.backT?' '+esc(x.backT):'')):'')+'</span></div>';}).join(''):'<div class="li" style="color:#888">入力なし</div>')+'</div>';
   if(r.notes&&r.notes.length)h+='<div class="note">'+r.notes.map(esc).join(' / ')+'</div>';
@@ -1046,9 +1095,10 @@ function attRender(r,msg,isErr){
   ntWatch();
   [].forEach.call(document.querySelectorAll('#att .ar:not(.sr)'),function(row){
     atSum(row);
-    row.addEventListener('input',function(){atSum(row);});row.addEventListener('change',function(){atSum(row);});
+    row.addEventListener('input',function(){atSum(row);});row.addEventListener('change',function(){atSum(row);rideRender();});
     row.addEventListener('click',function(ev){var t=ev.target;if(atNarrow()&&t.closest&&t.closest('.ar')===row&&(!row.classList.contains('ac')||t.closest('.ab,.ng,.smr,.chv')))atToggle(row);});
   });
+  rideRender();
   if(atOpen.gen&&atOpen.day===r.date){var ro=[].filter.call(document.querySelectorAll('#att .ar:not(.sr)'),function(e){return e.getAttribute('data-gen')===atOpen.gen;})[0];if(ro){ro.classList.add('ac');ntFit();}}
   [].forEach.call(document.querySelectorAll('.dtb'),function(b){b.onclick=function(){var row=b.closest('.ar');row.classList.toggle('open');b.textContent=row.classList.contains('open')?'詳細 ▲':'詳細 ▼';};});
   var ci=$('calcIn');if(ci)ci.addEventListener('input',function(){ // 出勤表 日別の電卓と同じ: 15%抜き -> 税10%抜き -> n 人割り (どれも百円未満切り捨て = ROUNDDOWN(x,-2))
@@ -1056,6 +1106,30 @@ function attRender(r,msg,isErr){
     var ok=!isNaN(v)&&v>=0,a=ok?rd(Math.floor(v*20/23)):0,b=ok?rd(Math.floor(a*10/11)):0; // 整数だけで割る (小数の誤差で 100 円ずれない)
     $('calc1').textContent=ok?fmt(a):'';$('calc2').textContent=ok?fmt(b):'';
     [2,3,4,5].forEach(function(n){$('calcN'+n).textContent=ok?fmt(rd(Math.floor(b/n))):'';});
+  });
+}
+// 2026-12-23 H: 出勤簿の下の「乗る人」。旧簿の右側 (迎え/送り × 方面) と同じ並びで、上の表の「送迎 朝/帰」で選んだ人だけを出す。
+// 値は上のプルダウンだけが持つ (二重に持たない)。キャンセル = 上のプルダウンを「--」に戻す。保存はいつもの「更新」
+function rideRender(){
+  [].forEach.call(document.querySelectorAll('#att .rdsec'),function(el){
+    var sid=el.getAttribute('data-ride'),rows=[].slice.call(el.previousElementSibling.querySelectorAll('.ar[data-gen]')),h='';
+    [['go','迎え'],['back','送り']].forEach(function(d){
+      var by={},n=0;
+      rows.forEach(function(row){
+        var sel=row.querySelector('[data-f="'+d[0]+'"]');if(!sel)return; // 送迎ボードでキャンセル済みの人は別の欄 (goCx/backCx) = 出さない
+        sel.closest('.f').classList.toggle('nr',!sel.value);
+        if(!sel.value||row.querySelector('.stt').value!=='出勤')return;
+        var g=row.getAttribute('data-gen'),x=attFind(sid,g)||{},a=AREA_ORD.filter(function(k){return String(x.area||'').indexOf(k)>=0;})[0]||'方面なし';
+        var drv=sel.getAttribute('data-o')?x[d[0]+'Drv']:'',t=d[0]==='go'?(x.goT||x.arrive):(x.backBin||x.leaveW);
+        (by[a]=by[a]||[]).push('<div class="rp"><div class="rn"><b>'+esc(g)+'</b><small>'+esc(t||'')+' '+(drv?esc(drv):'<span class="un">未定</span>')+'</small></div>'+(attStore?'<button type="button" class="rx" data-dir="'+d[0]+'" data-g="'+esc(g)+'" aria-label="'+esc(g)+' の'+d[1]+'をキャンセル">キャンセル</button>':'')+'</div>');n++;
+      });
+      h+='<div class="rh">'+d[1]+'<span>'+n+'人</span></div><div class="rg">'+AREA_ORD.concat('方面なし').filter(function(a,i){return i<4||by[a];}).map(function(a){var l=by[a]||[];return '<div class="rc"><div class="rt a'+areaRank(a)+'">'+a+'<span>'+l.length+'</span></div>'+(l.join('')||'<div class="r0">なし</div>')+'</div>';}).join('')+'</div>';
+    });
+    el.innerHTML='<h3 class="ph">送迎 乗る人</h3>'+h;
+    [].forEach.call(el.querySelectorAll('.rx'),function(b){b.onclick=function(){
+      var row=rows.filter(function(r){return r.getAttribute('data-gen')===b.getAttribute('data-g');})[0],sel=row.querySelector('[data-f="'+b.getAttribute('data-dir')+'"]');
+      sel.value='';sel.dispatchEvent(new Event('change',{bubbles:true}));
+    };});
   });
 }
 var atOpen={day:'',gen:''}; // 2026-11-30 スマホの出勤簿: 開いている 1 人 (描き直しても開き直す)
