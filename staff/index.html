@@ -1627,6 +1627,7 @@ function shSave(){
   if((!cells.length&&!bases.length)||SHS.busy)return;
   SHS.busy=true;SHS.gen++;shUpd();
   var chunks=[],i,saved=0,errs=[],st=store;
+  var noT={};cells.forEach(function(x){if(x.on&&!shBC(x,x.date.slice(0,7)).b)noT[x.gen]=1;});noT=Object.keys(noT); // 基本の時刻が空の人の ✓ は シフト入力へ流れない (bookFlowCell_)
   for(i=0;i<cells.length;i+=600)chunks.push(cells.slice(i,i+600));
   if(!chunks.length)chunks.push([]);
   (function next(k){
@@ -1640,7 +1641,7 @@ function shSave(){
         SHS.busy=false;
         if(!$('shroot'))return;
         $('shroot').innerHTML=shInner();shBind();
-        setMsg2('保存しました ('+saved+' 件・キャストのシフト入力にも入りました)'+(errs.length?'　入れられなかった所 '+errs.length+' 件':''),errs.length>0);
+        setMsg2((noT.length?'✓ は保存しましたが、'+noT.join('、')+' は時刻が無いため出勤簿に入っていません。名前の下の「時刻未設定」を押して時刻を入れ、もう一度「更新」してください':'保存しました ('+saved+' 件・キャストのシフト入力にも入りました)')+(errs.length?'　入れられなかった所 '+errs.length+' 件':''),errs.length>0||noT.length>0);
       }).catch(function(e){SHS.busy=false;shUpd();setMsg2('保存はできましたが読み直せませんでした: '+(e.message||String(e)),true);});
       return;
     }
