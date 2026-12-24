@@ -42,6 +42,7 @@ select,input[type=text]{width:100%;min-height:44px;font-size:16px;padding:6px 10
 .dhd b{flex:0 0 auto;font-size:17px;color:var(--priD)}
 .dhd .dsm{flex:1;min-width:0;font-size:14px;line-height:1.4;color:#666}
 .dhd .dar{flex:0 0 auto;color:var(--priD)}
+.dq{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 12px}
 .dbody{padding:0 12px 12px}
 .rw{display:flex;align-items:flex-start;gap:8px;margin:8px 0}
 .rl{flex:0 0 40px;font-size:15px;font-weight:600;line-height:44px}
@@ -93,7 +94,7 @@ select,input[type=text]{width:100%;min-height:44px;font-size:16px;padding:6px 10
       <p id="a2hsAnd">Android(Chrome): 右上の「︙」を押して「ホーム画面に追加」</p>
       <button type="button" class="go" id="a2hsGo" hidden>追加する</button>
     </div>
-    <p class="note">日ごとに出勤・予定・送迎を入力して、いちばん下の「保存」を押してください。このページはあなた専用です。他の人に教えないでください。</p>
+    <p class="note">日にちを押して入れて、いちばん下の「保存」で終わりです。同じ内容の日は「〇〇 と同じ」を押すだけ。このページはあなた専用です。他の人に教えないでください。</p>
     <div id="sougei"></div>
     <div id="days"></div>
   </div>
@@ -321,6 +322,22 @@ function daySum(d) {
   return p.join('・');
 }
 
+// 同じ内容の日を 1 回押すだけで入れる。写すのは出勤・退勤・送迎だけ (予定・ヘア・アフター・連絡は日ごとに違うので写さない)。もう入っている値は変えない
+function sameSrc(d) { var s = null; data.days.some(function (x) { if (x.date >= d.date) return true; if (x.shift && x.shift !== '休み') s = x; return false; }); return s; }
+function canSame(d, s) { return !!s && (!d.shift || (d.shift !== '休み' && !d.go && !d.back && (s.go || s.back))); }
+function copySame(d, s) {
+  if (!d.shift) { d.shift = s.shift; d.leave = s.leave; }
+  if (d.go || d.back) return;
+  d.go = s.go; d.back = s.back; d.pick = s.pick; d.pickOther = s.pickOther; d.drop = s.drop; d.dropOther = s.dropOther;
+  d.arrive = d.shift === s.shift ? s.arrive : '';
+}
+function updSave() { // 保存ボタンに、まだ保存していない日数を出す
+  if (saving || !data) return;
+  var n = data.days.filter(function (d) { return JSON.stringify(dayOut(d)) !== d.sig0; }).length;
+  document.getElementById('save').textContent = n ? '保存 (' + n + '日分)' : '保存';
+}
+document.addEventListener('input', updSave); document.addEventListener('change', updSave);
+
 function render() {
   renderSougei();
   var box = document.getElementById('days');
@@ -344,7 +361,13 @@ function render() {
     hd.appendChild(el('b', '', d.label)); hd.appendChild(el('span', 'dsm', daySum(d))); hd.appendChild(el('span', 'dar', open ? '▾' : '▸'));
     hd.onclick = function () { openDays[d.date] = !open; render(); };
     card.appendChild(hd);
-    if (!open) { box.appendChild(card); return; }
+    if (!open) {
+      var src = sameSrc(d), dq = el('div', 'dq');
+      if (canSame(d, src)) dq.appendChild(chip((d.shift ? '送迎は ' : '') + src.label + ' と同じ', false, function () { copySame(d, src); }));
+      if (!d.shift) dq.appendChild(chip('休み', false, function () { d.shift = '休み'; }));
+      if (dq.firstChild) card.appendChild(dq);
+      box.appendChild(card); return;
+    }
     var bd = el('div', 'dbody');
     card.appendChild(bd);
 
@@ -430,6 +453,7 @@ function render() {
     bd.appendChild(rw('連絡', nt));
     box.appendChild(card);
   });
+  updSave();
 }
 
 // 画面の入力は再描画しても保持される (data に持つ)。空の予定行は保存しない (サーバー側でも除く)

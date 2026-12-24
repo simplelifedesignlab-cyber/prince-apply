@@ -598,6 +598,15 @@ header .hq:hover,header .hq[aria-expanded="true"]{background:#fff;color:#1F2A44;
 .ar:not(.sr) .f input,.ar:not(.sr) .f select{font-size:12px;padding-left:3px!important}.ar:not(.sr) .f input{padding:0 2px!important}.ar .k-area .ro{padding:0 4px!important}
 }
 @media (max-width:600px){.atsec>h3.ph{flex-wrap:wrap;gap:6px}.ph .cp b{font-size:14px}.rg{grid-template-columns:1fr;padding:0 10px 6px}.rh{margin:10px 10px 8px}.rx{min-height:40px}}
+.eqb{display:none}
+@media (min-width:821px){
+.eqb:not([hidden]){display:inline-block;min-height:32px;padding:0 12px;border:1px solid #C3C8D1;border-radius:999px;background:#fff;color:#2E4372;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.noeq .k-dress,.noeq .k-shoes,.noeq .k-charger,.noeq .arh>:nth-child(14),.noeq .arh>:nth-child(15),.noeq .arh>:nth-child(16){display:none!important}
+.noeq .ar:not(.sr),.noeq .arh:not(.srh){grid-template-columns:30px minmax(108px,1.5fr) 60px 56px 56px 38px 36px 56px 66px minmax(166px,1.3fr) minmax(166px,1.3fr) 58px 52px minmax(90px,1fr)!important}
+}
+@media (min-width:821px) and (max-width:1219px){
+.noeq .ar:not(.sr),.noeq .arh:not(.srh){grid-template-columns:28px minmax(84px,1fr) 58px 50px 50px 34px 36px 54px 58px minmax(134px,1.2fr) minmax(134px,1.2fr) 52px 48px minmax(50px,.7fr)!important}
+}
 </style></head><body>
 <header><div class="in"><div class="ht"><div class="en">PRINCE CHITOSE</div><h1 id="ttl">Management App</h1></div><button id="back" hidden>← TOP</button></div><div id="hdx" class="hdx" hidden></div></header>
 <div class="wrap" id="app"></div>
@@ -772,8 +781,8 @@ function top_(){ // 2026-11-28 H: 色つきの大きい札 (出勤・シフト�
     '<div class="tg">'+
     tc('--c-att','出','出勤一覧','4 店の出勤簿 (入力・追加出勤・同伴/来店)',{v:'today'})+
     tc('--c-shift','週','週間シフト','キャストの 1 週間のシフトを入れる',{v:'shift'})+
-    tc('--c-salon','美','ヘアメイク管理','当日の予約・週間予約・週間シフト',{href:SALON},'<a href="#hairpay">人数と金額</a><a href="'+SALON+'" target="_blank" rel="noopener">別タブで開く</a>')+
-    tc('--c-sougei','送','送迎','当日の一覧・週間・ドライバー週間シフト',{href:SOUGEI},'<a href="#trans">送迎管理 (行き・帰り)</a><a href="'+BOOK+'#gid=1139586545" target="_blank" rel="noopener">割り振り (送迎 当日)</a>')+
+    tc('--c-salon','美','ヘアメイク管理','当日の予約・週間予約・週間シフト',{href:SALON},'<a href="#hairpay">人数と金額</a>')+
+    tc('--c-sougei','送','送迎','当日の一覧・週間・ドライバー週間シフト',{href:SOUGEI},'<a href="#today" id="toSg">担当を決める</a><a href="#trans">ドライバー出勤</a>')+
     tc('--c-iv','面','面接枠','面接の予約と空きをカレンダーで見る',{v:'iv'})+
     '</div><div class="tgh">そのほか (押すと開きます)</div>'+
     cat('--c-sales','売上・ランキング・在籍一覧','売上管理・ランキング・在籍一覧',
@@ -786,7 +795,8 @@ function top_(){ // 2026-11-28 H: 色つきの大きい札 (出勤・シフト�
     cat('--c-navy','投稿生成','あとで作り直し',
       '<button class="big" data-v="post">投稿生成<small>お知らせ文を作って投稿予定へ</small></button>')+
     '<div class="upd">Management App　<button type="button" class="lkb" id="gdreset">画面の説明の帯を出し直す</button></div>';
-  [].forEach.call(document.querySelectorAll('button.big,button.tc'),function(b){b.onclick=function(){go(b.getAttribute('data-v'));};});
+  [].forEach.call(document.querySelectorAll('button.big,button.tc'),function(b){b.onclick=function(){if(b.getAttribute('data-v')==='today')tdTab='att';go(b.getAttribute('data-v'));};});
+  $('toSg').onclick=function(ev){ev.preventDefault();tdTab='sougei';go('today');};
   $('gdreset').onclick=function(){Object.keys(GUIDE).forEach(function(k){lsSet('staffGd_'+k,'');});$('gdreset').textContent='戻しました (各画面の上に出ます)';};
 }
 function fin(my,res,html){ if(my!==seq)return; $('body').innerHTML=html; $('upd').textContent='最終更新 '+(res&&res.updated||''); }
@@ -954,6 +964,8 @@ function opts(list,cur,lab,blank){
 }
 function seatRank(s,store){if(s==='VIP')return 0;var i=(SEAT_BY_STORE[store]||[]).indexOf(s);if(i>=0)return 1+i/1000;if(/^\d+$/.test(s))return 1+(+s)/1000;if(s==='ホール')return 2;return 3;}
 var AT_LAST={}; // 日付 -> 前に読んだ出勤簿 (この画面を開いている間だけ・端末には残さない)。先に出してから裏で読み直す
+var attEq=false; // ドレス・靴・充電器の列: 誰も入っていない店では畳む (押すと出る)
+function eqNone(s){return !attEq&&!s.on.some(function(x){return x.dress||x.shoes||x.charger;});}
 function attRender(r,msg,isErr){
   if(!r.error)AT_LAST[r.date]=r;
   attData=r;attDirty=false;attBusy=false;var an=$('anew');if(an)an.hidden=true;var sb0=$('asave');if(sb0&&!sgBusy)sb0.disabled=false; // 2026-11-28 保存・読み直しの後に「更新」が押せないままになっていたので戻す
@@ -1019,7 +1031,7 @@ function attRender(r,msg,isErr){
   var shown=r.stores.filter(function(s){return !attStore||s.id===attStore;});
   shown.forEach(function(s){
     var c=cnt(s);
-    h+='<div class="sec atsec"><h3 class="ph">'+esc(s.short)+'<span class="cp m">確定 <b>'+c.f+'</b>人</span><span class="cp">予定 <b>'+c.p+'</b></span><span class="cp">欠勤・当欠 <b>'+c.a+'</b></span>'+(s.undecided?'<span class="cp">未定 <b>'+s.undecided+'</b></span>':'')+(s.off?'<span class="cp">休み <b>'+s.off+'</b></span>':'')+'<span class="lks">'+tl('salon','美容室 ↗')+tl('sougei','送迎 ↗')+'</span>'+hq('attCols')+'</h3>';
+    h+='<div class="sec atsec'+(eqNone(s)?' noeq':'')+'"><h3 class="ph">'+esc(s.short)+'<span class="cp m">確定 <b>'+c.f+'</b>人</span><span class="cp">予定 <b>'+c.p+'</b></span><span class="cp">欠勤・当欠 <b>'+c.a+'</b></span>'+(s.undecided?'<span class="cp">未定 <b>'+s.undecided+'</b></span>':'')+(s.off?'<span class="cp">休み <b>'+s.off+'</b></span>':'')+(edit&&eqNone(s)?'<button type="button" class="eqb">＋ ドレス・靴・充電器</button>':'')+'<span class="lks">'+tl('salon','美容室 ↗')+tl('sougei','送迎 ↗')+'</span>'+hq('attCols')+'</h3>';
     if(s.on.length)h+='<div class="arh"><span>店番</span><span>源氏名</span><span>状態'+hq('hdState')+'</span><span>出勤</span><span>退勤</span><span>勤務H</span><span>担当</span><span>方面</span><span>'+tl('salon','美容室 ↗')+'</span><span>'+tl('sougei','送迎 朝 ↗','go')+'</span><span>'+tl('sougei','送迎 帰 ↗','back')+'</span><span>送迎額'+hq('hdFare')+'</span><span>ロッカー</span><span>ドレス</span><span>靴</span><span>充電器</span><span>メモ</span></div>';
     var trs=s.on.filter(function(x){return x.trial;}),hks=s.on.filter(function(x){return !x.trial&&parseInt(x.ban,10)>=101;}),zai=s.on.filter(function(x){return trs.indexOf(x)<0&&hks.indexOf(x)<0;});
     var grp=function(t,a){return a.length?'<div class="li" style="font-weight:700;color:#5A6275">── '+t+' '+a.length+'人 ──</div>'+a.map(rowHtml).join(''):'';};
@@ -1076,6 +1088,7 @@ function attRender(r,msg,isErr){
     else{if(t.value==='欠勤'||t.value==='当欠')t.value=t.getAttribute('data-was')||'';row.classList.remove('abs');}
     attDirty=true;};});
   [].forEach.call(document.querySelectorAll('.f.kd select'),function(sel){sel.addEventListener('change',function(){sel.classList.toggle('dh',/^同伴/.test(sel.value));});});
+  [].forEach.call(document.querySelectorAll('.eqb'),function(b){b.onclick=function(){attEq=true;b.closest('.atsec').classList.remove('noeq');b.hidden=true;};});
   var ab=$('addbtn');if(ab)ab.onclick=function(){
     var r=document.querySelector('#addsec .ad.off');if(!r)return;
     r.classList.remove('off');
@@ -1763,15 +1776,16 @@ function exText(x,skipKeys){
   if(!x||!x.ex)return '';
   return Object.keys(x.ex).filter(function(k){return !skipKeys||skipKeys.indexOf(k)<0;}).map(function(k){return esc(k)+' '+esc(x.ex[k]);}).join(' / ');
 }
+var EX_NO=['ヘアメイク希望時間','同伴件数','来店予定件数']; // 送迎の一覧に要らない項目
 function vTrans(){
   loadWeek(function(w){
     function list(key,label){
-      var arr=w.casts.filter(function(c){var x=c.days[selDay];return x&&x[key]&&!x.absent;});
+      var arr=w.casts.filter(function(c){var x=c.days[selDay];return x&&x[key]&&!x.absent&&x.shift!=='休み';});
       var areas={};
       arr.forEach(function(c){var x=c.days[selDay];var a=x.ex&&(x.ex['方面']||x.ex['乗車市町村']);if(a)areas[a]=(areas[a]||0)+1;});
       var sm=Object.keys(areas).length?'<div class="s" style="font-size:14px;color:#666">'+Object.keys(areas).map(function(a){return esc(a)+' '+areas[a]+'人';}).join(' / ')+'</div>':'';
       return '<div class="card"><div class="cnt">'+label+' '+arr.length+'人</div>'+sm+
-        (arr.length?arr.map(function(c){var x=c.days[selDay];return '<div class="row"><span>'+esc(c.gen)+'</span><span class="s">'+esc(x.shift||'')+(exText(x)?'<br>'+exText(x):'')+'</span></div>';}).join(''):'<div class="msg" style="padding:12px">なし</div>')+'</div>';
+        (arr.length?arr.map(function(c){var x=c.days[selDay];return '<div class="row"><span>'+esc(c.gen)+'</span><span class="s">'+esc(x.shift||'')+(exText(x,EX_NO)?'<br>'+exText(x,EX_NO):'')+'</span></div>';}).join(''):'<div class="msg" style="padding:12px">なし</div>')+'</div>';
     }
     setTimeout(function(){loadDrv(w.weekStart);},0);
     return dayBtns(w)+list('go','行き')+list('back','帰り')+'<div class="hd"><b>ドライバー出勤'+hq('shDrv')+'</b><span>○を押す／もう一度で取消　薄い○＝送迎予定にいる日 (押して確定)</span></div><div class="card sc dv" id="drv"><div class="msg" style="padding:12px">読み込み中...</div></div>';

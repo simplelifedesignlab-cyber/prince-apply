@@ -815,7 +815,7 @@ function hq(k){return '<button type="button" class="hq" data-h="'+k+'" aria-expa
 
 (function(){var K='pgd_salon',c=document.getElementById('gdCard'),b=document.getElementById('gdBtn');
 function s(o){c.hidden=!o;b.hidden=o;}
-s(lsGet(K)!=='1');
+s(VIA!=='staff'&&lsGet(K)!=='1');
 document.getElementById('gdOk').onclick=function(){lsSet(K,'1');s(false);};
 b.onclick=function(){s(true);};
 })();
