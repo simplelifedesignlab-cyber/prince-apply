@@ -323,7 +323,7 @@ function daySum(d) {
 }
 
 // 同じ内容の日を 1 回押すだけで入れる。写すのは出勤・退勤・送迎だけ (予定・ヘア・アフター・連絡は日ごとに違うので写さない)。もう入っている値は変えない
-function sameSrc(d) { var s = null; data.days.some(function (x) { if (x.date >= d.date) return true; if (x.shift && x.shift !== '休み') s = x; return false; }); return s; }
+function sameSrc(d) { var s = null; data.days.some(function (x) { if (x.date >= d.date) return true; if (isT(x.shift)) s = x; return false; }); return s; }
 function canSame(d, s) { return !!s && (!d.shift || (d.shift !== '休み' && !d.go && !d.back && (s.go || s.back))); }
 function copySame(d, s) {
   if (!d.shift) { d.shift = s.shift; d.leave = s.leave; }
@@ -479,7 +479,7 @@ document.getElementById('save').onclick = function () {
     }
     render();
   }).withFailureHandler(function (e) {
-    saving = false; btn.disabled = false; btn.textContent = '保存';
+    saving = false; btn.disabled = false; btn.textContent = '保存'; updSave();
     msg.className = 'ng'; msg.textContent = '保存できませんでした。もう一度押してください。 (' + (e && e.message ? e.message : e) + ')';
   }).savePage(TOKEN, payload);
 };

@@ -1460,7 +1460,7 @@ function sgRender(){
   if(canc.length)h+=card('当欠・欠勤 (送迎なし)　'+canc.length+' 人','sgcx',canc,true);
   var lw=b.lw||{};
   h+='<div class="sec sglw"><h3>LINE WORKS</h3><div class="li"><span><b class="'+(lw.sent?'sgok':'sgno')+'">'+(lw.sent?'送った':'まだ')+'</b>'+(lw.at&&lw.known?' ('+esc(lw.at)+' の記録)':'')+'</span><small>'+esc(lw.text||'')+'</small></div></div>';
-  h+='<div class="note">担当を替えたら下の「更新」で保存します。出勤表の「送迎 当日」シートには 10 分以内に反映されます。LINE WORKS へは、ここからは送りません (送る操作はシート側のメニュー)。送迎ログは自動の割り振り (行き 16:00・帰り 23:00) が書くので、手で確定した分は「まだ」と出ることがあります。</div>';
+  h+='<div class="note">担当を替えたら下の「更新」で保存します。出勤表の「送迎 当日」シートには 10 分以内に反映されます。LINE WORKS へは、ここからは送りません (送る操作は<a href="'+BOOK+'" target="_blank" rel="noopener">出勤表のシート</a>のメニュー)。送迎ログは自動の割り振り (行き 16:00・帰り 23:00) が書くので、手で確定した分は「まだ」と出ることがあります。</div>';
   p.innerHTML=h;
   [].forEach.call(p.querySelectorAll('.sgd'),function(x){x.onclick=function(){var d=x.getAttribute('data-d');if(d===sgDir)return;sgDir=d;lsSet('staffSgDir',d);sgRender();};});
   [].forEach.call(p.querySelectorAll('.sgsel'),function(sel){sel.onchange=function(){
@@ -1776,11 +1776,11 @@ function exText(x,skipKeys){
   if(!x||!x.ex)return '';
   return Object.keys(x.ex).filter(function(k){return !skipKeys||skipKeys.indexOf(k)<0;}).map(function(k){return esc(k)+' '+esc(x.ex[k]);}).join(' / ');
 }
-var EX_NO=['ヘアメイク希望時間','同伴件数','来店予定件数']; // 送迎の一覧に要らない項目
+var EX_NO=['ヘアメイク希望時間','ヘアメイク優先','美容室のお知らせ','同伴件数','来店予定件数','来店時間','来店人数','キープ','席']; // 送迎の一覧に要らない項目
 function vTrans(){
   loadWeek(function(w){
     function list(key,label){
-      var arr=w.casts.filter(function(c){var x=c.days[selDay];return x&&x[key]&&!x.absent&&x.shift!=='休み';});
+      var arr=w.casts.filter(function(c){var x=c.days[selDay];return x&&x[key]&&!x.absent&&(x.shift!=='休み'||x.att);});
       var areas={};
       arr.forEach(function(c){var x=c.days[selDay];var a=x.ex&&(x.ex['方面']||x.ex['乗車市町村']);if(a)areas[a]=(areas[a]||0)+1;});
       var sm=Object.keys(areas).length?'<div class="s" style="font-size:14px;color:#666">'+Object.keys(areas).map(function(a){return esc(a)+' '+areas[a]+'人';}).join(' / ')+'</div>':'';
