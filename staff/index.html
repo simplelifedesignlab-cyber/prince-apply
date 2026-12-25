@@ -607,6 +607,72 @@ header .hq:hover,header .hq[aria-expanded="true"]{background:#fff;color:#1F2A44;
 @media (min-width:821px) and (max-width:1219px){
 .noeq .ar:not(.sr),.noeq .arh:not(.srh){grid-template-columns:28px minmax(84px,1fr) 58px 50px 50px 34px 36px 54px 58px minmax(134px,1.2fr) minmax(134px,1.2fr) 52px 48px minmax(50px,.7fr)!important}
 }
+</style>
+<style id="look1226">
+/* 見やすさ (2026-12-26)。この <style> 1 つを消せば前の見た目に戻る。動き・文言・保存は変えない */
+/* 色: 白地で読みにくい薄い灰色を濃くする */
+.upd,.msg:not(.err):not([style*=color]),.row .s,.r0,.bkn,.note:not(.r):not([style*=color]),.sgx,.hd>span,.li small,.big small,.pg-f small{color:#4A5265}
+.smr .tm i{color:#5A6275}.sgr.cx{color:#5A6275}.dc,.ag.dh+.dc{color:#1B5E20!important}
+.ivw .cell.nodata{color:#5A6275}.ivw .cell.past{opacity:1}.ivw .cell.past .n{color:#5A6275}.ivw .cell.past .chip.b{background:#5A6275}
+.ivt td.fr{color:#5A6275!important}.ivt tr.pst{opacity:1!important}.ivt tr.pst td{background:#F4F5F7;color:#5A6275}
+.dv td.cand{color:#5A6275}.shbk th.dpast{opacity:1;color:#5A6275}
+/* 待っている間・失敗した時 */
+.msg.ld::before{content:"";display:block;width:26px;height:26px;margin:0 auto 10px;border:3px solid #C3C8D1;border-top-color:#1F2A44;border-radius:50%;animation:ldsp .9s linear infinite}
+@keyframes ldsp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.msg.ld::before{animation:none}}
+.msg.err{margin:10px 0;border:2px solid #b71c1c;border-radius:6px;background:#FFF4F3;color:#8E1616!important;font-weight:700}
+@media (max-width:600px){
+ .en,.lb,.f .lb,.ar:not(.sr) .f .lb,.slst,.slsub,.sgv,.sgn .sgs,.slf small,.slt th small,.slt th.sls,.sl-cn small,.arh.srh,.ivw .chip,.ivt small,.li small,.pg-f small,.big small,.dv small,.card th,.shg th,.gd{font-size:12px!important}
+ .sec h3{font-size:14px}.gd{font-size:13px!important}
+ /* 出勤簿: 閉じた 1 行 */
+ .smr .tm{font-size:13px}.smr .c{font-size:12px;line-height:18px;padding:0 3px}
+ .ar:not(.sr):not(.ac)>.smr{height:20px}
+ /* 出勤簿: 開いた 1 人・入力欄。16px 未満の欄は iPhone で押すと画面が勝手に拡大する */
+ .ar:not(.sr) .f select,.ar:not(.sr) .f input,.vr .f select,.vr .f input,.ad .f select,.ad .f input,.vx{height:44px!important;min-height:44px!important}
+ .ar:not(.sr) .f input,.vr .f input,.ad .f input,.calc input{font-size:16px!important}
+ .ar:not(.sr) .f select,.vr .f select,.ad .f select,.vx{font-size:14px}
+ .ar:not(.sr) .f.sg select.sgs{font-size:14px}
+ .ar.sr .f input{height:44px!important;min-height:44px!important;font-size:16px!important}.ar.sr{min-width:1120px!important}.arh.srh{min-width:1120px!important}
+ .calc input{height:44px}.rx{min-height:44px;font-size:13px}.adbtn{min-height:44px}
+ .lks a{position:relative}.lks a::after{content:"";position:absolute;left:-4px;right:-4px;top:-13px;bottom:-13px}
+ .ar.ac:not(.sr) .f.sg{margin-bottom:6px}.ar.ac:not(.sr) .f.sg .sgt{line-height:16px!important}
+ /* 上の濃紺の帯 */
+ /* 上の帯は高さを変えず (本人「上部を使いすぎ」)、押せる範囲だけ上下に広げる */
+ .hdx .nb,.hdx .at,.hdx .sx,header.tday #back{position:relative}
+ .hdx .nb::after,.hdx .at::after,.hdx .sx::after,header.tday #back::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
+ .hdx .nb{font-size:15px}
+ .gd .gx{min-width:44px;min-height:44px;margin:-8px -4px -8px 0}
+ .shmn .nb,.shmm,.shcp,.sgd,.lkb{min-height:44px!important}
+ /* 店の札: 2 段 → 1 段。人数や金額が最初の画面に入る */
+ #stores.stores{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ #stores .st{min-height:68px;padding:5px 3px;font-size:12px;font-weight:700;gap:3px;line-height:1.2;justify-content:center}
+ #stores .st img{height:32px;border-radius:4px}
+ /* 名前の途中で折り返さない */
+ .row>span:first-child:not(.l){flex:0 1 auto;max-width:50%;min-width:88px;font-weight:700}.row>span.s{flex:1 1 0;text-align:left}
+ /* 売上: 3 つの数字を 1 つずつ */
+ #app[data-v="sales"] .card>.sm{font-size:0;line-height:1.35}
+ #app[data-v="sales"] .card>.sm span{display:block;font-size:17px;padding:2px 0}#app[data-v="sales"] .card>.sm span:first-child{font-size:22px;color:#1F2A44}
+ /* 美容室 */
+ .sl-cn{gap:4px}.sl-cn div{padding:5px 3px;align-items:center;text-align:center}.sl-cn small{white-space:nowrap;letter-spacing:-.04em}.sl-cn b{font-size:20px}
+ .sl-sub{font-size:13px}.slnm .ag{font-size:15px}.slf .slp{font-size:14px}
+ /* 送迎: 横に動かさず、名前・時刻・便の下に 場所と担当の欄 */
+ .sgr{min-width:0;grid-template-columns:minmax(0,1fr) auto 52px;gap:4px 8px;padding:8px 10px}
+ .sgr>:first-child{position:static;grid-column:1}
+ .sgr>:nth-child(4){grid-column:1}.sgr>:nth-child(5){grid-column:2/4;width:164px;justify-self:end}
+ .sgr.sgh{padding:4px 10px}.sgr.sgh>*{font-size:12px!important}
+ .sgn{flex-wrap:wrap}.sgn .ag{font-size:16px}.sgv,.sgn .sgs{white-space:nowrap}
+ .sgt,.sgb,.sgp,.sgx{font-size:14px;color:#1F2A44}
+ .sgsel{min-height:44px;font-size:15px;font-weight:700}
+ .sgsec h3{font-size:14px;letter-spacing:0}
+ /* シフト */
+ .shbk .bkb{font-size:12px;padding:0 4px;line-height:16px}
+ .shl{font-size:12px;line-height:1.6;margin:8px 0}
+ /* 面接枠 */
+ .ivst .st{font-size:12px;line-height:1.2}.ivw .chip{padding:1px 1px;letter-spacing:-.03em;text-align:center}
+}
+/* 小さいスマホ: 出勤簿の札が 1 行に入り切るように詰める */
+@media (max-width:389px){.smr .tm{font-size:12px;letter-spacing:-.03em;margin-right:0}.smr .c{padding:0 2px;letter-spacing:-.05em}}
+@media (max-width:369px){.smr .tm{font-size:11px}.smr .c{font-size:11px;padding:0 1px}}
 </style></head><body>
 <header><div class="in"><div class="ht"><div class="en">PRINCE CHITOSE</div><h1 id="ttl">Management App</h1></div><button id="back" hidden>← TOP</button></div><div id="hdx" class="hdx" hidden></div></header>
 <div class="wrap" id="app"></div>
@@ -685,7 +751,7 @@ function route(){
   if(v==='shift')shHead();else $('stores').innerHTML=STORES.map(function(s){return '<button class="st'+(s.id===store?' on':'')+'" data-s="'+esc(s.id)+'">'+(s.l?'<img src="../logo/'+s.l+'.png" alt="">':'')+'<span>'+esc(s.s)+'</span></button>';}).join('');
   [].forEach.call(document.querySelectorAll('.st'),function(b){b.onclick=function(){store=b.getAttribute('data-s');lsSet('staffStore',store);route();};});
   if(!store){$('body').innerHTML='<div class="msg">店舗を選んでください</div>';return;}
-  $('body').innerHTML='<div class="msg">読み込み中...</div>';
+  $('body').innerHTML='<div class="msg ld">読み込み中...</div>';
   VIEWS[v].run();
 }
 $('back').onclick=function(){go(location.hash==='#cast'?'sales':'');};
@@ -876,7 +942,7 @@ function vToday(){
     '<div class="ttabs"><button class="ttab" data-t="att">出勤簿</button><button class="ttab" data-t="salon">美容室</button><button class="ttab" data-t="sougei">送迎</button></div>'+
     '<div id="band" title="店を押すと切り替わります (この端末で覚えます)"></div>';
   $('hdx').hidden=false;document.querySelector('header').classList.add('tday');
-  $('body').innerHTML='<div id="anew" hidden>新しい情報があります (保存後に反映)</div><div id="att"><div class="msg">読み込み中...</div></div><div id="salonPane" hidden></div><div id="sgPane" hidden></div>'+
+  $('body').innerHTML='<div id="anew" hidden>新しい情報があります (保存後に反映)</div><div id="att"><div class="msg ld">読み込み中...</div></div><div id="salonPane" hidden></div><div id="sgPane" hidden></div>'+
     '<div class="abar"><button id="asave">更新</button>'+hq('asave')+'<span class="aun" id="aun"></span><div class="am2 ok" id="amsg"></div><span class="asy" id="asy"></span></div>'+
     '<div class="slov" id="slAddOv" hidden><div class="slsheet"><div class="slsh"><b id="slaT"></b><button type="button" class="vx" id="slaX">閉じる</button></div>'+
       '<div id="slaTimeBox" hidden><label id="slaTimeLb">時刻 (15:00 から 30 分きざみ)</label><select id="slaTime"></select></div>'+
@@ -1267,7 +1333,7 @@ function slLoad(force){
   var p=$('salonPane');if(!p)return;
   if(slData&&!force){slRender();return;}
   var my=++slSeq;
-  p.innerHTML='<div class="msg">読み込み中...</div>';
+  p.innerHTML='<div class="msg ld">読み込み中...</div>';
   api('getSalonSlots',[attDay]).then(function(r){if(my!==slSeq)return;slData=r;slRender();setMsg(force?'読み直しました':'',false);}).catch(function(e){if(my===slSeq)p.innerHTML='<div class="msg err">読み込めませんでした<br><small>'+esc(e.message||e)+'</small></div>';});
 }
 function slEntryHtml(e,i){
@@ -1411,7 +1477,7 @@ function sgLoad(force){
   var p=$('sgPane');if(!p)return;
   if(sgBoard&&!force){sgRender();return;}
   var my=++sgSeq;
-  p.innerHTML='<div class="msg">読み込み中...</div>';
+  p.innerHTML='<div class="msg ld">読み込み中...</div>';
   api('getSougeiBoard',[attDay]).then(function(r){if(my!==sgSeq)return;sgBoard=r;sgPend={};sgRender();updUnsaved();setSaveLabel();if(force)setMsg('読み直しました',false);}).catch(function(e){if(my===sgSeq)p.innerHTML='<div class="msg err">読み込めませんでした<br><small>'+esc(e.message||e)+'</small></div>';});
 }
 function sgPrio(x){return x.dohan?0:x.visit?1:2;}
@@ -1601,7 +1667,7 @@ function shYmLabel(){var p=(SHS.ym||weekStart.slice(0,7)).split('-');return p[0]
 function shMonthShift(ym,n){var p=ym.split('-'),d=new Date(+p[0],+p[1]-1+n,1,12);return d.getFullYear()+'-'+pad(d.getMonth()+1);}
 function shBkInner(){
   var days=shDays(),casts=shCasts(),biz=bizDay(),m0=days[0].date.slice(0,7),bk0=SHS.bk[m0],mon=SHS.mode==='month';
-  if(!bk0)return '<div class="msg" style="padding:12px">読み込み中...</div>';
+  if(!bk0)return '<div class="msg ld" style="padding:12px">読み込み中...</div>';
   var head='<tr><th>名前</th>'+days.map(function(d){return '<th class="'+(d.dow==='土'?'dsat':d.dow==='日'?'dsun':'')+(d.date<biz?' dpast':'')+'">'+(mon?d.d:(+d.date.slice(5,7))+'/'+d.d)+'<br>'+d.dow+'</th>';}).join('')+'</tr>';
   var rowOf=function(c){
     var bc=shBC(c,m0);
@@ -1622,7 +1688,7 @@ function shBkRe(){var w=$('shbkw');if(!w)return;w.innerHTML=shBkInner();shBkBind
 function shReload(){
   var w=$('shbkw'),old=shOld();if(!w)return;
   if(old){SHS.bk=Object.assign({},SHS.bk,old);shBkRe();shFresh();return;}
-  w.innerHTML='<div class="msg" style="padding:12px">読み込み中...</div>';
+  w.innerHTML='<div class="msg ld" style="padding:12px">読み込み中...</div>';
   var st=store;
   shLoadBooks().then(function(){if(!$('shbkw')||store!==st)return;shBkRe();}).catch(function(e){if($('shbkw'))$('shbkw').innerHTML='<div class="msg" style="padding:12px;color:#b71c1c">'+esc(e.message||String(e))+'</div>';});
 }
@@ -1686,7 +1752,7 @@ function shInner(){
   return ''+
     '<div id="shp-cast"'+(SHS.tab==='cast'?'':' hidden')+'>'+shModeBar()+'<div id="shbkw">'+shBkInner()+'</div>'+errs+
       '<div class="abar"><button id="shsave" disabled>更新</button>'+hq('shSave')+'<span class="aun" id="shun"></span><span class="am2" id="shmsg"></span></div></div>'+
-    '<div id="shp-drv"'+(SHS.tab==='drv'?'':' hidden')+'><div class="hd"><b>ドライバー出勤'+hq('shDrv')+'</b><span>○を押す／もう一度で取消　薄い○＝送迎予定にいる日 (押して確定)</span></div><div class="card sc dv" id="drv"><div class="msg" style="padding:12px">読み込み中...</div></div></div>'+
+    '<div id="shp-drv"'+(SHS.tab==='drv'?'':' hidden')+'><div class="hd"><b>ドライバー出勤'+hq('shDrv')+'</b><span>○を押す／もう一度で取消　薄い○＝送迎予定にいる日 (押して確定)</span></div><div class="card sc dv" id="drv"><div class="msg ld" style="padding:12px">読み込み中...</div></div></div>'+
     '<div id="shp-hair"'+(SHS.tab==='hair'?'':' hidden')+'><div class="card"><div class="note" style="font-size:14px;margin:0 0 12px">美容師の週シフトは、美容室の本人用ページで黒服も入れられます。</div><a class="big" href="../salon/#t=shift" style="margin:0">美容師のシフトを入れる<small>美容室の画面 (週間シフト) を開く</small></a></div></div>';
 }
 function shFit(){ // 表の高さ = 画面の残り (ページ全体は縦に動かさず 表の中だけ動く = 見出し・名前の列が残る)。CSS の max-height は読み込み前の代わり
@@ -1788,7 +1854,7 @@ function vTrans(){
         (arr.length?arr.map(function(c){var x=c.days[selDay];return '<div class="row"><span>'+esc(c.gen)+'</span><span class="s">'+esc(x.shift||'')+(exText(x,EX_NO)?'<br>'+exText(x,EX_NO):'')+'</span></div>';}).join(''):'<div class="msg" style="padding:12px">なし</div>')+'</div>';
     }
     setTimeout(function(){loadDrv(w.weekStart);},0);
-    return dayBtns(w)+list('go','行き')+list('back','帰り')+'<div class="hd"><b>ドライバー出勤'+hq('shDrv')+'</b><span>○を押す／もう一度で取消　薄い○＝送迎予定にいる日 (押して確定)</span></div><div class="card sc dv" id="drv"><div class="msg" style="padding:12px">読み込み中...</div></div>';
+    return dayBtns(w)+list('go','行き')+list('back','帰り')+'<div class="hd"><b>ドライバー出勤'+hq('shDrv')+'</b><span>○を押す／もう一度で取消　薄い○＝送迎予定にいる日 (押して確定)</span></div><div class="card sc dv" id="drv"><div class="msg ld" style="padding:12px">読み込み中...</div></div>';
   });
 }
 // ドライバー出勤の週表 (月〜土)。○ = 出勤 (送迎の週払いの元)。薄い○ = 送迎予定にその人がいる日 (候補)
@@ -1870,7 +1936,7 @@ function ivBind(){
     if(window.innerWidth<900){var e=$('ivday');if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'start'});}
   };});
 }
-function ivShift(n){var p=ivMonth.split('-'),x=new Date(+p[0],+p[1]-1+n,1,12);ivMonth=x.getFullYear()+'-'+pad(x.getMonth()+1);ivSel='';$('body').innerHTML='<div class="msg">読み込み中...</div>';vIv();}
+function ivShift(n){var p=ivMonth.split('-'),x=new Date(+p[0],+p[1]-1+n,1,12);ivMonth=x.getFullYear()+'-'+pad(x.getMonth()+1);ivSel='';$('body').innerHTML='<div class="msg ld">読み込み中...</div>';vIv();}
 
 function vHair(){
   loadWeek(function(w){
@@ -2044,12 +2110,12 @@ function pLoadStock(){
 function pNewHtml(){
   var b=!!P.busy, h='';
   h+='<div class="sec"><h3>① フォルダ</h3>';
-  if(!P.folders)h+='<div class="msg">読み込み中...</div>';
+  if(!P.folders)h+='<div class="msg ld">読み込み中...</div>';
   else h+='<div class="pg-grid">'+P.folders.map(function(f){return '<button class="pg-f'+(f.name===P.folder?' on':'')+'" data-pf="'+esc(f.name)+'"'+(b?' disabled':'')+'>'+esc(f.name)+'<small>'+f.count+'枚</small></button>';}).join('')+'</div>';
   h+='</div>';
   if(!P.folder)return h;
   h+='<div class="sec"><h3>② 写真 (選ばなくても作れます)</h3>';
-  if(!P.photos)h+='<div class="msg">読み込み中...</div>';
+  if(!P.photos)h+='<div class="msg ld">読み込み中...</div>';
   else{
     h+=P.photos.length?'<div class="pg-ph">'+P.photos.map(function(p){
       var ok=/^data:image\//.test(p.thumb||'');
@@ -2071,7 +2137,7 @@ function pNewHtml(){
   return h;
 }
 function pStockHtml(){
-  if(!P.stock)return '<div class="msg">読み込み中...</div>';
+  if(!P.stock)return '<div class="msg ld">読み込み中...</div>';
   if(!P.stock.length)return '<div class="msg">投稿予定はまだありません</div>';
   return P.stock.map(function(s,i){
     return '<div class="sec"><h3>'+esc(s.created)+'　'+esc(s.folder)+'　['+esc(s.state)+']</h3>'+
