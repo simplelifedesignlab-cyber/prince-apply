@@ -1028,7 +1028,7 @@ function photoPick(f) {
   im.onload = function () {
     var k = Math.min(1, 1280 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
     c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
-    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    var g2 = c.getContext('2d'); g2.fillStyle = '#fff'; g2.fillRect(0, 0, c.width, c.height); g2.drawImage(im, 0, 0, c.width, c.height);
     PHOTO = c.toDataURL('image/jpeg', 0.85); PHOTO_ID = '';
     URL.revokeObjectURL(u);
     $('photoprev').src = PHOTO; $('photoprev').style.display = 'block';
